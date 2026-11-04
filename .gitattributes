@@ -1,1 +1,2 @@
 * text=auto eol=lf
+src/crawler/spider/data/csv/*.csv -text

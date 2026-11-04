@@ -35,7 +35,20 @@ build/
 *.keras
 .deepface/
 /src/data/
-/src/crawler/spider/data/
+/src/crawler/spider/data/*
+!/src/crawler/spider/data/csv/
+/src/crawler/spider/data/csv/*
+!/src/crawler/spider/data/csv/README.md
+!/src/crawler/spider/data/csv/batch3_cities.csv
+!/src/crawler/spider/data/csv/job_data.csv
+!/src/crawler/spider/data/csv/medium_jobs_batch1.csv
+!/src/crawler/spider/data/csv/real_jobs_5000.csv
+!/src/crawler/spider/data/csv/t1_full_jobs.csv
+!/src/crawler/spider/data/csv/t1_jobs.csv
+!/src/crawler/spider/data/csv/t1_listener_jobs.csv
+!/src/crawler/spider/data/csv/t2_full_jobs.csv
+!/src/crawler/spider/data/csv/test_hybrid.csv
+!/src/crawler/spider/data/csv/urgent_jobs_batch1.csv
 /src/backend/staticfiles/
 /src/backend/media/
 
