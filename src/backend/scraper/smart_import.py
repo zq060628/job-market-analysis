@@ -47,9 +47,8 @@ CSV_TO_DB = {
 # 所有数据源
 CSV_SOURCES = [
     't1_listener_jobs.csv', 't1_full_jobs.csv', 't2_full_jobs.csv',
-    't1_jobs.csv', 'merged_all.csv', 'employment_backup.csv',
-    'job_data.csv', 'job_data_full.csv', 'real_jobs_5000.csv',
-    'real_jobs_5000_clean.csv', '51job_jobs.csv', '51job_dom_jobs.csv',
+    't1_jobs.csv', 'job_data.csv', 'real_jobs_5000.csv', 'test_hybrid.csv',
+    '51job_jobs.csv', '51job_dom_jobs.csv',
     'urgent_jobs_batch1.csv', 'medium_jobs_batch1.csv', 'batch3_cities.csv',
 ]
 

@@ -1154,20 +1154,9 @@ apps/predict/models/
 | 行政专员 | 3,624 |
 | 普工 | 2,965 |
 
-### 9.9 CSV数据文件
+### 9.9 CSV 数据文件
 
-```
-src/crawler/spider/data/csv/     (~57 MB 总计)
-├── final_balanced_data.csv       15.1 MB  ← 最终平衡数据集
-├── merged_all.csv                10.1 MB  ← 合并全量数据
-├── employment_backup.csv         10.2 MB  ← DB备份
-├── t2_full_jobs.csv               3.6 MB
-├── urgent_jobs_batch1.csv         4.8 MB
-├── balanced_data.csv              2.9 MB
-├── medium_jobs_batch1.csv         2.2 MB
-├── t1_listener_jobs.csv           1.4 MB
-└── (其他中间文件)                 ~6 MB
-```
+仓库保存 [10 个原始采集批次](../../src/crawler/spider/data/csv/README.md)，共 54,975 行。运行时生成的清洗结果、平衡数据集及快照保存在本地，不纳入版本控制。
 
 ---
 

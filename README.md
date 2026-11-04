@@ -8,7 +8,7 @@
 | `src/crawler/spider` | 多平台招聘数据采集、清洗和入库脚本 |
 | `src/spark` | PySpark 批量分析 |
 | `docs` | 系统架构和功能设计文档 |
-| `figures` | 分析图表、架构图及生成脚本 |
+| `figures` | 报告使用的图表、架构图及生成源；分析图的 SVG/PDF 可在本地重生成 |
 
 数据流程：采集 → CSV/HDFS 存储 → 清洗和统计 → MySQL → Django API 和看板。
 
@@ -40,3 +40,5 @@ Copy-Item .env.example .env # 仅在 .env 不存在时执行
 [原始采集批次](src/crawler/spider/data/csv/README.md)包含 10 个 CSV、54,975 行记录。数据已遮盖两处联系电话，保留原始批次、字段和重复记录。导入 MySQL 前需统一字段并去重。数据库备份、HDFS 快照和加工中间文件不随仓库分发。
 
 爬虫和 Spark 是独立工具，运行前请确认数据来源和连接配置。独立脚本可能不读取 Django 的 `.env`；依赖数据库的脚本需要设置相应的环境变量（包括 `DB_PASSWORD`）。模型训练和视频表情分析需要额外的依赖（如 `scikit-learn`、`shap` 和 `deepface`）；训练得到的模型文件保存在本地。
+
+从仓库根目录运行 `python figures/analysis/generate_all_figures.py --input <清洗后的CSV>` 可重生成分析图。输入需包含标准化的职位字段及数值薪资。

@@ -7,7 +7,7 @@
   1. t1_listener_jobs.csv - T1 监听采集
   2. t2_full_jobs.csv - T2 扩展采集
   3. t1_jobs.csv - 早期采集数据
-  4. job_data.csv / job_data_full.csv - 历史数据
+  4. job_data.csv - 早期原始采集
   5. targeted_jobs.csv 系列 - 定向采集
 
 输出:
@@ -85,13 +85,15 @@ def main():
         't2_full_jobs.csv',
         't1_jobs.csv',
         'job_data.csv',
-        'job_data_full.csv',
         'targeted_jobs.csv',
         'targeted_hybrid_jobs.csv',
         '51job_jobs.csv',
         '51job_dom_jobs.csv',
         'urgent_jobs_batch1.csv',
         'medium_jobs_batch1.csv',
+        'batch3_cities.csv',
+        'real_jobs_5000.csv',
+        'test_hybrid.csv',
     ]
 
     all_rows = []
@@ -99,6 +101,8 @@ def main():
 
     for src in sources:
         path = os.path.join(SCRIPT_DIR, src)
+        if not os.path.isfile(path):
+            path = os.path.join(SCRIPT_DIR, 'data', 'csv', src)
         rows = read_csv_safe(path)
         if rows:
             all_rows.extend(rows)

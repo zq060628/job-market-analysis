@@ -415,7 +415,7 @@ class ScheduledCrawlJob:
         """
         合并多个平台的原始 CSV → 清洗 → 输出干净的 CSV。
 
-        复用现有 clean.py 的薪资解析逻辑和 merge_and_quality.py 的去重逻辑。
+        在本方法中解析薪资，并按职位、公司和城市去重。
         """
         import pandas as pd
         import numpy as np

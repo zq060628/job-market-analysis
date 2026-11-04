@@ -21,7 +21,8 @@ from matplotlib.gridspec import GridSpec
 import seaborn as sns
 from scipy import stats
 from collections import Counter
-import os, sys, warnings
+import argparse
+import os, warnings
 
 warnings.filterwarnings('ignore')
 
@@ -72,8 +73,9 @@ sns.set_context("paper", font_scale=1.0)
 # ============================================================
 # 1. Load & Prepare Data
 # ============================================================
-DATA_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
-                         'src', 'crawler', 'spider', 'data', 'csv', 'final_job_data_clean.csv')
+parser = argparse.ArgumentParser(description='Generate recruitment analysis figures.')
+parser.add_argument('--input', required=True, help='Cleaned CSV with normalized fields and numeric salaries')
+DATA_PATH = parser.parse_args().input
 OUT_DIR = os.path.dirname(os.path.abspath(__file__))
 
 df = pd.read_csv(DATA_PATH)

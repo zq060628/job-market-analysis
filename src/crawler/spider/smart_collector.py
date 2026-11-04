@@ -450,7 +450,7 @@ def watch_mode(check_interval=300, max_wait_hours=24):
 
     # 如果有采集文件，提示合并
     if launcher.collected_files:
-        logger.info(f'\n下一步: python merge_and_quality.py 合并数据')
+        logger.info('\n下一步: python merge_all_data.py 合并并去重采集数据')
         logger.info(f'查看数据: python check_progress.py')
 
     return launcher

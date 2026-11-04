@@ -1,10 +1,9 @@
 """
 增量入库管理器 — Upsert Engine
 ==============================
-替代 csv_to-mysql.py 的 DELETE-ALL + INSERT-ALL 模式。
-改为增量 Upsert：有则 UPDATE，无则 INSERT，不做全表删除。
+增量 Upsert：有则 UPDATE，无则 INSERT，不做全表删除。
 
-核心改进（vs csv_to-mysql.py）:
+核心行为:
    不 DELETE 全表 — 历史数据安全，服务不中断
    UPDATE 感知 — 同一岗位薪资变化会被追踪更新
    版本标记 — 每条数据标记 data_version 批次来源
@@ -44,7 +43,7 @@ logger = logging.getLogger(__name__)
 # 配置
 # ============================================================
 
-# 数据库连接配置（与 csv_to-mysql.py 保持一致）
+# 数据库连接配置
 DEFAULT_DB_CONFIG = {
     'host': '127.0.0.1',
     'user': 'root',

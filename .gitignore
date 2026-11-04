@@ -38,6 +38,7 @@ build/
 /src/crawler/spider/data/*
 !/src/crawler/spider/data/csv/
 /src/crawler/spider/data/csv/*
+/src/crawler/spider/city_tier_report.txt
 !/src/crawler/spider/data/csv/README.md
 !/src/crawler/spider/data/csv/batch3_cities.csv
 !/src/crawler/spider/data/csv/job_data.csv
@@ -62,6 +63,8 @@ build/
 /reference/
 /figures/ref-images/
 /figures/architecture/generate_architecture_v1_v3_archive/
+/figures/architecture/fig29_deployment_architecture.svg
+/figures/analysis/*.svg
 
 # Temporary files
 .DS_Store
