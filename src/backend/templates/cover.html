@@ -1,0 +1,959 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>职瞰未来：基于大数据的AI智聘数据分析平台</title>
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+            --primary: #0B5ED7;
+            --primary-hover: #1a6de8;
+            --accent: #D6B56D;
+            --text-dark: #172033;
+            --text-body: #344054;
+            --text-muted: #667085;
+            --card-bg: #FFFFFF;
+            --section-bg: #F6F8FC;
+            --border: #E5EAF3;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+            color: #fff;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* ===== Hero 区域 ===== */
+        .hero-section {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .hero-bg {
+            position: fixed; inset: 0; z-index: 0;
+            background: url('{% static "images/shanghai-university-campus.jpg" %}') center 28% / cover no-repeat;
+        }
+
+        /* ---- 导航栏 ---- */
+        .navbar {
+            position: relative; z-index: 10;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0 64px; height: 68px;
+            background: rgba(14, 20, 32, 0.45);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .navbar__left { display: flex; align-items: center; gap: 48px; }
+        .navbar__brand {
+            display: flex; align-items: center; gap: 11px;
+            text-decoration: none;
+        }
+        .navbar__emblem {
+            width: 32px; height: 32px;
+            border-radius: 8px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        .navbar__emblem img { width: 100%; height: 100%; object-fit: contain; }
+        .navbar__brand-text {
+            color: #fff; font-size: 0.84rem; font-weight: 500;
+            letter-spacing: 0.04em; white-space: nowrap;
+        }
+        .navbar__links { display: flex; align-items: center; gap: 32px; list-style: none; }
+        .navbar__links a {
+            text-decoration: none;
+            color: rgba(255,255,255,0.58);
+            font-size: 0.78rem; font-weight: 400;
+            letter-spacing: 0.05em;
+            transition: color 0.25s var(--ease);
+            padding: 4px 0; position: relative;
+        }
+        .navbar__links a::after {
+            content: '';
+            position: absolute; bottom: -2px; left: 0; right: 0;
+            height: 1.5px; background: #fff;
+            transform: scaleX(0);
+            transition: transform 0.25s var(--ease);
+        }
+        .navbar__links a:hover { color: #fff; }
+        .navbar__links a:hover::after { transform: scaleX(1); }
+        .navbar__actions { display: flex; align-items: center; gap: 14px; }
+        .navbar__lang {
+            font-size: 0.74rem; color: rgba(255,255,255,0.50);
+            background: transparent; border: none;
+            padding: 4px 6px; cursor: pointer;
+            transition: color 0.25s var(--ease);
+            letter-spacing: 0.05em;
+        }
+        .navbar__lang:hover { color: #fff; }
+        .navbar__login {
+            font-size: 0.78rem; font-weight: 500;
+            color: #fff; background: var(--primary);
+            border: none; padding: 7px 20px;
+            border-radius: 7px; cursor: pointer;
+            text-decoration: none;
+            letter-spacing: 0.03em;
+            transition: all 0.25s var(--ease);
+        }
+        .navbar__login:hover { background: var(--primary-hover); }
+
+        /* ---- 汉堡菜单按钮 ---- */
+        .navbar__toggle {
+            display: none;
+            flex-direction: column; justify-content: center; align-items: center;
+            gap: 5px;
+            width: 36px; height: 36px;
+            background: transparent; border: none; cursor: pointer;
+            padding: 6px; z-index: 20;
+        }
+        .navbar__toggle span {
+            display: block;
+            width: 22px; height: 2px;
+            background: rgba(255,255,255,0.75);
+            border-radius: 1px;
+            transition: all 0.3s var(--ease);
+        }
+        .navbar__toggle.active span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+        .navbar__toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .navbar__toggle.active span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+        /* ---- Hero 主体 ---- */
+        .hero-main {
+            position: relative; z-index: 2; flex: 1;
+            display: flex; align-items: center; justify-content: center;
+            padding: 20px 64px;
+        }
+        .hero-text {
+            text-align: center; max-width: none;
+            padding: 0 24px;
+            animation: fadeUp 0.8s var(--ease);
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .hero__overline {
+            display: inline-block;
+            font-size: 0.76rem; font-weight: 500;
+            color: rgba(255,255,255,0.85);
+            letter-spacing: 0.14em; text-transform: uppercase;
+            margin-bottom: 28px; padding-bottom: 12px;
+            border-bottom: 1.5px solid rgba(255,255,255,0.45);
+            text-shadow: 0 1px 6px rgba(0,0,0,0.40);
+        }
+        .hero__title {
+            font-family: 'STZhongsong', '华文中宋', 'Noto Serif SC', 'STSong', 'SimSun', serif;
+            font-size: clamp(3rem, 6vw, 5rem);
+            font-weight: 700; line-height: 1.4;
+            color: #fff; margin-bottom: 22px;
+            letter-spacing: 0.06em; text-align: center;
+            text-shadow: 0 2px 12px rgba(0,0,0,0.45), 0 0 40px rgba(0,0,0,0.25);
+        }
+        .hero__title-line { display: block; white-space: nowrap; }
+        .hero__desc {
+            font-size: 0.98rem;
+            color: rgba(255,255,255,0.90);
+            line-height: 1.85; margin: 0 auto 48px;
+            max-width: 520px;
+            text-shadow: 0 1px 8px rgba(0,0,0,0.40);
+        }
+        .hero__actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 9px;
+            padding: 14px 36px; border-radius: 9px;
+            font-size: 0.90rem; font-weight: 600;
+            letter-spacing: 0.04em; cursor: pointer;
+            border: none; text-decoration: none;
+            transition: all 0.28s var(--ease);
+        }
+        .btn--primary {
+            background: var(--primary); color: #fff;
+            box-shadow: 0 4px 20px rgba(11, 94, 215, 0.30);
+        }
+        .btn--primary:hover {
+            background: var(--primary-hover);
+            box-shadow: 0 10px 30px rgba(11, 94, 215, 0.45);
+            transform: translateY(-2px);
+        }
+        .btn--outline {
+            background: transparent; color: #fff;
+            border: 1.5px solid rgba(214, 181, 109, 0.55);
+        }
+        .btn--outline:hover {
+            background: rgba(214, 181, 109, 0.08);
+            border-color: #D6B56D;
+            transform: translateY(-2px);
+        }
+        .btn__arr { transition: transform 0.25s var(--ease); }
+        .btn:hover .btn__arr { transform: translateX(3px); }
+
+        /* ---- 滚动提示 ---- */
+        .scroll-hint {
+            position: relative; z-index: 2;
+            text-align: center; padding-bottom: 28px;
+        }
+        .scroll-hint span {
+            font-size: 0.58rem; letter-spacing: 0.08em;
+            color: rgba(255,255,255,0.25);
+        }
+        .scroll-hint .mouse {
+            display: block; width: 20px; height: 32px;
+            border: 2px solid rgba(255,255,255,0.25);
+            border-radius: 10px; margin: 0 auto 8px;
+            position: relative;
+        }
+        .scroll-hint .mouse::after {
+            content: '';
+            position: absolute; top: 6px; left: 50%;
+            width: 4px; height: 8px;
+            background: rgba(255,255,255,0.35);
+            border-radius: 2px;
+            margin-left: -2px;
+            animation: scrollWheel 1.6s ease infinite;
+        }
+        @keyframes scrollWheel {
+            0% { opacity: 1; transform: translateY(0); }
+            100% { opacity: 0; transform: translateY(8px); }
+        }
+
+        /* ===== 内容区域通用 ===== */
+        .content-sections {
+            position: relative; z-index: 2;
+            background: #fff;
+        }
+        .section {
+            padding: 80px 64px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section--alt { background: var(--section-bg); }
+        .section__header {
+            text-align: center;
+            margin-bottom: 56px;
+        }
+        .section__overline {
+            display: inline-block;
+            font-size: 0.74rem; font-weight: 600;
+            color: var(--primary);
+            letter-spacing: 0.12em; text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+        .section__title {
+            font-size: 2rem; font-weight: 700;
+            color: var(--text-dark);
+            letter-spacing: 0.03em;
+            margin-bottom: 12px;
+        }
+        .section__subtitle {
+            font-size: 0.92rem; color: var(--text-muted);
+            max-width: 560px; margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        /* ===== 系统概述 ===== */
+        #overview { scroll-margin-top: 68px; }
+        .overview-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 56px;
+            align-items: center;
+        }
+        .overview-text h3 {
+            font-size: 1.35rem; font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+        .overview-text p {
+            font-size: 0.9rem; color: var(--text-body);
+            line-height: 1.85;
+            margin-bottom: 12px;
+        }
+        .overview-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .overview-stat {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 28px 20px 24px;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            gap: 12px;
+            min-height: 180px;
+            transition: all 0.25s var(--ease);
+        }
+        .overview-stat:hover {
+            box-shadow: 0 8px 24px rgba(15,23,42,0.06);
+            transform: translateY(-2px);
+        }
+        .overview-stat__icon {
+            width: 40px; height: 40px;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+        .overview-stat__icon svg {
+            width: 100%; height: 100%;
+        }
+        .overview-stat__value {
+            font-size: 1.6rem; font-weight: 700;
+            color: var(--primary);
+            line-height: 1.1;
+            text-align: center;
+            flex-shrink: 0;
+        }
+        .overview-stat__label {
+            font-size: 0.8rem; color: var(--text-muted);
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        /* ===== 核心功能卡片 ===== */
+        #features { scroll-margin-top: 68px; }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .feature-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px 24px;
+            transition: all 0.3s var(--ease);
+            text-decoration: none;
+            display: block;
+            color: inherit;
+        }
+        .feature-card:hover {
+            box-shadow: 0 12px 36px rgba(15,23,42,0.08);
+            transform: translateY(-4px);
+            border-color: #BFDBFE;
+        }
+        .feature-card__icon {
+            width: 52px; height: 52px;
+            border-radius: 13px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 18px;
+        }
+        .feature-card__icon.blue   { background: #EFF6FF; color: #2563EB; }
+        .feature-card__icon.orange { background: #FFF7ED; color: #F97316; }
+        .feature-card__icon.green  { background: #F0FDF4; color: #16A34A; }
+        .feature-card__icon.purple { background: #F5F3FF; color: #7C3AED; }
+        .feature-card__icon.cyan   { background: #ECFEFF; color: #0891B2; }
+        .feature-card__icon.rose   { background: #FFF1F2; color: #E11D48; }
+        .feature-card h4 {
+            font-size: 1rem; font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+        .feature-card p {
+            font-size: 0.82rem; color: var(--text-muted);
+            line-height: 1.65;
+        }
+
+        /* ===== 技术架构 ===== */
+        #tech { scroll-margin-top: 68px; }
+        .tech-layers {
+            display: flex; flex-direction: column;
+            gap: 16px;
+            max-width: 840px; margin: 0 auto;
+        }
+        .tech-layer {
+            display: flex; align-items: center;
+            gap: 20px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px 28px;
+            transition: all 0.25s var(--ease);
+        }
+        .tech-layer:hover {
+            box-shadow: 0 4px 16px rgba(15,23,42,0.04);
+            border-color: #BFDBFE;
+        }
+        .tech-layer__label {
+            flex-shrink: 0;
+            width: 100px;
+            font-size: 0.78rem; font-weight: 700;
+            color: var(--primary);
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 6px 0;
+            text-align: center;
+            background: #EFF6FF;
+            border-radius: 8px;
+        }
+        .tech-layer__items {
+            display: flex; flex-wrap: wrap; gap: 8px;
+        }
+        .tech-tag {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 7px;
+            font-size: 0.8rem; font-weight: 500;
+            color: var(--text-body);
+            background: #F1F5F9;
+            border: 1px solid var(--border);
+            letter-spacing: 0.03em;
+        }
+
+        /* ===== 项目亮点 ===== */
+        #highlights { scroll-margin-top: 68px; }
+        .highlights-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+        .highlight-item {
+            text-align: center;
+            padding: 24px 16px;
+        }
+        .highlight-item__number {
+            font-size: 2.4rem; font-weight: 700;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+        .highlight-item__label {
+            font-size: 0.82rem; color: var(--text-muted);
+            margin-top: 6px;
+        }
+
+        /* ===== 关于项目 ===== */
+        #about { scroll-margin-top: 68px; }
+        .about-content {
+            max-width: 720px; margin: 0 auto;
+            text-align: center;
+        }
+        .about-content p {
+            font-size: 0.92rem; color: var(--text-body);
+            line-height: 1.9;
+            margin-bottom: 16px;
+        }
+        .about-tags {
+            display: flex; flex-wrap: wrap; gap: 10px;
+            justify-content: center;
+            margin-top: 28px;
+        }
+        .about-tag {
+            display: inline-block;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 0.82rem; font-weight: 500;
+            background: #EFF6FF;
+            color: var(--primary);
+            letter-spacing: 0.03em;
+        }
+
+        /* ===== Footer ===== */
+        .page-footer {
+            position: relative; z-index: 2;
+            background: #0A1628;
+            color: rgba(255,255,255,0.55);
+            padding: 48px 64px 28px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto 36px;
+        }
+        .footer-col h5 {
+            font-size: 0.78rem; font-weight: 600;
+            color: rgba(255,255,255,0.75);
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+        .footer-col p, .footer-col a {
+            font-size: 0.8rem; color: rgba(255,255,255,0.42);
+            line-height: 2; text-decoration: none;
+            display: block;
+            transition: color 0.2s;
+        }
+        .footer-col a:hover { color: rgba(255,255,255,0.75); }
+        .footer-col--brand .navbar__brand { margin-bottom: 14px; }
+        .footer-col--brand p {
+            font-size: 0.78rem; line-height: 1.7;
+            max-width: 260px;
+        }
+        .footer-bottom {
+            max-width: 1200px; margin: 0 auto;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            display: flex; justify-content: space-between;
+            font-size: 0.72rem;
+        }
+
+        /* ===== 响应式 ===== */
+        @media (max-width: 1024px) {
+            .section { padding: 56px 32px; }
+            .overview-grid { grid-template-columns: 1fr; gap: 32px; }
+            .features-grid { grid-template-columns: repeat(2, 1fr); }
+            .highlights-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 768px) {
+            .navbar { padding: 0 24px; height: 60px; }
+            .navbar__left { gap: 20px; }
+            /* 显示汉堡按钮 */
+            .navbar__toggle { display: flex; }
+            /* 移动端菜单：默认隐藏，激活时下拉 */
+            .navbar__links {
+                display: flex; flex-direction: column;
+                position: fixed; top: 60px; left: 0; right: 0;
+                background: rgba(14, 20, 32, 0.96);
+                backdrop-filter: blur(16px);
+                -webkit-backdrop-filter: blur(16px);
+                padding: 16px 32px 24px;
+                gap: 4px;
+                transform: translateY(-110%);
+                opacity: 0;
+                transition: all 0.35s var(--ease);
+                z-index: 15;
+                border-bottom: 1px solid rgba(255,255,255,0.06);
+            }
+            .navbar__links.active {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            .navbar__links a {
+                display: block;
+                padding: 14px 0;
+                font-size: 0.88rem;
+                color: rgba(255,255,255,0.65);
+                border-bottom: 1px solid rgba(255,255,255,0.04);
+            }
+            .navbar__links a:last-child { border-bottom: none; }
+            .hero-main { padding: 28px 20px; }
+            .hero__title { font-size: 1.7rem; }
+            .hero__desc { font-size: 0.88rem; }
+            .btn { padding: 12px 28px; font-size: 0.85rem; }
+            .section { padding: 48px 20px; }
+            .section__title { font-size: 1.5rem; }
+            .features-grid { grid-template-columns: 1fr; }
+            .highlights-grid { grid-template-columns: 1fr 1fr; }
+            .tech-layer { flex-direction: column; align-items: flex-start; gap: 12px; }
+            .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+        }
+        @media (max-width: 480px) {
+            .hero__title { font-size: 1.45rem; }
+            .hero__actions { flex-direction: column; align-items: center; }
+            .navbar__brand-text { font-size: 0.76rem; }
+            .section { padding: 40px 16px; }
+        }
+        /* Lucide icons in feature cards */
+        .feature-card .lucide { width: 1.6rem; height: 1.6rem; stroke-width: 1.6; }
+        .overview-stat .lucide { width: 1.6rem; height: 1.6rem; stroke-width: 1.4; display: block; }
+        .highlight-item .lucide { width: 2.5rem; height: 2.5rem; stroke-width: 1.2; display: block; margin: 0 auto; }
+    </style>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+
+    <!-- ==================== HERO ==================== -->
+    <div class="hero-bg"></div>
+    <section class="hero-section" id="hero">
+
+        <nav class="navbar">
+            <div class="navbar__left">
+                <a href="#hero" class="navbar__brand">
+                    <div class="navbar__emblem">
+                        <img src="{% static 'images/icon.png' %}" alt="职瞰未来">
+                    </div>
+                    <span class="navbar__brand-text">职瞰未来</span>
+                </a>
+                <ul class="navbar__links">
+                    <li><a href="#overview">系统概述</a></li>
+                    <li><a href="#features">核心功能</a></li>
+                    <li><a href="#tech">技术架构</a></li>
+                    <li><a href="#about">关于项目</a></li>
+                </ul>
+            </div>
+            <div class="navbar__actions">
+                <span class="navbar__lang">中 / EN</span>
+                <a href="/login/" class="navbar__login">登 录</a>
+                <button class="navbar__toggle" aria-label="菜单" onclick="toggleMobileMenu()">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+
+        <div class="hero-main">
+            <div class="hero-text">
+                <p class="hero__overline">Big Data-Driven AI Recruitment Intelligence</p>
+                <h1 class="hero__title">
+                    <span class="hero__title-line">职瞰未来</span>
+                    <span class="hero__title-line">基于大数据的AI智聘数据分析平台</span>
+                </h1>
+                <p class="hero__desc">
+                    基于深度学习与大数据技术，实时采集分析海量招聘信息，
+                    精准预测岗位薪资趋势，为人力资源决策提供可信赖的智能化支撑。
+                </p>
+                <div class="hero__actions">
+                    <a href="/login/" class="btn btn--primary">
+                        进入系统
+                        <span class="btn__arr">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="9 18 15 12 9 6"/>
+                            </svg>
+                        </span>
+                    </a>
+                    <a href="#overview" class="btn btn--outline">
+                        了解更多
+                        <span class="btn__arr">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 12 15 18 9"/>
+                            </svg>
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="scroll-hint">
+            <span class="mouse"></span>
+            <span>SCROLL</span>
+        </div>
+    </section>
+
+    <!-- ==================== 内容区 ==================== -->
+    <div class="content-sections">
+
+        <!-- 系统概述 -->
+        <section class="section" id="overview">
+            <div class="section__header">
+                <span class="section__overline">System Overview</span>
+                <h2 class="section__title">系统概述</h2>
+                <p class="section__subtitle">
+                    职瞰未来是一个面向高校学生、求职者及HR专业人员的一站式智能招聘数据分析平台，
+                    整合大数据采集、AI预测、可视化分析等能力，为求职决策提供全链路数据支持。
+                </p>
+            </div>
+            <div class="overview-grid">
+                <div class="overview-text">
+                    <h3>从海量数据中洞察先机，<br>让每一次职业选择都有据可依</h3>
+                    <p>
+                        平台以主流招聘网站为数据源，通过分布式爬虫引擎实时采集岗位信息，
+                        利用机器学习模型对薪资进行多维度预测，并结合行业分类、企业画像、
+                        简历分析等模块，构建完整的就业服务生态。
+                    </p>
+                    <p>
+                        无论是初入职场的学生，还是寻求职业突破的从业者，
+                        都能在这里获得数据驱动的决策参考。
+                    </p>
+                </div>
+                <div class="overview-stats">
+                    <div class="overview-stat">
+                        <div class="overview-stat__icon"><i data-lucide="bar-chart-3"></i></div>
+                        <div class="overview-stat__value">10万+</div>
+                        <div class="overview-stat__label">招聘岗位数据</div>
+                    </div>
+                    <div class="overview-stat">
+                        <div class="overview-stat__icon"><i data-lucide="factory"></i></div>
+                        <div class="overview-stat__value">20+</div>
+                        <div class="overview-stat__label">覆盖行业类别</div>
+                    </div>
+                    <div class="overview-stat">
+                        <div class="overview-stat__icon"><i data-lucide="cpu"></i></div>
+                        <div class="overview-stat__value">90%+</div>
+                        <div class="overview-stat__label">薪资预测准确率</div>
+                    </div>
+                    <div class="overview-stat">
+                        <div class="overview-stat__icon"><i data-lucide="building-2"></i></div>
+                        <div class="overview-stat__value">500+</div>
+                        <div class="overview-stat__label">知名企业画像</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 核心功能 -->
+        <section class="section section--alt" id="features">
+            <div class="section__header">
+                <span class="section__overline">Core Features</span>
+                <h2 class="section__title">核心功能</h2>
+                <p class="section__subtitle">
+                    六大核心模块覆盖求职全周期，从数据浏览到智能预测，从简历优化到模拟面试。
+                </p>
+            </div>
+            <div class="features-grid">
+                <a href="/workspace/" class="feature-card">
+                    <div class="feature-card__icon blue"><i data-lucide="search"></i></div>
+                    <h4>岗位数据检索</h4>
+                    <p>多维度筛选查询海量招聘信息，支持按城市、行业、薪资范围精准检索，实时浏览岗位详情与公司信息。</p>
+                </a>
+                <a href="/dashboard/" class="feature-card">
+                    <div class="feature-card__icon orange"><i data-lucide="trending-up"></i></div>
+                    <h4>可视化分析看板</h4>
+                    <p>基于 ECharts 的交互式数据仪表盘，涵盖薪资分布、行业热度、城市对比、技能词云等多维图表。</p>
+                </a>
+                <a href="/predict/" class="feature-card">
+                    <div class="feature-card__icon green"><i data-lucide="cpu"></i></div>
+                    <h4>AI 薪资预测</h4>
+                    <p>集成 XGBoost、LightGBM 等集成学习模型，输入城市、经验、学历等信息，秒级输出薪资预估区间。</p>
+                </a>
+                <a href="/enterprise-recommend/" class="feature-card">
+                    <div class="feature-card__icon purple"><i data-lucide="target"></i></div>
+                    <h4>智能企业推荐</h4>
+                    <p>根据用户专业方向与技能特长，匹配最适合的行业及企业，提供个性化的求职目标建议。</p>
+                </a>
+                <a href="/resume/" class="feature-card">
+                    <div class="feature-card__icon cyan"><i data-lucide="file-text"></i></div>
+                    <h4>AI 简历优化</h4>
+                    <p>上传简历文件，AI 自动解析并给出结构、内容、关键词等多维度优化建议，提升简历竞争力。</p>
+                </a>
+                <a href="/interview/" class="feature-card">
+                    <div class="feature-card__icon rose"><i data-lucide="mic"></i></div>
+                    <h4>AI 模拟面试</h4>
+                    <p>基于 WebRTC 的在线视频面试模拟，结合 DeepFace 微表情分析与 AI 追问，全方位评估面试表现。</p>
+                </a>
+            </div>
+        </section>
+
+        <!-- 技术架构 -->
+        <section class="section" id="tech">
+            <div class="section__header">
+                <span class="section__overline">Technical Architecture</span>
+                <h2 class="section__title">技术架构</h2>
+                <p class="section__subtitle">
+                    前后端分离 + 大数据处理 + AI 模型服务，构建高可用、可扩展的技术体系。
+                </p>
+            </div>
+            <div class="tech-layers">
+                <div class="tech-layer">
+                    <div class="tech-layer__label">前端层</div>
+                    <div class="tech-layer__items">
+                        <span class="tech-tag">HTML5 / CSS3</span>
+                        <span class="tech-tag">Vanilla JavaScript</span>
+                        <span class="tech-tag">ECharts 5</span>
+                        <span class="tech-tag">响应式布局</span>
+                    </div>
+                </div>
+                <div class="tech-layer">
+                    <div class="tech-layer__label">后端层</div>
+                    <div class="tech-layer__items">
+                        <span class="tech-tag">Django 5</span>
+                        <span class="tech-tag">Django REST Framework</span>
+                        <span class="tech-tag">JWT 认证</span>
+                        <span class="tech-tag">Django Channels</span>
+                        <span class="tech-tag">WebSocket</span>
+                    </div>
+                </div>
+                <div class="tech-layer">
+                    <div class="tech-layer__label">数据层</div>
+                    <div class="tech-layer__items">
+                        <span class="tech-tag">MySQL 8</span>
+                        <span class="tech-tag">PySpark</span>
+                        <span class="tech-tag">HDFS</span>
+                        <span class="tech-tag">Scrapy 爬虫</span>
+                        <span class="tech-tag">Pandas</span>
+                    </div>
+                </div>
+                <div class="tech-layer">
+                    <div class="tech-layer__label">AI 层</div>
+                    <div class="tech-layer__items">
+                        <span class="tech-tag">XGBoost</span>
+                        <span class="tech-tag">LightGBM</span>
+                        <span class="tech-tag">SHAP 可解释性</span>
+                        <span class="tech-tag">DeepSeek API</span>
+                        <span class="tech-tag">DeepFace</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 项目亮点 -->
+        <section class="section section--alt" id="highlights">
+            <div class="section__header">
+                <span class="section__overline">Project Highlights</span>
+                <h2 class="section__title">项目亮点</h2>
+                <p class="section__subtitle">
+                    融合大数据、人工智能与可视化技术，打造新一代智能招聘分析工具。
+                </p>
+            </div>
+            <div class="highlights-grid">
+                <div class="highlight-item">
+                    <div class="highlight-item__number"><i data-lucide="link"></i></div>
+                    <div class="highlight-item__label">大数据全链路<br>采集→清洗→存储→分析</div>
+                </div>
+                <div class="highlight-item">
+                    <div class="highlight-item__number"><i data-lucide="brain"></i></div>
+                    <div class="highlight-item__label">集成学习模型<br>薪资预测精度业界领先</div>
+                </div>
+                <div class="highlight-item">
+                    <div class="highlight-item__number"><i data-lucide="bar-chart-3"></i></div>
+                    <div class="highlight-item__label">15+ 可视化图表<br>大屏 + 看板双模式</div>
+                </div>
+                <div class="highlight-item">
+                    <div class="highlight-item__number"><i data-lucide="graduation-cap"></i></div>
+                    <div class="highlight-item__label">产学研结合<br>上海大学课程实践成果</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 关于项目 -->
+        <section class="section" id="about">
+            <div class="section__header">
+                <span class="section__overline">About The Project</span>
+                <h2 class="section__title">关于项目</h2>
+                <p class="section__subtitle">
+                    本项目是上海大学通信与信息工程学院"认识实习"课程的综合实践成果。
+                </p>
+            </div>
+            <div class="about-content">
+                <p>
+                    在数字化转型浪潮下，招聘市场信息不对称的问题日益突出。求职者面对海量岗位信息，
+                    往往难以准确判断薪资水平的合理性与职业发展的方向。"职瞰未来"平台以此为出发点，
+                    运用大数据采集与分析技术，结合前沿的机器学习和深度学习算法，为求职者提供一站式的
+                    智能化决策支持工具。
+                </p>
+                <p>
+                    项目涵盖数据采集、清洗、存储、分析、可视化、AI 预测等全技术栈实践，
+                    采用 Django REST Framework 构建后端 API，以 ECharts 驱动前端可视化，
+                    集成 XGBoost、LightGBM 等集成学习算法实现高精度薪资预测，
+                    并通过 SHAP 提供模型可解释性，确保预测结果透明可信。
+                </p>
+                <div class="about-tags">
+                    <span class="about-tag">大数据</span>
+                    <span class="about-tag">人工智能</span>
+                    <span class="about-tag">机器学习</span>
+                    <span class="about-tag">数据可视化</span>
+                    <span class="about-tag">自然语言处理</span>
+                    <span class="about-tag">招聘分析</span>
+                    <span class="about-tag">薪资预测</span>
+                    <span class="about-tag">Django</span>
+                    <span class="about-tag">Spark</span>
+                    <span class="about-tag">上海大学</span>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- ==================== Footer ==================== -->
+    <footer class="page-footer">
+        <div class="footer-grid">
+            <div class="footer-col footer-col--brand">
+                <a href="/" class="navbar__brand" style="display:flex;align-items:center;gap:11px;">
+                    <div class="navbar__emblem">
+                        <img src="{% static 'images/icon.png' %}" alt="职瞰未来">
+                    </div>
+                    <span class="navbar__brand-text">职瞰未来</span>
+                </a>
+                <p>
+                    基于大数据的AI智聘数据分析平台。<br>
+                    让每一次职业选择都有据可依。
+                </p>
+            </div>
+            <div class="footer-col">
+                <h5>数据洞察</h5>
+                <a href="/workspace/">工作台</a>
+                <a href="/dashboard/">可视化分析</a>
+            </div>
+            <div class="footer-col">
+                <h5>AI 智能</h5>
+                <a href="/predict/">薪资预测</a>
+                <a href="/resume/">简历优化</a>
+                <a href="/interview/">模拟面试</a>
+            </div>
+            <div class="footer-col">
+                <h5>更多</h5>
+                <a href="/companies/">知名企业库</a>
+                <a href="/enterprise-recommend/">企业推荐</a>
+                <a href="/profile/">个人中心</a>
+                <a href="/zhishujing/">职鼠精AI助手</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 职瞰未来 · 上海大学通信与信息工程学院</span>
+            <span>认识实习课程实践项目</span>
+        </div>
+    </footer>
+
+    <!-- ===== 平滑滚动 + 导航高亮 ===== -->
+    <script>
+    // 移动端菜单切换
+    function toggleMobileMenu() {
+        var toggle = document.querySelector('.navbar__toggle');
+        var links = document.querySelector('.navbar__links');
+        toggle.classList.toggle('active');
+        links.classList.toggle('active');
+    }
+
+    // 点击导航链接后关闭移动端菜单
+    document.querySelectorAll('.navbar__links a').forEach(function(a) {
+        a.addEventListener('click', function() {
+            var toggle = document.querySelector('.navbar__toggle');
+            var links = document.querySelector('.navbar__links');
+            toggle.classList.remove('active');
+            links.classList.remove('active');
+        });
+    });
+
+    // 平滑滚动（导航栏 + 页面锚点按钮）
+    document.querySelectorAll('.navbar a[href^="#"], .hero__actions a[href^="#"]').forEach(function(a) {
+        a.addEventListener('click', function(e) {
+            e.preventDefault();
+            var target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+
+    // 导航栏滚动高亮
+    (function() {
+        var sections = [];
+        document.querySelectorAll('section[id]').forEach(function(s) {
+            sections.push(s);
+        });
+        var navLinks = document.querySelectorAll('.navbar__links a');
+
+        function onScroll() {
+            var scrollY = window.scrollY + 120;
+            var current = null;
+            sections.forEach(function(s) {
+                if (s.offsetTop <= scrollY) {
+                    current = s.id;
+                }
+            });
+            navLinks.forEach(function(a) {
+                var href = a.getAttribute('href');
+                a.style.color = '';
+                if (href === '#' + current) {
+                    a.style.color = '#fff';
+                }
+            });
+        }
+
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+    })();
+
+    // 渲染 Lucide 图标
+    lucide.createIcons();
+    </script>
+</body>
+</html>

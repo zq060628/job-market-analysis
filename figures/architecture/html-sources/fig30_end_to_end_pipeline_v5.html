@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>图30 端到端数据流水线</title>
+<style>
+  :root {
+    --ink:        #1a1a1a;
+    --ink-muted:  #777777;
+    --white:      #ffffff;
+    --border:     #cccccc;
+    --border-light: #e0e0e0;
+    --shade:      #f5f5f5;
+    --rule:       #999999;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'SimSun', 'Noto Serif CJK SC', 'Source Han Serif SC', 'Songti SC', 'Times New Roman', serif;
+    background: var(--white);
+    display: flex;
+    justify-content: center;
+    padding: 36px 24px;
+    color: var(--ink);
+  }
+
+  .diagram {
+    width: 1100px;
+    background: var(--white);
+    padding: 32px 36px 28px;
+    border: 1px solid var(--border);
+  }
+
+  /* ── Title ── */
+  .title-block {
+    text-align: center;
+    margin-bottom: 28px;
+  }
+  .title-main {
+    font-size: 15pt;
+    font-weight: bold;
+    letter-spacing: .04em;
+    margin-bottom: 4px;
+  }
+  .title-fig {
+    font-size: 9pt;
+    color: var(--ink-muted);
+  }
+
+  /* ── Pipeline ── */
+  .pipeline {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .phase {
+    flex: 1;
+    border: 1.2pt solid var(--border);
+    padding: 18px 12px 14px;
+    text-align: center;
+    background: var(--shade);
+    position: relative;
+  }
+  .phase + .phase { border-left: none; }
+
+  .phase-num {
+    display: inline-block;
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--white);
+    font-size: 10pt;
+    font-weight: bold;
+    line-height: 24px;
+    text-align: center;
+    margin-bottom: 8px;
+  }
+  .phase-title {
+    font-size: 10pt;
+    font-weight: bold;
+    margin-bottom: 6px;
+    color: var(--ink);
+  }
+  .phase-desc {
+    font-size: 8pt;
+    color: var(--ink-muted);
+    line-height: 1.5;
+    margin-bottom: 8px;
+  }
+  .phase-tool {
+    font-size: 7.5pt;
+    color: var(--ink-muted);
+    border-top: 0.6pt solid var(--border-light);
+    padding-top: 6px;
+    margin-top: 6px;
+  }
+  .phase-stat {
+    margin-top: 8px;
+    font-size: 16pt;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .phase-stat-label {
+    font-size: 7pt;
+    color: var(--ink-muted);
+  }
+
+  /* Arrow */
+  .arrow-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    flex-shrink: 0;
+  }
+  .arrow-cell span {
+    font-size: 14pt;
+    color: var(--rule);
+  }
+
+  /* ── Metrics ── */
+  .metrics-bar {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    border: 1pt solid var(--border);
+  }
+  .metric {
+    flex: 1;
+    text-align: center;
+    padding: 10px 8px;
+    border-right: 0.6pt solid var(--border-light);
+    background: var(--shade);
+  }
+  .metric:last-child { border-right: none; }
+  .metric-value {
+    font-size: 12pt;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .metric-label {
+    font-size: 7pt;
+    color: var(--ink-muted);
+    margin-top: 2px;
+  }
+
+  @media print {
+    body { padding: 0; }
+    .diagram { border: none; width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="diagram">
+
+  <!-- ====== TITLE ====== -->
+  <div class="title-block">
+    <div class="title-main">端到端数据流水线 — 从数据采集到 AI 预测</div>
+    <div class="title-fig">图30 端到端数据流水线图</div>
+  </div>
+
+  <!-- Pipeline -->
+  <div class="pipeline">
+
+    <!-- P1: Collection -->
+    <div class="phase">
+      <div class="phase-num">1</div>
+      <div class="phase-title">数据采集</div>
+      <div class="phase-desc">Scrapy 爬虫<br/>抓取招聘网站数据</div>
+      <div class="phase-tool">Scrapy · Selenium</div>
+      <div class="phase-stat">2,961</div>
+      <div class="phase-stat-label">原始记录</div>
+    </div>
+
+    <div class="arrow-cell"><span>→</span></div>
+
+    <!-- P2: Cleaning -->
+    <div class="phase">
+      <div class="phase-num">2</div>
+      <div class="phase-title">数据清洗</div>
+      <div class="phase-desc">缺失值填充<br/>格式标准化 · 去重</div>
+      <div class="phase-tool">Pandas · NumPy · 正则</div>
+      <div class="phase-stat">IQR</div>
+      <div class="phase-stat-label">异常值检测</div>
+    </div>
+
+    <div class="arrow-cell"><span>→</span></div>
+
+    <!-- P3: Storage -->
+    <div class="phase">
+      <div class="phase-num">3</div>
+      <div class="phase-title">数据存储</div>
+      <div class="phase-desc">关系型数据库<br/>分布式文件存储</div>
+      <div class="phase-tool">MySQL · HDFS · Redis</div>
+      <div class="phase-stat">2,961</div>
+      <div class="phase-stat-label">清洗后记录</div>
+    </div>
+
+    <div class="arrow-cell"><span>→</span></div>
+
+    <!-- P4: Analysis -->
+    <div class="phase">
+      <div class="phase-num">4</div>
+      <div class="phase-title">Spark 分析</div>
+      <div class="phase-desc">SparkSQL 多维聚合<br/>统计分析计算</div>
+      <div class="phase-tool">Spark 3.x · SparkSQL</div>
+      <div class="phase-stat">10+</div>
+      <div class="phase-stat-label">分析维度</div>
+    </div>
+
+    <div class="arrow-cell"><span>→</span></div>
+
+    <!-- P5: Visualization -->
+    <div class="phase">
+      <div class="phase-num">5</div>
+      <div class="phase-title">可视化</div>
+      <div class="phase-desc">ECharts 图表渲染<br/>前端交互展示</div>
+      <div class="phase-tool">ECharts 5 · Django</div>
+      <div class="phase-stat">8</div>
+      <div class="phase-stat-label">图表类型</div>
+    </div>
+
+    <div class="arrow-cell"><span>→</span></div>
+
+    <!-- P6: AI Prediction -->
+    <div class="phase">
+      <div class="phase-num">6</div>
+      <div class="phase-title">AI 预测</div>
+      <div class="phase-desc">DeepSeek 大模型<br/>薪资智能预测</div>
+      <div class="phase-tool">DeepSeek API</div>
+      <div class="phase-stat">AI</div>
+      <div class="phase-stat-label">智能增强</div>
+    </div>
+
+  </div>
+
+  <!-- Metrics summary -->
+  <div class="metrics-bar">
+    <div class="metric"><div class="metric-value">57</div><div class="metric-label">覆盖城市</div></div>
+    <div class="metric"><div class="metric-value">126</div><div class="metric-label">岗位类型</div></div>
+    <div class="metric"><div class="metric-value">13</div><div class="metric-label">行业分类</div></div>
+    <div class="metric"><div class="metric-value">5</div><div class="metric-label">学历层次</div></div>
+    <div class="metric"><div class="metric-value">7</div><div class="metric-label">经验等级</div></div>
+    <div class="metric"><div class="metric-value">100+</div><div class="metric-label">技能关键词</div></div>
+    <div class="metric"><div class="metric-value">8</div><div class="metric-label">图表种类</div></div>
+    <div class="metric"><div class="metric-value">6</div><div class="metric-label">流水线阶段</div></div>
+  </div>
+
+</div>
+
+</body>
+</html>

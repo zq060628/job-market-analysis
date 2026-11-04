@@ -1,0 +1,134 @@
+{% extends 'base.html' %}
+{% block title %}系统管理 - 职瞰未来{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>系统管理</h1>
+    <p>用户管理与数据概览</p>
+</div>
+
+<!-- 统计卡片 -->
+<div class="kpi-row">
+    <div class="kpi-card">
+        <div class="kpi-icon blue"><i data-lucide="users" style="width:1.4rem;height:1.4rem;"></i></div>
+        <div class="kpi-value" id="adm-users">--</div>
+        <div class="kpi-label">注册用户</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-icon purple"><i data-lucide="crown" style="width:1.4rem;height:1.4rem;"></i></div>
+        <div class="kpi-value" id="adm-admin">--</div>
+        <div class="kpi-label">管理员数</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-icon orange"><i data-lucide="bar-chart-3" style="width:1.4rem;height:1.4rem;"></i></div>
+        <div class="kpi-value accent" id="adm-jobs">--</div>
+        <div class="kpi-label">数据总量</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-icon green"><i data-lucide="building-2" style="width:1.4rem;height:1.4rem;"></i></div>
+        <div class="kpi-value" id="adm-cities">--</div>
+        <div class="kpi-label">覆盖城市</div>
+    </div>
+</div>
+
+<!-- 用户管理 -->
+<div class="card">
+    <div class="card-header">
+        <div>
+            <div class="card-title"><i data-lucide="users" style="width:1rem;height:1rem;vertical-align:-2px;margin-right:6px;"></i>用户管理</div>
+            <div class="card-subtitle">管理系统注册用户，启用或禁用账号</div>
+        </div>
+    </div>
+    <div style="overflow-x:auto">
+        <table class="data-table">
+            <thead><tr><th>ID</th><th>登录账号</th><th>昵称</th><th>邮箱</th><th>角色</th><th>注册时间</th><th>状态</th><th>操作</th></tr></thead>
+            <tbody id="admin-user-table"><tr><td colspan="7" style="text-align:center;padding:32px;color:var(--text-muted)">加载中...</td></tr></tbody>
+        </table>
+    </div>
+    <div class="pagination" id="admin-pagination">
+        <span class="page-info" id="admin-page-info"></span>
+        <div class="page-btns" id="admin-page-btns"></div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+var adminPage = 1, adminTotalPages = 1;
+
+async function init() {
+    var user = await checkAuth();
+    if (!user) return;
+    if (user.role !== 'admin') {
+        document.querySelector('.main-content').innerHTML =
+            '<div style="text-align:center;padding:80px 20px">'+
+            '<div><i data-lucide="lock" style="width:3rem;height:3rem;stroke-width:1.5;color:var(--text-muted);margin-bottom:16px;"></i></div>'+
+            '<h2 style="color:var(--text-primary);margin-bottom:8px">无权限访问</h2>'+
+            '<p style="color:var(--text-muted)">需要管理员权限才能查看此页面</p>'+
+            '<p style="color:var(--text-muted);margin-top:8px">3秒后自动返回首页...</p></div>';
+        setTimeout(function(){ window.location.href = '/'; }, 3000);
+        return;
+    }
+    loadStats();
+    loadUsers(1);
+}
+
+async function loadStats() {
+    try {
+        var s = await api.get('/admin/stats');
+        document.getElementById('adm-users').textContent = s.total_users||0;
+        document.getElementById('adm-admin').textContent = s.admin_count||0;
+        document.getElementById('adm-jobs').textContent = (s.total_jobs||0).toLocaleString();
+        document.getElementById('adm-cities').textContent = s.total_cities||0;
+    } catch(e) { showToast('无权访问管理数据', 'error'); }
+}
+
+async function loadUsers(page) {
+    adminPage = page;
+    try {
+        var result = await api.get('/admin/users', {page:page, limit:15});
+        var items = result.items || [];
+        adminTotalPages = Math.ceil((result.total||0)/15);
+
+        var tbody = document.getElementById('admin-user-table');
+        tbody.innerHTML = items.map(function(u) {
+            return '<tr>'+
+                '<td style="color:var(--text-muted)">'+u.user_id+'</td>'+
+                '<td style="font-weight:500">'+(u.account||'--')+'</td>'+
+                '<td>'+(u.username||'--')+'</td>'+
+                '<td>'+(u.email||'<span style="color:var(--text-muted)">未设置</span>')+'</td>'+
+                '<td><span class="tag '+(u.role==='admin'?'tag-purple':'tag-blue')+'">'+(u.role_display||u.role)+'</span></td>'+
+                '<td style="font-size:0.8rem;color:var(--text-muted)">'+(u.created_at||'--')+'</td>'+
+                '<td><span class="tag '+(u.is_active?'tag-green':'tag-red')+'">'+(u.is_active?'正常':'已禁用')+'</span></td>'+
+                '<td>'+(u.role==='admin'?'<span style="color:var(--text-muted);font-size:0.78rem">管理员</span>':
+                    '<button class="btn btn-sm '+(u.is_active?'btn-danger':'btn-success')+'" onclick="toggleUser('+u.user_id+')">'+(u.is_active?'禁用':'启用')+'</button>')+'</td>'+
+                '</tr>';
+        }).join('');
+
+        document.getElementById('admin-page-info').textContent = '共 '+(result.total||0)+' 条记录';
+        var btns = document.getElementById('admin-page-btns');
+        btns.innerHTML = '';
+        if (adminTotalPages > 1) {
+            btns.innerHTML += '<button onclick="loadUsers('+(page-1)+')" '+(page<=1?'disabled':'')+'>‹</button>';
+            for (var p = Math.max(1,page-2); p <= Math.min(adminTotalPages,page+2); p++) {
+                btns.innerHTML += '<button onclick="loadUsers('+p+')" class="'+(p===page?'active':'')+'">'+p+'</button>';
+            }
+            btns.innerHTML += '<button onclick="loadUsers('+(page+1)+')" '+(page>=adminTotalPages?'disabled':'')+'>›</button>';
+        }
+    } catch(e) { showToast('加载用户列表失败', 'error'); }
+}
+
+async function toggleUser(userId) {
+    if (!confirm('确定要切换该用户状态吗？')) return;
+    try {
+        await api.post('/admin/toggle-user', {user_id:userId});
+        showToast('用户状态已更新', 'success');
+        loadUsers(adminPage);
+    } catch(e) { showToast('操作失败: '+e.message, 'error'); }
+}
+
+window.addEventListener('load', init);
+
+init();
+</script>
+{% endblock %}

@@ -1,0 +1,516 @@
+{% extends 'base.html' %}
+{% block title %}AI职业风险雷达 - 职瞰未来{% endblock %}
+
+{% block extra_css %}
+<style>
+.jr-page { display: flex; flex-direction: column; gap: 20px; }
+
+/* 搜索卡片 */
+.jr-search-card {
+    background: var(--card); border-radius: var(--radius-lg);
+    border: 1px solid var(--border); padding: 24px; box-shadow: var(--shadow-sm);
+}
+.jr-search-card .card-title { font-size: 1rem; font-weight: 700; color: var(--text-primary); margin-bottom: 16px; }
+.jr-search-row { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; }
+.jr-search-row .form-group { flex: 1; min-width: 140px; margin-bottom: 0; }
+.jr-search-row .form-group.jr-jd { flex: 2; min-width: 240px; }
+.jr-search-row textarea { width: 100%; height: 44px; padding: 11px 14px; border-radius: var(--radius); border: 1px solid #D8E0EC; font-size: 0.88rem; font-family: inherit; color: var(--text-primary); background: var(--card); resize: vertical; outline: none; }
+.jr-search-row textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.06); }
+.jr-search-row .btn { height: 44px; padding: 0 24px; white-space: nowrap; flex-shrink: 0; }
+.jr-search-row .jr-llm-toggle { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--text-muted); white-space: nowrap; cursor: pointer; padding-bottom: 11px; }
+.jr-search-row .jr-llm-toggle input { accent-color: var(--primary); }
+
+.jr-quick-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border-light); }
+.jr-quick-label { font-size: 0.78rem; color: var(--text-muted); display: flex; align-items: center; white-space: nowrap; }
+.jr-quick-tag { padding: 4px 14px; border-radius: 20px; border: 1px solid var(--border-light); background: var(--bg); cursor: pointer; font-size: 0.78rem; color: var(--text-body); font-weight: 500; transition: all 0.2s; white-space: nowrap; }
+.jr-quick-tag:hover { background: var(--primary-light); color: var(--primary); border-color: var(--primary); }
+
+/* 状态区 */
+.jr-loading, .jr-empty-state { text-align: center; padding: 60px 20px; display: none; }
+.jr-loading.show, .jr-empty-state.show { display: block; }
+.jr-empty-state .empty-icon { font-size: 3.5rem; margin-bottom: 14px; display: block; }
+.jr-empty-state h3 { color: var(--text-primary); margin-bottom: 8px; font-size: 1.1rem; }
+.jr-empty-state p { font-size: 0.85rem; line-height: 1.6; color: var(--text-muted); }
+.jr-spinner { width: 40px; height: 40px; border: 3px solid var(--border); border-top-color: var(--primary); border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 12px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* 结果区：初始隐藏，通过 .show 切换为 flex；图表通过双重 rAF 延迟渲染确保布局就绪 */
+.jr-result-area { display: none; flex-direction: column; gap: 20px; }
+.jr-result-area.show { display: flex; }
+
+/* KPI */
+.jr-kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.jr-kpi-card { background: var(--card); border-radius: var(--radius); border: 1px solid var(--border); padding: 20px 22px; text-align: center; transition: all 0.25s; }
+.jr-kpi-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+.jr-kpi-card .kpi-value { font-size: 2rem; font-weight: 800; line-height: 1.1; }
+.jr-kpi-card .kpi-label { font-size: 0.78rem; color: var(--text-muted); margin-top: 6px; }
+.jr-kpi-card .kpi-sub { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }
+
+/* 图表 */
+.jr-chart-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.jr-chart-panel { background: var(--card); border-radius: var(--radius-lg); border: 1px solid var(--border); padding: 20px; box-shadow: var(--shadow-sm); }
+.jr-chart-title { font-size: 0.9rem; font-weight: 600; color: var(--text-primary); margin-bottom: 8px; }
+.jr-chart-box { width: 100%; height: 330px; }
+
+/* 面板 */
+.jr-panel { background: var(--card); border-radius: var(--radius-lg); border: 1px solid var(--border); padding: 20px; box-shadow: var(--shadow-sm); }
+.jr-panel .panel-title { font-size: 0.92rem; font-weight: 600; color: var(--text-primary); margin-bottom: 14px; }
+.jr-explain-text { line-height: 1.85; font-size: 0.88rem; color: var(--text-body); }
+.jr-explain-text p { margin-bottom: 10px; }
+.jr-explain-text strong { color: var(--text-primary); }
+
+/* 转型建议 */
+.jr-transition-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.jr-transition-card { background: var(--bg); border-radius: var(--radius); border: 1px solid var(--border-light); padding: 18px; transition: all 0.2s; }
+.jr-transition-card:hover { box-shadow: var(--shadow); border-color: var(--primary); transform: translateY(-2px); background: var(--card); }
+.tc-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.tc-target { font-size: 0.95rem; font-weight: 600; color: var(--text-primary); }
+.tc-sim { font-size: 0.73rem; font-weight: 700; padding: 4px 12px; border-radius: 14px; flex-shrink: 0; }
+.tc-section-label { font-size: 0.73rem; color: var(--text-muted); margin-bottom: 6px; }
+.tc-skills { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
+.tc-skill-tag { padding: 3px 10px; border-radius: 5px; font-size: 0.72rem; background: #FEF2F2; color: #DC2626; font-weight: 500; }
+.tc-path { font-size: 0.78rem; color: var(--text-secondary); line-height: 1.6; border-top: 1px solid var(--border-light); padding-top: 10px; }
+
+/* 历史 */
+.jr-history-panel { background: var(--card); border-radius: var(--radius-lg); border: 1px solid var(--border); padding: 18px; box-shadow: var(--shadow-sm); }
+.jr-history-list { max-height: 200px; overflow-y: auto; }
+.jr-history-item { padding: 9px 12px; border-radius: var(--radius); cursor: pointer; transition: background 0.15s; display: flex; justify-content: space-between; align-items: center; }
+.jr-history-item:hover { background: var(--hover-bg); }
+.jr-history-item + .jr-history-item { border-top: 1px solid var(--border-light); }
+.hi-left { min-width: 0; }
+.hi-job { font-weight: 500; font-size: 0.82rem; color: var(--text-body); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hi-time { font-size: 0.7rem; color: var(--text-muted); margin-top: 2px; }
+.hi-right { text-align: right; flex-shrink: 0; margin-left: 12px; }
+.hi-score { font-size: 0.85rem; font-weight: 700; }
+.hi-level { font-size: 0.68rem; }
+
+@media (max-width: 1200px) { .jr-chart-row, .jr-transition-grid { grid-template-columns: 1fr; } }
+@media (max-width: 768px) {
+    .jr-kpi-row { grid-template-columns: repeat(2, 1fr); }
+    .jr-search-row { flex-direction: column; }
+    .jr-search-row .form-group { min-width: 100%; }
+    .jr-search-row .btn { width: 100%; }
+}
+@media (max-width: 480px) { .jr-kpi-row { grid-template-columns: 1fr; } }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="jr-page">
+    <!-- 搜索区 -->
+    <div class="jr-search-card">
+        <div class="card-title"><i data-lucide="target"></i> 岗位AI替代风险分析</div>
+        <div class="jr-search-row">
+            <div class="form-group"><label class="form-label">岗位名称 *</label><input type="text" class="form-input" id="jrJobName" placeholder="中英文均可，如：行政专员、客服、nurse、programmer..."></div>
+            <div class="form-group"><label class="form-label">城市</label><input type="text" class="form-input" id="jrCity" placeholder="如：杭州"></div>
+            <div class="form-group"><label class="form-label">行业</label><select class="form-select" id="jrIndustry"><option value="">不限行业</option></select></div>
+            <div class="form-group jr-jd"><label class="form-label">岗位描述 / JD <span style="color:var(--text-muted);font-weight:400;">（粘贴JD文本更精准）</span></label><textarea id="jrJdText" rows="1" placeholder="示例：负责客户咨询回复、订单问题处理、售后跟进、客户信息整理、定期输出客服日报..."></textarea></div>
+            <label class="jr-llm-toggle"><input type="checkbox" id="jrUseLLM"> AI增强</label>
+            <button class="btn btn-primary" onclick="doAnalyze()">开始分析</button>
+        </div>
+        <div class="jr-quick-bar">
+            <span class="jr-quick-label">快速体验：</span>
+            <span class="jr-quick-tag" onclick="quickAnalyze('行政专员','负责公司文件整理、会议安排、行政报表统计、办公用品采购等工作','杭州','互联网')"><i data-lucide="briefcase"></i> 行政专员</span>
+            <span class="jr-quick-tag" onclick="quickAnalyze('客服专员','负责客户咨询回复、订单问题处理、售后问题跟进、客户信息整理、定期输出客服日报','深圳','电商')"><i data-lucide="headphones"></i> 客服专员</span>
+            <span class="jr-quick-tag" onclick="quickAnalyze('数据录入员','负责数据采集、信息录入、数据核对、报表整理','北京','金融')"><i data-lucide="keyboard"></i> 数据录入员</span>
+            <span class="jr-quick-tag" onclick="quickAnalyze('会计','负责日常账务处理、发票管理、税务申报、财务报表编制','上海','财务')"><i data-lucide="calculator"></i> 会计</span>
+            <span class="jr-quick-tag" onclick="quickAnalyze('初级程序员','负责后端API开发、数据库设计、代码维护、技术文档编写','北京','互联网')"><i data-lucide="code-2"></i> 初级程序员</span>
+            <span class="jr-quick-tag" onclick="quickAnalyze('护士','负责患者生命体征监测、护理记录、药物管理、患者安抚、跨科室沟通','杭州','医疗')"><i data-lucide="heart-pulse"></i> 护士</span>
+            <span class="jr-quick-label" style="margin-left:6px;">EN：</span>
+            <span class="jr-quick-tag" onclick="quickAnalyze('nurse','Monitor patient vital signs. Maintain patient records. Administer medications. Provide emotional support to patients.','New York','medical')"><i data-lucide="heart-pulse"></i> Nurse</span>
+            <span class="jr-quick-tag" onclick="quickAnalyze('programmer','Develop REST APIs and backend services. Write unit tests and integration tests. Review code from team members. Maintain technical documentation.','SF','tech')"><i data-lucide="code-2"></i> Programmer</span>
+            <span class="jr-quick-tag" onclick="quickAnalyze('chef','Prepare and cook dishes. Manage kitchen inventory and supplies. Develop new menu items. Ensure food safety and hygiene standards.','Paris','restaurant')"><i data-lucide="utensils-crossed"></i> Chef</span>
+        </div>
+    </div>
+
+    <!-- 加载 -->
+    <div class="jr-loading" id="jrLoading"><div class="jr-spinner"></div><p style="font-size:0.85rem;color:var(--text-muted);">正在分析岗位风险，请稍候...</p></div>
+
+    <!-- 空状态 -->
+    <div class="jr-empty-state show" id="jrEmpty"><span class="empty-icon"><i data-lucide="shield"></i></span><h3>AI职业风险雷达</h3><p>在上方输入岗位名称（支持中/英文），一键评估AI替代风险<br>获取任务级风险分析和职业转型建议</p><p style="font-size:0.75rem;color:var(--text-muted);">支持 20+ 标准岗位画像 · 30+ 类别 · 中英文别名自动匹配</p></div>
+
+    <!-- 结果区 -->
+    <div class="jr-result-area" id="jrResult">
+        <div class="jr-result-header" id="jrResultHeader" style="display:none;margin-bottom:16px;padding:14px 18px;background:var(--primary-light);border-radius:var(--radius);border-left:4px solid var(--primary);">
+            <span style="font-weight:600;color:var(--text-primary);" id="jrResultJobName"></span>
+            <span style="font-size:0.78rem;color:var(--text-muted);margin-left:8px;" id="jrResultMatch"></span>
+        </div>
+        <div class="jr-kpi-row" id="jrKpiRow"></div>
+        <div class="jr-chart-row">
+            <div class="jr-chart-panel"><div class="jr-chart-title"><i data-lucide="bar-chart-3"></i> 任务风险评分</div><div class="jr-chart-box" id="jrTaskBar"></div></div>
+            <div class="jr-chart-panel"><div class="jr-chart-title"><i data-lucide="trending-up"></i> 风险维度雷达图</div><div class="jr-chart-box" id="jrRadar"></div></div>
+        </div>
+        <div class="jr-chart-row">
+            <div class="jr-chart-panel"><div class="jr-chart-title"><i data-lucide="chart-pie"></i> 任务结构占比</div><div class="jr-chart-box" id="jrPie"></div></div>
+            <div class="jr-chart-panel"><div class="jr-chart-title"><i data-lucide="microscope"></i> 7维度风险评分</div><div class="jr-chart-box" id="jrDimBar"></div></div>
+        </div>
+        <div class="jr-panel"><div class="panel-title"><i data-lucide="search"></i> 任务拆解分析</div><div style="overflow-x:auto;"><table class="data-table" id="jrTaskTable"><thead><tr><th>任务名称</th><th>任务类型</th><th>权重</th><th>风险评分</th><th>风险等级</th><th>风险说明</th></tr></thead><tbody></tbody></table></div></div>
+        <div class="jr-panel"><div class="panel-title"><i data-lucide="lightbulb"></i> 风险分析报告</div><div class="jr-explain-text" id="jrExplainText"></div></div>
+        <div class="jr-panel" id="jrTransitions" style="display:none;"><div class="panel-title"><i data-lucide="rocket"></i> 职业转型建议</div><div class="jr-transition-grid" id="jrTransitionGrid"></div></div>
+    </div>
+
+    <!-- 历史 -->
+    <div class="jr-history-panel"><div class="panel-title" style="margin-bottom:10px;font-size:0.88rem;font-weight:600;"><i data-lucide="scroll-text"></i> 最近分析记录</div><div class="jr-history-list" id="jrHistory"><div style="text-align:center;padding:10px;font-size:0.8rem;color:var(--text-muted);">加载中...</div></div></div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function() {
+'use strict';
+var _charts = {};
+var _currentResult = null;
+
+function _gc(id) { return document.getElementById(id); }
+
+// ===== 工具函数 =====
+function _levelColor(level) {
+    var map = {'极低风险':'#22C55E','低风险':'#60A5FA','中风险':'#F59E0B','较高风险':'#F97316','高风险':'#DC2626'};
+    return map[level] || '#94A3B8';
+}
+function _esc(s) {
+    if (s === null || s === undefined) return '';
+    var d = document.createElement('div');
+    d.textContent = String(s);
+    return d.innerHTML;
+}
+function _escAttr(s) {
+    if (!s) return '';
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+// 委托点击 — 历史记录项
+function _onHistoryClick(e) {
+    var el = e.target.closest('.jr-history-item');
+    if (!el) return;
+    var job = el.getAttribute('data-job') || '';
+    var city = el.getAttribute('data-city') || '';
+    var ind = el.getAttribute('data-industry') || '';
+    replayAnalysis(job, city, ind);
+}
+
+// ===== 页面初始化 =====
+(async function init() {
+    try { await checkAuth(); } catch(e) { return; }
+    loadIndustryOptions();
+    loadHistory();
+})();
+
+function loadIndustryOptions() {
+    fetch('/api/industry-categories').then(function(r){return r.json()}).then(function(d){
+        if (!d || !d.data) return;
+        var sel = _gc('jrIndustry');
+        if (!sel) return;
+        d.data.forEach(function(c){
+            var o = document.createElement('option');
+            o.value = c.name; o.textContent = c.name + ' (' + (c.job_count||0) + ')';
+            sel.appendChild(o);
+        });
+    }).catch(function(e){ console.log('Industry load:', e); });
+}
+
+function loadHistory() {
+    var tok = localStorage.getItem('zhi聘_auth_token') || '';
+    fetch('/api/job-risk/history/', {headers:{'Authorization':'Bearer '+tok},credentials:'include'})
+    .then(function(r){return r.json()})
+    .then(function(d){
+        var c = _gc('jrHistory'); if (!c) return;
+        if (!d || !d.data || !d.data.items || !d.data.items.length) {
+            c.innerHTML = '<div style="text-align:center;padding:10px;font-size:0.8rem;color:var(--text-muted);">暂无分析记录</div>';
+            return;
+        }
+        var h = '';
+        d.data.items.forEach(function(it){
+            var col = _levelColor(it.risk_level);
+            h += '<div class="jr-history-item" data-job="'+_escAttr(it.job_name)+'" data-city="'+_escAttr(it.city||'')+'" data-industry="'+_escAttr(it.industry||'')+'">';
+            h += '<div class="hi-left"><div class="hi-job">'+_esc(it.job_name)+'</div><div class="hi-time">'+it.created_at+'</div></div>';
+            h += '<div class="hi-right"><div class="hi-score" style="color:'+col+'">'+it.risk_score+'分</div><div class="hi-level" style="color:'+col+'">'+it.risk_level+'</div></div>';
+            h += '</div>';
+        });
+        c.innerHTML = h;
+        // 委托事件监听（避免 inline onclick XSS 风险）
+        c.removeEventListener('click', _onHistoryClick);
+        c.addEventListener('click', _onHistoryClick);
+    }).catch(function(e){ console.log('History load:', e); });
+}
+
+// ===== 核心分析 =====
+window.doAnalyze = async function() {
+    var jobName = (_gc('jrJobName').value||'').trim();
+    if (!jobName) { showToast('请输入岗位名称','error'); return; }
+
+    var jdText = (_gc('jrJdText').value||'').trim();
+    var city = (_gc('jrCity').value||'').trim();
+    var industry = _gc('jrIndustry').value;
+    var useLLM = _gc('jrUseLLM').checked;
+    var tok = localStorage.getItem('zhi聘_auth_token') || '';
+
+    // 显示加载
+    _hide('jrEmpty'); _hide('jrResult'); _show('jrLoading');
+    _hideResultHeader();
+    _destroyCharts();
+
+    try {
+        var resp = await fetch('/api/job-risk/analyze/', {
+            method:'POST',
+            headers:{'Content-Type':'application/json','Authorization':'Bearer '+tok},
+            credentials:'include',
+            body: JSON.stringify({job_name:jobName, jd_text:jdText, city:city, industry:industry, use_llm:useLLM})
+        });
+        var d = await resp.json();
+        console.log('[JobRisk] API response:', d);
+
+        if (d.code !== 200) {
+            showToast(d.msg || '分析失败','error');
+            _hide('jrLoading'); _show('jrEmpty'); return;
+        }
+        _currentResult = d.data;
+        _hide('jrLoading');
+        _show('jrResult');
+        renderResult(d.data);
+        loadHistory();
+        _gc('jrResult').scrollIntoView({behavior:'smooth',block:'start'});
+    } catch(e) {
+        console.error('[JobRisk] Fetch error:', e);
+        showToast('网络错误：'+e.message,'error');
+        _hide('jrLoading'); _show('jrEmpty');
+    }
+};
+
+function _show(id) { var el = _gc(id); if (el) el.classList.add('show'); }
+function _hide(id) { var el = _gc(id); if (el) el.classList.remove('show'); }
+function _hideResultHeader() { var el = _gc('jrResultHeader'); if (el) el.style.display = 'none'; }
+
+// ===== 渲染结果 =====
+function renderResult(d) {
+    if (!d) return;
+    console.log('[JobRisk] renderResult, risk_score:', d.risk_score, 'risk_level:', d.risk_level);
+
+    // --- 结果头部：显示岗位名 + 匹配信息 ---
+    var hdr = _gc('jrResultHeader');
+    var hdrName = _gc('jrResultJobName');
+    var hdrMatch = _gc('jrResultMatch');
+    if (hdr && hdrName) {
+        hdrName.textContent = '分析岗位：' + (d.job_name || '');
+        if (hdrMatch) {
+            var orig = d.original_job_name || '';
+            var std = d.job_name || '';
+            if (orig && orig.toLowerCase() !== std.toLowerCase() && orig !== std) {
+                hdrMatch.textContent = '（原名：' + orig + ' → 匹配为标准岗位：' + std + '）';
+                hdrMatch.style.display = 'inline';
+            } else {
+                hdrMatch.textContent = '';
+                hdrMatch.style.display = 'none';
+            }
+        }
+        hdr.style.display = 'block';
+    }
+
+    // --- KPI HTML ---
+    var sc = _levelColor(d.risk_level);
+    var tc = d.trend === '风险上升' ? '#DC2626' : d.trend === '风险下降' ? '#22C55E' : '#F59E0B';
+    var kpiHtml =
+        '<div class="jr-kpi-card"><div class="kpi-value" style="color:'+sc+'">'+(d.risk_score||0)+' / 100</div><div class="kpi-label">综合替代风险指数</div><div class="kpi-sub">满分100 · '+_esc(d.risk_level)+'</div></div>' +
+        '<div class="jr-kpi-card"><div class="kpi-value" style="color:#DC2626;">'+(d.automation_ratio||0)+'%</div><div class="kpi-label">AI可替代任务占比</div><div class="kpi-sub">高风险自动化任务</div></div>' +
+        '<div class="jr-kpi-card"><div class="kpi-value" style="color:#F59E0B;">'+(d.augmentation_ratio||0)+'%</div><div class="kpi-label">AI增强任务占比</div><div class="kpi-sub">人机协作型任务</div></div>' +
+        '<div class="jr-kpi-card"><div class="kpi-value" style="color:#22C55E;">'+(d.human_only_ratio||0)+'%</div><div class="kpi-label">人类优势任务占比</div><div class="kpi-sub">AI难以替代</div></div>' +
+        '<div class="jr-kpi-card"><div class="kpi-value" style="color:'+sc+'">'+_esc(d.risk_level)+'</div><div class="kpi-label">风险等级</div><div class="kpi-sub">基于7维度综合评估</div></div>' +
+        '<div class="jr-kpi-card"><div class="kpi-value" style="font-size:1.2rem;color:'+tc+'">'+_esc(d.trend)+'</div><div class="kpi-label">未来3年趋势</div><div class="kpi-sub">基于市场数据预估</div></div>';
+    var kpiRow = _gc('jrKpiRow');
+    if (kpiRow) kpiRow.innerHTML = kpiHtml;
+
+    // --- 图表渲染（延迟确保容器可见且布局完成） ---
+    // 双重 rAF 确保 display:none→flex 后布局完成再初始化图表
+    requestAnimationFrame(function() {
+        requestAnimationFrame(function() {
+            if (!_echartsOk()) {
+                console.error('[JobRisk] 跳过图表渲染：ECharts 不可用');
+                return;
+            }
+            _safeRender(function(){ _renderTaskBar(d.task_analysis); }, 'TaskBar');
+            _safeRender(function(){ _renderRadar(d.dimension_scores); }, 'Radar');
+            _safeRender(function(){ _renderPie(d.automation_ratio||0, d.augmentation_ratio||0, d.human_only_ratio||0); }, 'Pie');
+            _safeRender(function(){ _renderDimBar(d.dimension_scores); }, 'DimBar');
+            // 显式触发所有图表 resize，确保尺寸正确
+            Object.values(_charts).forEach(function(c) {
+                if (c && !c.isDisposed()) { try { c.resize(); } catch(e) {} }
+            });
+        });
+    });
+
+    // --- 任务表格 ---
+    _renderTaskTable(d.task_analysis);
+
+    // --- 解释 ---
+    var expl = d.explanation || '';
+    // 1) 转义用户可见的 HTML 特殊字符，2) **粗体** → <strong>，3) 双换行分段，4) 单换行
+    expl = _esc(expl);
+    expl = expl.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\n\n/g,'</p><p>').replace(/\n/g,'<br>');
+    var et = _gc('jrExplainText'); if (et) et.innerHTML = '<p>'+expl+'</p>';
+
+    // --- 转型建议 ---
+    var tp = _gc('jrTransitions');
+    var tg = _gc('jrTransitionGrid');
+    if (d.suggestions && d.suggestions.length && tp && tg) {
+        tp.style.display = 'block';
+        var th = '';
+        d.suggestions.forEach(function(s){
+            var sc2 = (s.similarity_score||0) >= 70 ? '#22C55E' : (s.similarity_score||0) >= 50 ? '#F59E0B' : '#94A3B8';
+            th += '<div class="jr-transition-card">';
+            th += '<div class="tc-top"><span class="tc-target">'+_esc(s.target_job)+'</span><span class="tc-sim" style="background:'+sc2+'20;color:'+sc2+'">匹配度 '+(s.similarity_score||0)+'%</span></div>';
+            if (s.missing_skills && s.missing_skills.length) {
+                th += '<div class="tc-section-label">需要补充技能：</div><div class="tc-skills">';
+                s.missing_skills.forEach(function(sk){ th += '<span class="tc-skill-tag">'+_esc(sk)+'</span>'; });
+                th += '</div>';
+            }
+            if (s.learning_path) th += '<div class="tc-path"><i data-lucide="book-open"></i> <strong>学习路径：</strong>'+_esc(s.learning_path)+'</div>';
+            th += '</div>';
+        });
+        tg.innerHTML = th;
+    } else if (tp) {
+        tp.style.display = 'none';
+    }
+}
+
+// ===== 图表渲染 =====
+function _echartsOk() {
+    if (typeof echarts === 'undefined') { console.error('[JobRisk] ECharts 未加载，请检查 CDN'); return false; }
+    return true;
+}
+function _destroyCharts() {
+    ['jrTaskBar','jrRadar','jrPie','jrDimBar'].forEach(function(id){
+        if (_charts[id]) { try { _charts[id].dispose(); } catch(e) {} delete _charts[id]; }
+    });
+}
+
+function _chartInit(domId) {
+    if (!_echartsOk()) return null;
+    var dom = _gc(domId);
+    if (!dom) { console.warn('[JobRisk] _chartInit: dom not found:', domId); return null; }
+    // 确保容器有尺寸，否则 ECharts 以 0×0 初始化
+    var w = dom.clientWidth, h = dom.clientHeight;
+    if (w <= 0 || h <= 0) {
+        console.warn('[JobRisk] _chartInit: zero-size container:', domId, w, h, '— will resize after render');
+    }
+    // 先销毁 DOM 上可能残留的旧 echarts 实例
+    try {
+        var existing = echarts.getInstanceByDom(dom);
+        if (existing) existing.dispose();
+    } catch(e) {}
+    if (_charts[domId]) { try { _charts[domId].dispose(); } catch(e) {} delete _charts[domId]; }
+    try {
+        var c = echarts.init(dom, null, {renderer:'canvas'});
+        _charts[domId] = c;
+        return c;
+    } catch(e) {
+        console.error('[JobRisk] echarts.init failed for', domId, e);
+        return null;
+    }
+}
+
+function _safeRender(fn, name) {
+    try { fn(); } catch(e) { console.error('[JobRisk] chart render error:', name, e); }
+}
+
+function _renderTaskBar(tasks) {
+    if (!tasks || !tasks.length) return;
+    var c = _chartInit('jrTaskBar'); if (!c) return;
+    var names = tasks.map(function(t){ var n = t.task_name||''; return n.length>8 ? n.substring(0,8)+'…' : n; });
+    var scores = tasks.map(function(t){ return t.risk_score||0; });
+    var colors = scores.map(function(s){ if(s>=81)return'#DC2626';if(s>=61)return'#F97316';if(s>=41)return'#F59E0B';if(s>=21)return'#60A5FA';return'#22C55E'; });
+    c.setOption({
+        tooltip:{trigger:'axis',axisPointer:{type:'shadow'},formatter:function(p){var i=p[0].dataIndex,t=tasks[i];return '<strong>'+_esc(t.task_name)+'</strong><br/>风险评分：<b style="color:'+colors[i]+'">'+(t.risk_score||0)+'分</b><br/>类型：'+_esc(t.task_type)+'<br/>等级：'+_esc(t.risk_level);}},
+        grid:{left:'3%',right:'5%',top:'10%',bottom:'15%'},
+        xAxis:{type:'category',data:names,axisLabel:{fontSize:11,rotate:names.length>5?25:0,color:'#667085'},axisTick:{show:false}},
+        yAxis:{type:'value',max:100,axisLabel:{fontSize:10,color:'#98A2B3'},splitLine:{lineStyle:{color:'#EDF1F7',type:'dashed'}}},
+        series:[{type:'bar',barWidth:'45%',data:scores.map(function(v,i){return{value:v,itemStyle:{color:colors[i],borderRadius:[6,6,0,0]}};}),label:{show:true,position:'top',fontSize:10,color:'#667085',formatter:'{c}'},markLine:{silent:true,symbol:'none',data:[{yAxis:65,label:{formatter:'替代线',fontSize:10,color:'#DC2626'},lineStyle:{color:'#DC2626',type:'dashed'}},{yAxis:40,label:{formatter:'增强线',fontSize:10,color:'#F59E0B'},lineStyle:{color:'#F59E0B',type:'dashed'}}]}}]
+    }, true);
+}
+
+function _renderRadar(ds) {
+    if (!ds) return;
+    var c = _chartInit('jrRadar'); if (!c) return;
+    var labels = {repetitive:'重复性',rule_based:'规则化',digital:'数字化',text_data_processing:'文本/数据',ai_maturity:'AI成熟度',human_interaction:'人际交互',offline_dependency:'线下依赖'};
+    var keys = Object.keys(labels);
+    var vals = keys.map(function(k){return ds[k]||50;});
+    c.setOption({
+        tooltip:{formatter:function(p){return p.name+'：<b>'+p.value+'分</b>';}},
+        legend:{data:['风险维度'],bottom:0,textStyle:{fontSize:10,color:'#667085'}},
+        radar:{center:['50%','48%'],radius:'60%',indicator:keys.map(function(k){return{name:labels[k],max:100};}),axisName:{fontSize:10,color:'#667085'},splitArea:{areaStyle:{color:['#F8FAFC','#fff']}}},
+        series:[{type:'radar',name:'风险维度',data:[{value:vals,name:'风险维度'}],symbol:'circle',symbolSize:5,lineStyle:{color:'#F97316',width:2},areaStyle:{color:'rgba(249,115,22,0.12)'},itemStyle:{color:'#F97316'}}]
+    }, true);
+}
+
+function _renderPie(auto, aug, human) {
+    var c = _chartInit('jrPie'); if (!c) return;
+    c.setOption({
+        tooltip:{trigger:'item',formatter:'{b}: {c}%'},legend:{bottom:0,textStyle:{fontSize:11,color:'#667085'}},
+        series:[{type:'pie',radius:['50%','75%'],center:['50%','47%'],avoidLabelOverlap:false,itemStyle:{borderRadius:4,borderColor:'#fff',borderWidth:2},label:{show:true,formatter:'{b}\n{c}%',fontSize:10},emphasis:{label:{fontSize:14,fontWeight:'bold'}},data:[{value:auto,name:'AI可替代',itemStyle:{color:'#DC2626'}},{value:aug,name:'AI增强',itemStyle:{color:'#F59E0B'}},{value:human,name:'人类优势',itemStyle:{color:'#22C55E'}}]}]
+    }, true);
+}
+
+function _renderDimBar(ds) {
+    if (!ds) return;
+    var c = _chartInit('jrDimBar'); if (!c) return;
+    var labels = {repetitive:'重复性',rule_based:'规则化',digital:'数字化',text_data_processing:'文本/数据',ai_maturity:'AI成熟度',human_interaction:'人际交互',offline_dependency:'线下依赖'};
+    var keys = Object.keys(labels);
+    var names = keys.map(function(k){return labels[k];});
+    var vals = keys.map(function(k){return ds[k]||50;});
+    var colors = vals.map(function(v){if(v>=70)return'#DC2626';if(v>=50)return'#F97316';if(v>=30)return'#F59E0B';return'#22C55E';});
+    c.setOption({
+        tooltip:{trigger:'axis',axisPointer:{type:'shadow'},formatter:function(p){var v=p[0].value,l=v>=70?'高风险维度':v>=50?'中风险维度':v>=30?'低风险维度':'人类优势维度';return p[0].name+'：<b>'+v+'分</b>（'+l+'）';}},
+        grid:{left:'3%',right:'5%',top:'6%',bottom:'12%'},
+        xAxis:{type:'category',data:names,axisLabel:{fontSize:11,rotate:20,color:'#667085'},axisTick:{show:false}},
+        yAxis:{type:'value',max:100,axisLabel:{fontSize:10,color:'#98A2B3'},splitLine:{lineStyle:{color:'#EDF1F7',type:'dashed'}}},
+        series:[{type:'bar',barWidth:'50%',data:vals.map(function(v,i){return{value:v,itemStyle:{color:colors[i],borderRadius:[6,6,0,0]}};}),label:{show:true,position:'top',fontSize:10,color:'#667085',formatter:'{c}'}}]
+    }, true);
+}
+
+// ===== 任务表格 =====
+function _renderTaskTable(tasks) {
+    var tbody = document.querySelector('#jrTaskTable tbody');
+    if (!tbody) return;
+    if (!tasks || !tasks.length) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:16px;">暂无任务数据</td></tr>';
+        return;
+    }
+    var h = '';
+    tasks.forEach(function(t){
+        var lc = _levelColor(t.risk_level);
+        h += '<tr>';
+        h += '<td style="font-weight:500;">'+_esc(t.task_name)+'</td>';
+        h += '<td><span class="tag tag-gray">'+_esc(t.task_type)+'</span></td>';
+        h += '<td>'+Math.round((t.weight||0)*100)+'%</td>';
+        h += '<td style="font-weight:600;color:'+lc+';">'+(t.risk_score||0)+'分</td>';
+        h += '<td><span class="tag" style="background:'+lc+'15;color:'+lc+';">'+_esc(t.risk_level)+'</span></td>';
+        h += '<td style="font-size:0.78rem;max-width:220px;">'+_esc(t.explanation||'')+'</td>';
+        h += '</tr>';
+    });
+    tbody.innerHTML = h;
+}
+
+// ===== 快捷操作 =====
+window.quickAnalyze = function(job, jd, city, ind) {
+    var a=_gc('jrJobName'); if(a)a.value=job;
+    var b=_gc('jrJdText'); if(b)b.value=jd||'';
+    var c=_gc('jrCity'); if(c)c.value=city||'';
+    var d=_gc('jrIndustry'); if(d)d.value=ind||'';
+    doAnalyze();
+};
+window.replayAnalysis = function(job, city, ind) {
+    var a=_gc('jrJobName'); if(a)a.value=job;
+    var c=_gc('jrCity'); if(c)c.value=city||'';
+    var d=_gc('jrIndustry'); if(d)d.value=ind||'';
+    var b=_gc('jrJdText'); if(b)b.value='';
+    doAnalyze();
+};
+
+// ===== 图表 resize =====
+window.addEventListener('resize', function(){
+    Object.values(_charts).forEach(function(c){
+        if (c && !c.isDisposed()) { try { c.resize(); } catch(e) {} }
+    });
+});
+
+})();
+</script>
+{% endblock %}

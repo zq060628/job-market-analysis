@@ -1,0 +1,361 @@
+{% extends 'base.html' %}
+{% block title %}职鼠精 AI助手 - 你的全能职场鼠精灵{% endblock %}
+
+{% block extra_css %}
+<style>
+/* ===== 职鼠精全屏布局 ===== */
+.zsj-layout { display: flex; gap: 0; height: calc(100vh - var(--toolbar-h) - 48px); margin: -12px; }
+/* 历史侧边栏 */
+.zsj-func-sidebar {
+    width: 240px; min-width: 240px; border-right: 1px solid var(--border);
+    background: var(--card); display: flex; flex-direction: column;
+    border-radius: var(--radius-lg) 0 0 var(--radius-lg); overflow: hidden;
+    transition: width 0.2s, min-width 0.2s, opacity 0.15s; position: relative;
+}
+.zsj-func-sidebar.collapsed { width: 0; min-width: 0; border-right: none; opacity: 0; pointer-events: none; }
+.zsj-func-header {
+    padding: 14px 16px; border-bottom: 1px solid #E5E7EB; background: #FAFAFA;
+    display: flex; align-items: center; justify-content: space-between;
+}
+.zsj-func-header .zsj-func-title { font-size: 0.8rem; font-weight: 600; color: #6B7280; text-transform: uppercase; letter-spacing: 0.5px; white-space: nowrap; }
+.zsj-func-header .zsj-toggle-btn {
+    width: 28px; height: 28px; border-radius: 4px; border: none; background: transparent;
+    color: #9CA3AF; cursor: pointer; font-size: 0.85rem; transition: background 0.15s, color 0.15s;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.zsj-func-header .zsj-toggle-btn:hover { background: #E5E7EB; color: #374151; }
+.zsj-func-nav { flex: 1; padding: 4px; overflow-y: auto; }
+.zsj-expand-btn {
+    width: 24px; height: 48px; border-radius: 0 6px 6px 0; border: 1px solid #E5E7EB; border-left: none;
+    background: #fff; color: #9CA3AF; cursor: pointer; font-size: 0.7rem;
+    transition: background 0.15s, color 0.15s, opacity 0.15s;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none; align-self: center; flex-shrink: 0;
+}
+.zsj-expand-btn:hover { background: #F3F4F6; color: #374151; }
+.zsj-func-sidebar.collapsed + .zsj-expand-btn { opacity: 1; pointer-events: auto; }
+.zsj-session-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    padding: 9px 12px; border-radius: 6px; cursor: pointer; transition: background 0.1s; margin-bottom: 1px;
+}
+.zsj-session-item:hover { background: #F3F4F6; }
+.zsj-session-item.active { background: #F3F4F6; }
+.zsj-session-item .zsj-session-title { font-size: 0.8rem; color: #374151; font-weight: 500; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.zsj-session-item.active .zsj-session-title { color: #111827; font-weight: 600; }
+.zsj-session-item .zsj-session-time { font-size: 0.65rem; color: #9CA3AF; flex-shrink: 0; }
+.zsj-session-item .zsj-session-delete {
+    opacity: 0; width: 22px; height: 22px; border-radius: 4px; border: none; background: transparent;
+    color: #9CA3AF; cursor: pointer; font-size: 0.85rem; flex-shrink: 0; transition: all 0.1s;
+    display: flex; align-items: center; justify-content: center;
+}
+.zsj-session-item:hover .zsj-session-delete { opacity: 1; }
+.zsj-session-item .zsj-session-delete:hover { background: #FEE2E2; color: #EF4444; }
+.zsj-func-footer { padding: 10px 16px; border-top: 1px solid #E5E7EB; text-align: center; }
+
+/* 对话区 */
+.zsj-chat-main { flex: 1; display: flex; flex-direction: column; background: var(--bg); min-width: 0; overflow: hidden; }
+.zsj-welcome-panel { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 24px; text-align: center; }
+.zsj-welcome-panel .welcome-mascot {
+    width: 100px; height: 100px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 3.2rem; margin-bottom: 20px; overflow: hidden; animation: zsj-float 3s ease-in-out infinite;
+}
+@keyframes zsj-float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+.zsj-welcome-panel h1 { font-size: 1.5rem; font-weight: 700; color: #111827; margin-bottom: 8px; }
+.zsj-welcome-panel .welcome-subtitle { font-size: 0.9rem; color: var(--text-muted); max-width: 480px; line-height: 1.6; margin-bottom: 24px; }
+.zsj-topic-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 620px; width: 100%; }
+.zsj-topic-card { padding: 16px 14px; border-radius: 14px; border: 1px solid var(--border); background: var(--card); cursor: pointer; transition: all 0.2s; text-align: center; }
+.zsj-topic-card:hover { border-color: #D1D5DB; background: #F9FAFB; transform: translateY(-1px); box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.zsj-topic-card .topic-icon { margin-bottom: 6px; }
+.zsj-topic-card .topic-icon svg { width: 1.8rem; height: 1.8rem; }
+.zsj-topic-card .topic-label { font-size: 0.82rem; font-weight: 600; color: var(--text-primary); }
+.zsj-topic-card .topic-desc { font-size: 0.7rem; color: var(--text-muted); margin-top: 2px; }
+
+/* 消息区 */
+.zsj-messages-area { flex: 1; overflow-y: auto; padding: 20px 28px; display: flex; flex-direction: column; gap: 16px; }
+.zsj-msg-row { display: flex; gap: 12px; max-width: 82%; }
+.zsj-msg-row.user { align-self: flex-end; flex-direction: row-reverse; }
+.zsj-msg-row.assistant { align-self: flex-start; }
+.zsj-msg-avatar { width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.zsj-msg-body { min-width: 0; }
+.zsj-msg-bubble { padding: 14px 18px; border-radius: 16px; font-size: 0.9rem; line-height: 1.7; word-break: break-word; }
+.zsj-msg-row.assistant .zsj-msg-bubble { background: var(--card); border: 1px solid var(--border-light); border-top-left-radius: 4px; color: var(--text-body); }
+.zsj-msg-row.user .zsj-msg-bubble { background: var(--primary, #2563EB); color: #fff; border-top-right-radius: 4px; }
+.zsj-msg-bubble p { margin: 0 0 8px; }
+.zsj-msg-bubble p:last-child { margin-bottom: 0; }
+.zsj-msg-bubble ul, .zsj-msg-bubble ol { margin: 6px 0 10px; padding-left: 18px; }
+.zsj-msg-bubble li { margin-bottom: 3px; }
+.zsj-msg-bubble strong { font-weight: 700; }
+.zsj-msg-bubble em { opacity: 0.85; }
+.zsj-msg-bubble code { background: rgba(0,0,0,0.06); padding: 2px 6px; border-radius: 4px; font-size: 0.82em; font-family: 'SF Mono','Fira Code',monospace; }
+.zsj-msg-bubble pre { background: #F1F5F9; border-radius: 8px; padding: 12px 16px; overflow-x: auto; margin: 8px 0; font-size: 0.82em; line-height: 1.5; }
+.zsj-msg-bubble pre code { background: none; padding: 0; }
+.zsj-msg-row.user .zsj-msg-bubble code { background: rgba(255,255,255,0.2); }
+.zsj-msg-row.user .zsj-msg-bubble pre { background: rgba(0,0,0,0.2); }
+/* 消息操作栏 */
+.zsj-msg-actions { display: flex; align-items: center; gap: 4px; margin-top: 4px; padding: 0 4px; opacity: 0; transition: opacity 0.15s; }
+.zsj-msg-row:hover .zsj-msg-actions { opacity: 1; }
+.zsj-msg-actions.right { justify-content: flex-end; }
+.zsj-msg-actions button {
+    width: 24px; height: 24px; border-radius: 4px; border: none; background: transparent;
+    color: #9CA3AF; cursor: pointer; font-size: 0.75rem; transition: background 0.1s, color 0.1s;
+    display: flex; align-items: center; justify-content: center;
+}
+.zsj-msg-actions button:hover { background: #F3F4F6; color: #374151; }
+.zsj-msg-time { font-size: 0.65rem; color: #9CA3AF; margin-left: 4px; }
+
+/* 输入区 */
+.zsj-input-bar { padding: 16px 24px; border-top: 1px solid var(--border-light); background: var(--card); display: flex; gap: 10px; align-items: flex-end; }
+.zsj-input-bar textarea { flex: 1; resize: none; border: 1px solid var(--border); border-radius: 14px; padding: 10px 16px; font-size: 0.9rem; font-family: inherit; color: var(--text-primary); outline: none; max-height: 150px; line-height: 1.5; transition: border-color 0.2s; }
+.zsj-input-bar textarea:focus { border-color: #D1D5DB; box-shadow: 0 0 0 3px rgba(0,0,0,0.04); }
+.zsj-input-bar .zsj-send-btn, .zsj-input-bar .zsj-stop-btn {
+    width: 44px; height: 44px; border-radius: 10px; border: 1px solid #E5E7EB; background: #fff;
+    color: #6B7280; cursor: pointer; font-size: 1.1rem; flex-shrink: 0;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+    display: flex; align-items: center; justify-content: center;
+}
+.zsj-input-bar .zsj-send-btn:hover { background: var(--primary, #2563EB); border-color: var(--primary, #2563EB); color: #fff; }
+.zsj-input-bar .zsj-stop-btn { background: #FEF2F2; border-color: #FECACA; color: #EF4444; display: none; font-size: 0.8rem; }
+.zsj-input-bar .zsj-stop-btn:hover { background: #FEE2E2; }
+.zsj-input-bar .zsj-send-btn:disabled, .zsj-input-bar .zsj-stop-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* 响应式 */
+@media (max-width: 768px) { .zsj-func-sidebar { display: none; } .zsj-topic-grid { grid-template-columns: repeat(2, 1fr); } .zsj-msg-row { max-width: 95%; } .zsj-messages-area { padding: 12px; } }
+@media (max-width: 480px) { .zsj-topic-grid { grid-template-columns: 1fr; } .zsj-layout { height: calc(100vh - var(--toolbar-h) - 32px); } }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="zsj-layout">
+    <!-- 历史记录侧边栏 -->
+    <div class="zsj-func-sidebar" id="zsjSidebar">
+        <div class="zsj-func-header">
+            <div class="zsj-func-title">历史记录</div>
+            <div style="display:flex;align-items:center;gap:4px;">
+                <button class="btn btn-sm btn-secondary" onclick="ZSJ.newChat()" style="font-size:0.7rem;padding:4px 8px;">＋</button>
+                <button class="zsj-toggle-btn" onclick="ZSJ.toggleSidebar()" title="收起">◁</button>
+            </div>
+        </div>
+        <div class="zsj-func-nav" id="zsjSessionList">
+            <div style="text-align:center;padding:32px 16px;color:#9CA3AF;font-size:0.78rem;">暂无对话记录</div>
+        </div>
+        <div class="zsj-func-footer"><span id="zsjSessionCount" style="font-size:0.7rem;color:#9CA3AF;">共 0 个对话</span></div>
+    </div>
+    <button class="zsj-expand-btn" id="zsjExpandBtn" onclick="ZSJ.toggleSidebar()" title="展开">▷</button>
+
+    <!-- 对话主区域 -->
+    <div class="zsj-chat-main">
+        <div class="zsj-welcome-panel" id="zsjWelcomePanel">
+            <div class="welcome-mascot"><img src="/static/images/zhishujing/zsj-avatar.png" alt="职鼠精" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
+            <h1>你好！我是职鼠精</h1>
+            <p class="welcome-subtitle">你的全能职场鼠精灵，懂数据更懂你~<br>基于平台真实招聘数据，为你提供精准的职场建议</p>
+            <div class="zsj-topic-grid">
+                <div class="zsj-topic-card" onclick="ZSJ.quickTopic('帮我预测薪资，北京Java开发本科3年经验')"><div class="topic-icon"><i data-lucide="dollar-sign"></i></div><div class="topic-label">薪资预测</div><div class="topic-desc">AI精准评估市场价值</div></div>
+                <div class="zsj-topic-card" onclick="ZSJ.quickTopic('帮我分析简历有什么问题，我想投产品经理方向')"><div class="topic-icon"><i data-lucide="file-text"></i></div><div class="topic-label">简历诊断</div><div class="topic-desc">深度分析+改写建议</div></div>
+                <div class="zsj-topic-card" onclick="ZSJ.quickTopic('我准备面试字节跳动的算法岗，有什么面试技巧？')"><div class="topic-icon"><i data-lucide="target"></i></div><div class="topic-label">面试辅导</div><div class="topic-desc">技巧策略+模拟练习</div></div>
+                <div class="zsj-topic-card" onclick="ZSJ.quickTopic('帮我规划职业发展路径，我目前做前端开发2年了有点迷茫')"><div class="topic-icon"><i data-lucide="map"></i></div><div class="topic-label">职业规划</div><div class="topic-desc">分阶段发展路径</div></div>
+                <div class="zsj-topic-card" onclick="ZSJ.quickTopic('现在市场上哪些岗位薪资最高？哪些技能最吃香？')"><div class="topic-icon"><i data-lucide="trending-up"></i></div><div class="topic-label">市场行情</div><div class="topic-desc">最新招聘趋势洞察</div></div>
+                <div class="zsj-topic-card" onclick="ZSJ.quickTopic('我在深圳做数据分析3年了想跳槽，推荐一些适合我的公司')"><div class="topic-icon"><i data-lucide="building-2"></i></div><div class="topic-label">企业推荐</div><div class="topic-desc">智能匹配最佳企业</div></div>
+            </div>
+        </div>
+
+        <div class="zsj-messages-area" id="zsjMessagesArea" style="display:none;"></div>
+
+        <div class="zsj-input-bar">
+            <textarea id="zsjMessageInput" rows="1" placeholder="输入职场问题，Enter 发送，Shift+Enter 换行..." onkeydown="ZSJ.handleKey(event)"></textarea>
+            <button class="zsj-send-btn" id="zsjSendBtn" onclick="ZSJ.sendMessage()" title="发送"><i data-lucide="send"></i></button>
+            <button class="zsj-stop-btn" id="zsjStopBtn" onclick="ZSJ.stopGeneration()" title="停止生成">■</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+(function() {
+    'use strict';
+
+    lucide.createIcons();
+
+    var STATE = { currentSessionId: null, sessions: [], isLoading: false, abortController: null, lastUserMsg: '' };
+    var $welcome = document.getElementById('zsjWelcomePanel');
+    var $messages = document.getElementById('zsjMessagesArea');
+    var $input = document.getElementById('zsjMessageInput');
+    var $sendBtn = document.getElementById('zsjSendBtn');
+    var $stopBtn = document.getElementById('zsjStopBtn');
+    var $sessionList = document.getElementById('zsjSessionList');
+    var $sessionCount = document.getElementById('zsjSessionCount');
+
+    function token() { return localStorage.getItem('zhi聘_auth_token') || ''; }
+
+    window.ZSJ = {
+        toggleSidebar: function() {
+            var s = document.getElementById('zsjSidebar');
+            var c = s.classList.toggle('collapsed');
+            try { localStorage.setItem('zsj_sidebar_collapsed', c ? '1' : '0'); } catch(e) {}
+            var b = s.querySelector('.zsj-toggle-btn'); if (b) b.textContent = c ? '▷' : '◁';
+        },
+        newChat: function() {
+            STATE.currentSessionId = null; STATE.lastUserMsg = '';
+            $welcome.style.display = 'flex'; $messages.style.display = 'none'; $messages.innerHTML = '';
+            $input.value = ''; $input.focus(); ZSJ._loadSessions();
+        },
+        quickTopic: function(msg) { $input.value = msg; ZSJ.sendMessage(); },
+        handleKey: function(e) {
+            if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); ZSJ.sendMessage(); }
+            setTimeout(function() { $input.style.height = 'auto'; $input.style.height = Math.min($input.scrollHeight, 150) + 'px'; }, 0);
+        },
+
+        // ===== 流式发送 =====
+        sendMessage: async function() {
+            if (STATE.isLoading) return;
+            var msg = $input.value.trim(); if (!msg) return;
+
+            STATE.isLoading = true; STATE.lastUserMsg = msg;
+            STATE.abortController = new AbortController();
+            $sendBtn.style.display = 'none'; if ($stopBtn) $stopBtn.style.display = 'flex';
+            $welcome.style.display = 'none'; $messages.style.display = 'flex';
+
+            ZSJ._appendMsg('user', msg);
+            $input.value = ''; $input.style.height = 'auto'; ZSJ._scrollBottom();
+
+            var el = ZSJ._appendMsg('assistant', '');
+            var contentDiv = el.querySelector('.zsj-msg-content');
+            var fullText = '';
+
+            try {
+                var resp = await fetch('/api/zhishujing/chat/', {
+                    method: 'POST', credentials: 'include',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token() },
+                    body: JSON.stringify({ message: msg, session_id: STATE.currentSessionId || null, stream: true }),
+                    signal: STATE.abortController.signal,
+                });
+                if (!resp.ok) { var ed = await resp.json().catch(function(){return{};}); throw new Error(ed.msg || '请求失败 (' + resp.status + ')'); }
+
+                var reader = resp.body.getReader(), decoder = new TextDecoder(), buffer = '';
+                while (true) {
+                    var r = await reader.read(); if (r.done) break;
+                    buffer += decoder.decode(r.value, { stream: true });
+                    var lines = buffer.split('\n'); buffer = lines.pop() || '';
+                    for (var i = 0; i < lines.length; i++) {
+                        var line = lines[i].trim(); if (!line || !line.startsWith('data: ')) continue;
+                        var ds = line.slice(6); if (ds === '[DONE]') continue;
+                        try { var d = JSON.parse(ds); if (d.chunk) fullText += d.chunk; else if (d.session_id) STATE.currentSessionId = d.session_id; } catch(e) {}
+                    }
+                    contentDiv.innerHTML = ZSJ._md(fullText); ZSJ._scrollBottom();
+                }
+            } catch(e) {
+                if (e.name === 'AbortError') { fullText += '\n\n*[已停止]*'; }
+                else { fullText = '吱吱~ ' + (e.message || '出了点问题') + '\n\n请稍后再试~'; }
+                contentDiv.innerHTML = ZSJ._md(fullText);
+            }
+            STATE.isLoading = false; STATE.abortController = null;
+            $sendBtn.style.display = 'flex'; if ($stopBtn) $stopBtn.style.display = 'none';
+            ZSJ._loadSessions(); ZSJ._scrollBottom(); $input.focus();
+        },
+
+        stopGeneration: function() { if (STATE.abortController) STATE.abortController.abort(); },
+
+        // ===== 消息操作 =====
+        regenerate: function() {
+            if (STATE.isLoading || !STATE.lastUserMsg) return;
+            var msgs = $messages.querySelectorAll('.zsj-msg-row.assistant');
+            if (msgs.length) msgs[msgs.length - 1].remove();
+            STATE.isLoading = false; $input.value = STATE.lastUserMsg; ZSJ.sendMessage();
+        },
+        copyMessage: function(el) {
+            var c = el.closest('.zsj-msg-row').querySelector('.zsj-msg-content');
+            var t = c ? (c.textContent || c.innerText || '') : ''; if (!t) return;
+            navigator.clipboard.writeText(t.trim()).then(function() {
+                el.innerHTML = '<i data-lucide="check" style="width:1em;height:1em;"></i>'; setTimeout(function() { el.textContent = '▦'; }, 1500);
+            }).catch(function() { showToast('复制失败', 'error'); });
+        },
+
+        // ===== 会话重命名 =====
+        renameSession: function(sid, el) {
+            var item = el.closest('.zsj-session-item'), ts = item.querySelector('.zsj-session-title');
+            var old = ts.textContent;
+            var inp = document.createElement('input'); inp.type = 'text'; inp.value = old;
+            inp.style.cssText = 'width:100%;border:1px solid #D1D5DB;border-radius:4px;padding:2px 6px;font-size:0.8rem;font-family:inherit;outline:none;';
+            ts.replaceWith(inp); inp.focus(); inp.select();
+            var save = async function() {
+                var nt = inp.value.trim() || old; inp.replaceWith(ts); ts.textContent = nt;
+                try { await api.postRaw('/zhishujing/sessions/' + sid + '/update/', { title: nt }); } catch(e) {}
+            };
+            inp.addEventListener('blur', save);
+            inp.addEventListener('keydown', function(e) { if (e.key === 'Enter') { e.preventDefault(); save(); } if (e.key === 'Escape') { inp.value = old; save(); } });
+        },
+
+        // ===== 渲染消息 =====
+        _appendMsg: function(role, content) {
+            var div = document.createElement('div'); div.className = 'zsj-msg-row ' + role;
+            var av = role === 'assistant'
+                ? '<img src="/static/images/zhishujing/zsj-avatar.png" alt="职鼠精" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">'
+                : '<img src="/static/images/zhishujing/user-avatar.png" alt="用户" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">';
+            var t = new Date(), ts = String(t.getHours()).padStart(2,'0') + ':' + String(t.getMinutes()).padStart(2,'0');
+            var h = '<div class="zsj-msg-avatar">' + av + '</div>';
+            h += '<div class="zsj-msg-body">';
+            h += '<div class="zsj-msg-bubble"><div class="zsj-msg-content">' + ZSJ._md(content || '') + '</div></div>';
+            h += '<div class="zsj-msg-actions' + (role === 'user' ? ' right' : '') + '">';
+            h += '<button onclick="ZSJ.copyMessage(this)" title="复制">▦</button>';
+            if (role === 'assistant') h += '<button onclick="ZSJ.regenerate()" title="重新生成">↻</button>';
+            h += '<span class="zsj-msg-time">' + ts + '</span></div></div>';
+            div.innerHTML = h; $messages.appendChild(div); return div;
+        },
+
+        // ===== Markdown =====
+        _md: function(text) {
+            if (!text) return '';
+            var h = ZSJ._esc(text);
+            h = h.replace(/```(\w*)\n?([\s\S]*?)```/g, function(_, lang, code) { return '<pre><code>' + ZSJ._esc(code).trim() + '</code></pre>'; });
+            h = h.replace(/`([^`\n]+)`/g, '<code>$1</code>');
+            h = h.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+            h = h.replace(/\*(.+?)\*/g, '<em>$1</em>');
+            h = h.replace(/^[\-\*] (.+)$/gm, '<li>$1</li>');
+            h = h.replace(/((?:<li>.*<\/li>\n?)+)/g, '<ul>$1</ul>');
+            h = h.replace(/^\d+\. (.+)$/gm, '<li>$1</li>');
+            var blocks = h.split('\n\n');
+            return blocks.map(function(b) { b = b.trim(); if (!b) return ''; if (/^<(ul|pre|ol)/.test(b)) return b; b = b.replace(/\n/g, '<br>'); return '<p>' + b + '</p>'; }).join('');
+        },
+        _esc: function(s) { var d = document.createElement('div'); d.textContent = s || ''; return d.innerHTML; },
+        _scrollBottom: function() { setTimeout(function() { $messages.scrollTop = $messages.scrollHeight; }, 30); },
+
+        // ===== 会话管理 =====
+        _loadSessions: async function() {
+            try {
+                var j = await api.getRaw('/zhishujing/sessions/', { limit: 50 }); if (j.code !== 200) return;
+                STATE.sessions = j.data.items || []; $sessionCount.textContent = '共 ' + STATE.sessions.length + ' 个对话';
+                if (!STATE.sessions.length) { $sessionList.innerHTML = '<div style="text-align:center;padding:32px 16px;color:#9CA3AF;font-size:0.78rem;">暂无对话记录</div>'; return; }
+                $sessionList.innerHTML = STATE.sessions.map(function(s) {
+                    var a = s.id === STATE.currentSessionId ? ' active' : '';
+                    return '<div class="zsj-session-item' + a + '" onclick="ZSJ._loadSession(' + s.id + ')">' +
+                        '<span class="zsj-session-title" ondblclick="event.stopPropagation();ZSJ.renameSession(' + s.id + ', this)" title="双击重命名">' + ZSJ._esc(s.title) + '</span>' +
+                        '<span class="zsj-session-time">' + (s.updated_at ? s.updated_at.slice(5,16) : '') + '</span>' +
+                        '<button class="zsj-session-delete" onclick="event.stopPropagation();ZSJ._deleteSession(' + s.id + ')">×</button></div>';
+                }).join('');
+            } catch(e) { console.log('Sessions:', e.message); }
+        },
+        _loadSession: async function(sid) {
+            try {
+                var s = await api.get('/zhishujing/sessions/' + sid + '/'); STATE.currentSessionId = sid; STATE.lastUserMsg = '';
+                $welcome.style.display = 'none'; $messages.style.display = 'flex'; $messages.innerHTML = '';
+                (s.messages || []).forEach(function(m) { if (m.role === 'user' || m.role === 'assistant') { ZSJ._appendMsg(m.role, m.content); if (m.role === 'user') STATE.lastUserMsg = m.content; } });
+                ZSJ._scrollBottom(); ZSJ._loadSessions();
+            } catch(e) { showToast('加载失败: ' + e.message, 'error'); }
+        },
+        _deleteSession: async function(sid) {
+            if (!confirm('确定删除？')) return;
+            try { await api.postRaw('/zhishujing/sessions/' + sid + '/delete/', {}); if (STATE.currentSessionId === sid) ZSJ.newChat(); await ZSJ._loadSessions(); }
+            catch(e) { showToast('删除失败: ' + e.message, 'error'); }
+        },
+
+        _init: async function() {
+            var u = await checkAuth(); if (!u) return;
+            try { if (localStorage.getItem('zsj_sidebar_collapsed') === '1') { var sb = document.getElementById('zsjSidebar'); if (sb) { sb.classList.add('collapsed'); var b = sb.querySelector('.zsj-toggle-btn'); if (b) b.textContent = '▷'; } } } catch(e) {}
+            await ZSJ._loadSessions(); $input.focus();
+        }
+    };
+    window.addEventListener('load', function() { ZSJ._init(); });
+})();
+</script>
+{% endblock %}

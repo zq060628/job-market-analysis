@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>图29 系统部署架构</title>
+<style>
+  :root {
+    --ink:        #1a1a1a;
+    --ink-muted:  #777777;
+    --white:      #ffffff;
+    --border:     #cccccc;
+    --border-light: #e0e0e0;
+    --shade:      #f5f5f5;
+    --shade2:     #ebebeb;
+    --rule:       #999999;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'SimSun', 'Noto Serif CJK SC', 'Source Han Serif SC', 'Songti SC', 'Times New Roman', serif;
+    background: var(--white);
+    display: flex;
+    justify-content: center;
+    padding: 36px 24px;
+    color: var(--ink);
+  }
+
+  .diagram {
+    width: 1050px;
+    background: var(--white);
+    padding: 32px 36px 28px;
+    border: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .title-block {
+    text-align: center;
+    margin-bottom: 26px;
+  }
+  .title-main {
+    font-size: 15pt;
+    font-weight: bold;
+    letter-spacing: .04em;
+    margin-bottom: 4px;
+  }
+  .title-fig {
+    font-size: 9pt;
+    color: var(--ink-muted);
+  }
+
+  /* ── Block styles ── */
+  .block {
+    border: 1.2pt solid var(--border);
+    padding: 12px 20px;
+    background: var(--white);
+    display: inline-block;
+    margin: 4px auto;
+  }
+  .block-shade { background: var(--shade); }
+
+  .block-title {
+    font-size: 9pt;
+    font-weight: bold;
+    color: var(--ink);
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 0.6pt solid var(--border-light);
+  }
+
+  .item-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .item {
+    border: 0.8pt solid var(--border-light);
+    background: var(--white);
+    padding: 8px 16px;
+    font-size: 8.5pt;
+    color: var(--ink);
+    text-align: center;
+    min-width: 70px;
+  }
+  .item-key {
+    border-color: var(--ink);
+    font-weight: bold;
+  }
+
+  /* ── Arrow ── */
+  .sep {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin: 6px 0;
+  }
+  .sep-arrow {
+    font-size: 12pt;
+    color: var(--rule);
+  }
+  .sep-label {
+    font-size: 7.5pt;
+    color: var(--ink-muted);
+  }
+
+  /* ── Section blocks ── */
+  .section {
+    border: 1.2pt solid var(--border);
+    background: var(--shade);
+    padding: 14px 20px 10px;
+    margin: 6px 0;
+    text-align: center;
+  }
+
+  /* Infrastructure */
+  .infra-bar {
+    margin-top: 14px;
+    border: 1pt dashed var(--rule);
+    padding: 10px 20px;
+    background: var(--white);
+  }
+  .infra-title {
+    font-size: 8pt;
+    font-weight: bold;
+    color: var(--ink-muted);
+    letter-spacing: .08em;
+    margin-bottom: 6px;
+  }
+  .infra-tags {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .infra-tag {
+    font-size: 7.5pt;
+    color: var(--ink-muted);
+    padding: 3px 10px;
+    border: 0.6pt solid var(--border-light);
+  }
+
+  @media print {
+    body { padding: 0; }
+    .diagram { border: none; width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="diagram">
+
+  <div class="title-block">
+    <div class="title-main">系统部署架构</div>
+    <div class="title-fig">图29 系统部署架构图</div>
+  </div>
+
+  <!-- Clients -->
+  <div class="block block-shade" style="width:90%;">
+    <div class="block-title">客户端 (Client)</div>
+    <div class="item-row">
+      <div class="item">浏览器 (Desktop)</div>
+      <div class="item">移动端 (Mobile)</div>
+      <div class="item">数据大屏 (Dashboard)</div>
+    </div>
+  </div>
+
+  <!-- Arrow -->
+  <div class="sep">
+    <span class="sep-arrow">↓</span>
+    <span class="sep-label">HTTPS / HTTP/2</span>
+    <span class="sep-arrow">↓</span>
+  </div>
+
+  <!-- Nginx -->
+  <div class="block" style="width:90%;">
+    <div class="block-title">反向代理与负载均衡</div>
+    <div class="item-row">
+      <div class="item" style="min-width:300px;">Nginx — TLS 终止 · 静态资源 · 限流 · Gzip · 缓存</div>
+    </div>
+  </div>
+
+  <!-- Arrow -->
+  <div class="sep">
+    <span class="sep-arrow">↓</span><span class="sep-arrow">↓</span><span class="sep-arrow">↓</span>
+  </div>
+
+  <!-- Django Cluster -->
+  <div class="section">
+    <div class="block-title">Gunicorn + Django 应用集群</div>
+    <div class="item-row">
+      <div class="item">Django Worker 1<br/><span style="font-size:7pt;color:var(--ink-muted)">:8001</span></div>
+      <div class="item">Django Worker 2<br/><span style="font-size:7pt;color:var(--ink-muted)">:8002</span></div>
+      <div class="item">Django Worker 3<br/><span style="font-size:7pt;color:var(--ink-muted)">:8003</span></div>
+    </div>
+  </div>
+
+  <!-- Arrow -->
+  <div class="sep">
+    <span class="sep-arrow">↓</span>
+    <span class="sep-label">数据访问 / API 调用</span>
+    <span class="sep-arrow">↓</span>
+  </div>
+
+  <!-- Data Services -->
+  <div class="section">
+    <div class="block-title">中间件与数据服务</div>
+    <div class="item-row">
+      <div class="item">MySQL<br/><span style="font-size:7pt;color:var(--ink-muted)">关系型数据库</span></div>
+      <div class="item">HDFS<br/><span style="font-size:7pt;color:var(--ink-muted)">分布式文件系统</span></div>
+      <div class="item">Redis<br/><span style="font-size:7pt;color:var(--ink-muted)">缓存 / 会话</span></div>
+      <div class="item">Spark<br/><span style="font-size:7pt;color:var(--ink-muted)">分布式计算引擎</span></div>
+      <div class="item item-key">DeepSeek API<br/><span style="font-size:7pt;color:var(--ink-muted)">AI 推理服务</span></div>
+    </div>
+  </div>
+
+  <!-- Infrastructure -->
+  <div class="infra-bar">
+    <div class="infra-title">基础设施层</div>
+    <div class="infra-tags">
+      <span class="infra-tag">Linux (CentOS / Ubuntu)</span>
+      <span class="infra-tag">Docker 容器化部署</span>
+      <span class="infra-tag">Prometheus + Grafana 监控</span>
+      <span class="infra-tag">CI/CD (GitHub Actions)</span>
+      <span class="infra-tag">ELK 日志收集</span>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

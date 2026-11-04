@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}职瞰未来：基于大数据的AI智聘数据分析平台{% endblock %}</title>
+    <!-- ECharts -->
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts-wordcloud@2.1.0/dist/echarts-wordcloud.min.js"></script>
+    <style>
+        /* ===== Reset & Variables ===== */
+        :root {
+            --primary: #2563EB;
+            --primary-light: #EFF6FF;
+            --primary-hover: #1D4ED8;
+            --accent: #F97316;
+            --accent-light: #FFF7ED;
+            --success: #16A34A;
+            --success-light: #F0FDF4;
+            --danger: #DC2626;
+            --danger-light: #FEF2F2;
+            --purple: #7C3AED;
+            --purple-light: #F5F3FF;
+            --bg: #F6F8FC;
+            --card: #FFFFFF;
+            --border: #E5EAF3;
+            --border-light: #EDF1F7;
+            --text-primary: #172033;
+            --text-body: #344054;
+            --text-secondary: #667085;
+            --text-muted: #98A2B3;
+            --header-bg: #F8FAFC;
+            --hover-bg: #F1F5F9;
+            --shadow-sm: 0 1px 3px rgba(15,23,42,0.04);
+            --shadow: 0 8px 24px rgba(15,23,42,0.06);
+            --shadow-lg: 0 12px 36px rgba(15,23,42,0.08);
+            --radius: 12px;
+            --radius-lg: 18px;
+            --sidebar-w: 240px;
+            --toolbar-h: 64px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: var(--bg);
+            color: var(--text-body);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            min-height: 100vh;
+            display: flex;
+        }
+
+        /* ===== Sidebar ===== */
+        .sidebar {
+            width: var(--sidebar-w);
+            height: 100vh;
+            position: fixed;
+            left: 0; top: 0;
+            background: var(--card);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            z-index: 200;
+            transition: transform 0.3s;
+        }
+        .sidebar-logo {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .sidebar-logo .logo-icon {
+            width: 36px; height: 36px;
+            background: linear-gradient(135deg, var(--primary), #3B82F6);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #fff;
+        }
+        .sidebar-logo .logo-text {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: 0.5px;
+        }
+        .sidebar-nav {
+            flex: 1;
+            padding: 12px 12px;
+            overflow-y: auto;
+        }
+        .sidebar-nav .nav-section {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 16px 12px 8px;
+            font-weight: 600;
+        }
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: var(--radius);
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 2px;
+            transition: all 0.2s;
+        }
+        .sidebar-nav a:hover {
+            background: var(--hover-bg);
+            color: var(--text-primary);
+        }
+        .sidebar-nav a.active {
+            background: var(--primary-light);
+            color: var(--primary);
+            font-weight: 600;
+            position: relative;
+        }
+        .sidebar-nav a.active::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 8px; bottom: 8px;
+            width: 3px;
+            background: var(--primary);
+            border-radius: 0 3px 3px 0;
+        }
+        .sidebar-nav a .nav-icon { font-size: 1.1rem; width: 22px; text-align: center; }
+        .sidebar-footer {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-light);
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        /* ===== Toolbar ===== */
+        .toolbar {
+            position: fixed;
+            top: 0; left: var(--sidebar-w); right: 0;
+            height: var(--toolbar-h);
+            background: var(--card);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            z-index: 100;
+        }
+        .toolbar-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .toolbar-left .page-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        .toolbar-left .page-desc {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-left: 8px;
+        }
+        .toolbar-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .toolbar-right .update-time {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+        .toolbar-right .user-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .toolbar-right .user-info:hover { background: var(--hover-bg); }
+        .user-avatar {
+            width: 34px; height: 34px;
+            background: linear-gradient(135deg, var(--primary), #3B82F6);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .user-name { font-size: 0.85rem; font-weight: 500; color: var(--text-primary); }
+        .user-role { font-size: 0.7rem; color: var(--text-muted); }
+        .btn-toolbar {
+            padding: 7px 16px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            background: var(--card);
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .btn-toolbar:hover { background: var(--hover-bg); color: var(--text-primary); }
+        .btn-toolbar.danger { border-color: #FECACA; color: var(--danger); }
+        .btn-toolbar.danger:hover { background: var(--danger-light); }
+        .btn-toolbar.admin-link { border-color: #DDD6FE; color: var(--purple); }
+        .btn-toolbar.admin-link:hover { background: var(--purple-light); }
+
+        /* ===== Main Content ===== */
+        .main-content {
+            margin-left: var(--sidebar-w);
+            margin-top: var(--toolbar-h);
+            padding: 24px;
+            flex: 1;
+            min-height: calc(100vh - var(--toolbar-h));
+        }
+        .page-header {
+            margin-bottom: 24px;
+        }
+        .page-header h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+        .page-header p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* ===== Common Components ===== */
+        .card {
+            background: var(--card);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        .card-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        .card-subtitle {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        /* KPI Cards */
+        .kpi-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        .kpi-card {
+            background: var(--card);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            padding: 20px 24px;
+            transition: all 0.25s;
+            position: relative;
+        }
+        .kpi-card:hover {
+            box-shadow: var(--shadow);
+            transform: translateY(-2px);
+        }
+        .kpi-card .kpi-icon {
+            width: 40px; height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+        }
+        .kpi-card .kpi-icon.blue { background: #EFF6FF; color: var(--primary); }
+        .kpi-card .kpi-icon.orange { background: #FFF7ED; color: var(--accent); }
+        .kpi-card .kpi-icon.green { background: #F0FDF4; color: var(--success); }
+        .kpi-card .kpi-icon.purple { background: #F5F3FF; color: var(--purple); }
+        .kpi-card .kpi-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1.2;
+        }
+        .kpi-card .kpi-value.accent { color: var(--accent); }
+        .kpi-card .kpi-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+        .kpi-card .kpi-desc {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        /* Chart Panel */
+        .chart-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        .chart-row.col3 { grid-template-columns: repeat(3, 1fr); }
+        .chart-row.full { grid-template-columns: 1fr; }
+        .chart-panel {
+            background: var(--card);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            padding: 20px;
+            box-shadow: var(--shadow-sm);
+        }
+        .chart-panel .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+        .chart-panel .chart-title { font-size: 0.9rem; font-weight: 600; color: var(--text-primary); }
+        .chart-panel .chart-subtitle { font-size: 0.73rem; color: var(--text-muted); margin-top: 2px; }
+        .chart-box { width: 100%; height: 360px; }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 10px 20px;
+            border-radius: var(--radius);
+            font-size: 0.88rem;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+        }
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            box-shadow: 0 4px 12px rgba(37,99,235,0.25);
+            transform: translateY(-1px);
+        }
+        .btn-secondary {
+            background: var(--card);
+            color: var(--text-body);
+            border: 1px solid var(--border);
+        }
+        .btn-secondary:hover { background: var(--hover-bg); }
+        .btn-danger {
+            background: var(--card);
+            color: var(--danger);
+            border: 1px solid #FECACA;
+        }
+        .btn-danger:hover { background: var(--danger-light); }
+        .btn-success {
+            background: var(--card);
+            color: var(--success);
+            border: 1px solid #BBF7D0;
+        }
+        .btn-success:hover { background: var(--success-light); }
+        .btn-sm { padding: 5px 12px; font-size: 0.78rem; }
+        .btn-lg { padding: 12px 28px; font-size: 1rem; }
+
+        /* Forms */
+        .form-input, .form-select {
+            height: 44px;
+            padding: 0 14px;
+            border-radius: var(--radius);
+            border: 1px solid #D8E0EC;
+            font-size: 0.88rem;
+            color: var(--text-primary);
+            background: var(--card);
+            transition: all 0.2s;
+            outline: none;
+            font-family: inherit;
+            width: 100%;
+        }
+        .form-input:focus, .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.08);
+        }
+        .form-input::placeholder { color: var(--text-muted); }
+        .form-select { cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2398A2B3' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 36px; }
+        .form-label { font-size: 0.82rem; font-weight: 500; color: var(--text-secondary); margin-bottom: 6px; display: block; }
+        .form-group { margin-bottom: 16px; }
+
+        /* Search Bar */
+        .search-bar {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: flex-end;
+        }
+        .search-bar .form-input { flex: 1; min-width: 180px; }
+
+        /* Table */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.84rem;
+        }
+        .data-table thead th {
+            background: var(--header-bg);
+            color: var(--text-secondary);
+            padding: 11px 14px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.78rem;
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+        .data-table tbody td {
+            padding: 11px 14px;
+            border-bottom: 1px solid var(--border-light);
+            color: var(--text-body);
+        }
+        .data-table tbody tr { transition: background 0.15s; }
+        .data-table tbody tr:hover td { background: #F8FBFF; }
+
+        /* Tags */
+        .tag {
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        .tag-blue { background: #EFF6FF; color: var(--primary); }
+        .tag-orange { background: #FFF7ED; color: var(--accent); }
+        .tag-green { background: #F0FDF4; color: var(--success); }
+        .tag-red { background: #FEF2F2; color: var(--danger); }
+        .tag-purple { background: #F5F3FF; color: var(--purple); }
+        .tag-gray { background: #F1F5F9; color: var(--text-secondary); }
+        .salary-tag { font-weight: 600; font-size: 0.85rem; }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 16px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-light);
+        }
+        .pagination .page-info { font-size: 0.82rem; color: var(--text-muted); }
+        .pagination .page-btns { display: flex; gap: 4px; }
+        .pagination button {
+            min-width: 36px; height: 36px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            background: var(--card);
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 0.82rem;
+            font-weight: 500;
+            transition: all 0.15s;
+        }
+        .pagination button:hover { background: var(--hover-bg); }
+        .pagination button.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+        .pagination button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            top: 80px;
+            right: 24px;
+            padding: 12px 20px;
+            border-radius: var(--radius);
+            font-size: 0.85rem;
+            font-weight: 500;
+            z-index: 9999;
+            animation: toastIn 0.3s ease;
+            box-shadow: var(--shadow-lg);
+        }
+        .toast-success { background: #F0FDF4; border: 1px solid #BBF7D0; color: #15803D; }
+        .toast-error { background: #FEF2F2; border: 1px solid #FECACA; color: #B91C1C; }
+        .toast-info { background: #EFF6FF; border: 1px solid #BFDBFE; color: #1D4ED8; }
+        @keyframes toastIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .sidebar { transform: translateX(-100%); }
+            .sidebar.open { transform: translateX(0); }
+            .toolbar { left: 0; }
+            .main-content { margin-left: 0; }
+            .kpi-row { grid-template-columns: repeat(2, 1fr); }
+            .chart-row, .chart-row.col3 { grid-template-columns: 1fr; }
+            .search-bar { flex-direction: column; }
+            .search-bar .form-input { min-width: auto; }
+        }
+        @media (max-width: 640px) {
+            .kpi-row { grid-template-columns: 1fr; }
+            .toolbar { padding: 0 12px; }
+            .main-content { padding: 16px; }
+            .toolbar-right .update-time { display: none; }
+        }
+        /* Lucide icons */
+        .nav-icon.lucide { width: 1.15rem; height: 1.15rem; stroke-width: 1.8; flex-shrink: 0; }
+
+        /* ===== 职鼠精浮动助手 Widget ===== */
+        .zsj-widget { position: fixed; z-index: 9999; }
+        /* 浮动按钮 */
+        .zsj-fab {
+            position: fixed; bottom: 28px; right: 28px;
+            width: 56px; height: 56px;
+            border-radius: 50%;
+            background: #fff;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.1), 0 0 0 1px rgba(0,0,0,0.04);
+            border: none; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            padding: 3px;
+            transition: box-shadow 0.2s, transform 0.2s;
+            z-index: 9999;
+            opacity: 0; visibility: hidden;
+        }
+        .zsj-fab.zsj-ready { opacity: 1; visibility: visible; }
+        .zsj-fab:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.14), 0 0 0 1px rgba(0,0,0,0.06); transform: translateY(-1px); }
+        .zsj-fab:active { transform: scale(0.97); }
+        .zsj-fab.hidden { transform: scale(0); opacity: 0; pointer-events: none; }
+        .zsj-fab .zsj-badge {
+            position: absolute; top: -4px; right: -4px;
+            width: 18px; height: 18px;
+            background: #EF4444; color: #fff;
+            border-radius: 50%; font-size: 0.65rem; font-weight: 700;
+            display: none; align-items: center; justify-content: center;
+            border: 2px solid #fff;
+        }
+        .zsj-fab .zsj-badge.show { display: flex; }
+        /* 聊天面板 */
+        .zsj-panel {
+            position: fixed; bottom: 96px; right: 28px;
+            width: 400px; height: 540px;
+            max-height: calc(100vh - 140px);
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.12), 0 0 0 1px rgba(0,0,0,0.06);
+            display: flex; flex-direction: column;
+            z-index: 9998; overflow: hidden;
+            transition: opacity 0.18s, transform 0.18s;
+            opacity: 0; visibility: hidden; transform: translateY(12px);
+            pointer-events: none;
+        }
+        .zsj-panel.zsj-open { opacity: 1; visibility: visible; transform: translateY(0); pointer-events: auto; }
+        .zsj-panel.zsj-no-anim { transition: none; }
+        .zsj-panel.zsj-hidden { opacity: 0; visibility: hidden; transform: translateY(12px); pointer-events: none; }
+        .zsj-panel.zsj-minimized { height: 0; overflow: hidden; opacity: 0; pointer-events: none; }
+        /* 面板头部 */
+        .zsj-header {
+            padding: 12px 16px;
+            background: #FAFAFA;
+            border-bottom: 1px solid #E5E7EB;
+            display: flex; align-items: center; justify-content: space-between;
+            cursor: default; user-select: none;
+        }
+        .zsj-header-left { display: flex; align-items: center; gap: 10px; }
+        .zsj-avatar {
+            width: 34px; height: 34px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            overflow: hidden;
+        }
+        .zsj-header-info .zsj-name { font-size: 0.85rem; font-weight: 600; color: #111827; }
+        .zsj-header-info .zsj-status { font-size: 0.7rem; color: #6B7280; }
+        .zsj-header-actions { display: flex; gap: 2px; }
+        .zsj-header-actions button {
+            width: 28px; height: 28px; border-radius: 6px; border: none;
+            background: transparent; color: #9CA3AF;
+            cursor: pointer; font-size: 0.9rem; transition: background 0.15s, color 0.15s;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .zsj-header-actions button:hover { background: #F3F4F6; color: #374151; }
+        /* 消息区域 */
+        .zsj-messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; background: #F9FAFB; }
+        .zsj-msg { display: flex; gap: 10px; max-width: 88%; }
+        .zsj-msg.user { align-self: flex-end; flex-direction: row-reverse; }
+        .zsj-msg.assistant { align-self: flex-start; }
+        .zsj-msg .zsj-msg-avatar {
+            width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0;
+            display: flex; align-items: center; justify-content: center; overflow: hidden;
+        }
+        .zsj-msg .zsj-msg-bubble {
+            padding: 10px 14px; border-radius: 12px;
+            font-size: 0.82rem; line-height: 1.55; word-break: break-word;
+        }
+        .zsj-msg.assistant .zsj-msg-bubble { background: #fff; border: 1px solid #E5E7EB; border-top-left-radius: 4px; color: #374151; }
+        .zsj-msg.user .zsj-msg-bubble { background: var(--primary, #2563EB); color: #fff; border-top-right-radius: 4px; }
+        .zsj-msg .zsj-msg-bubble p { margin: 0 0 6px; }
+        .zsj-msg .zsj-msg-bubble p:last-child { margin-bottom: 0; }
+        /* 欢迎区 */
+        .zsj-welcome { text-align: center; padding: 20px 8px; }
+        .zsj-welcome .zsj-welcome-icon { width: 56px; height: 56px; border-radius: 50%; margin: 0 auto 12px; overflow: hidden; }
+        .zsj-welcome h3 { font-size: 0.95rem; font-weight: 600; color: #111827; margin-bottom: 6px; }
+        .zsj-welcome p { font-size: 0.78rem; color: #6B7280; line-height: 1.5; margin-bottom: 16px; }
+        /* 快捷操作 */
+        .zsj-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 8px 8px; justify-content: center; }
+        .zsj-chip {
+            padding: 5px 12px; border-radius: 6px; border: 1px solid #E5E7EB;
+            background: #fff; color: #374151; font-size: 0.75rem;
+            cursor: pointer; white-space: nowrap; transition: background 0.15s, border-color 0.15s;
+        }
+        .zsj-chip:hover { background: #F3F4F6; border-color: #D1D5DB; }
+        /* 输入区 */
+        .zsj-input-area { padding: 10px 14px; border-top: 1px solid #E5E7EB; background: #fff; display: flex; gap: 8px; align-items: center; }
+        .zsj-input-area input {
+            flex: 1; border: 1px solid #E5E7EB; border-radius: 8px;
+            padding: 8px 12px; font-size: 0.82rem; font-family: inherit;
+            color: #111827; outline: none; transition: border-color 0.15s; background: #F9FAFB;
+        }
+        .zsj-input-area input:focus { border-color: #D1D5DB; background: #fff; }
+        .zsj-input-area input::placeholder { color: #9CA3AF; }
+        .zsj-input-area .zsj-btn-send {
+            width: 34px; height: 34px; border-radius: 8px; border: 1px solid #E5E7EB;
+            background: #fff; color: #6B7280; cursor: pointer; font-size: 0.9rem; flex-shrink: 0;
+            transition: background 0.15s, border-color 0.15s, color 0.15s;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .zsj-input-area .zsj-btn-send:hover { background: var(--primary, #2563EB); border-color: var(--primary, #2563EB); color: #fff; }
+        .zsj-input-area .zsj-btn-send:disabled { opacity: 0.3; cursor: not-allowed; }
+        /* 打字动画 */
+        .zsj-typing { display: flex; gap: 4px; padding: 6px 10px; }
+        .zsj-typing span { width: 6px; height: 6px; border-radius: 50%; background: #D1D5DB; animation: zsj-typing 1.4s infinite ease-in-out both; }
+        .zsj-typing span:nth-child(1) { animation-delay: -0.32s; }
+        .zsj-typing span:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes zsj-typing { 0%,80%,100%{transform:scale(0.5);opacity:0.3;} 40%{transform:scale(1);opacity:1;} }
+        /* 响应式 */
+        @media (max-width: 480px) {
+            .zsj-panel { width: calc(100vw - 16px); height: 480px; right: 8px; bottom: 80px; border-radius: 12px; }
+            .zsj-fab { bottom: 16px; right: 16px; width: 50px; height: 50px; }
+        }
+    </style>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- ===== 左侧导航栏 ===== -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-logo">
+            <div class="logo-icon">
+                <img src="/static/images/icon.png" alt="职瞰未来" style="width:100%;height:100%;object-fit:contain;border-radius:10px;">
+            </div>
+            <div class="logo-text">职瞰未来</div>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="nav-section">数据洞察</div>
+            <a href="/workspace/" data-page="workspace">
+                <i data-lucide="layout-dashboard" class="nav-icon lucide"></i> 工作台
+            </a>
+            <a href="/dashboard/" data-page="dashboard">
+                <i data-lucide="bar-chart-3" class="nav-icon lucide"></i> 可视化分析
+            </a>
+            <div class="nav-section">AI 智能</div>
+            <a href="/predict/" data-page="predict">
+                <i data-lucide="cpu" class="nav-icon lucide"></i> AI 薪资预测
+            </a>
+            <a href="/resume/" data-page="resume">
+                <i data-lucide="file-text" class="nav-icon lucide"></i> 简历优化
+            </a>
+            <a href="/interview/" data-page="interview">
+                <i data-lucide="mic" class="nav-icon lucide"></i> AI模拟面试
+            </a>
+            <a href="/job-risk/" data-page="job_risk">
+                <i data-lucide="shield-alert" class="nav-icon lucide"></i> AI职业风险雷达
+            </a>
+            <div class="nav-section">企业与求职</div>
+            <a href="/companies/" data-page="companies">
+                <i data-lucide="building-2" class="nav-icon lucide"></i> 知名企业库
+            </a>
+            <a href="/enterprise-recommend/" data-page="enterprise_recommend">
+                <i data-lucide="target" class="nav-icon lucide"></i> 企业推荐
+            </a>
+            <div class="nav-section">AI 助手</div>
+            <a href="/zhishujing/" data-page="zhishujing">
+                <i data-lucide="messages-square" class="nav-icon lucide"></i> 职鼠精AI助手
+            </a>
+            <div class="nav-section">个人</div>
+            <a href="/profile/" data-page="profile">
+                <i data-lucide="user-circle" class="nav-icon lucide"></i> 个人中心
+            </a>
+            <a href="/admin-panel/" data-page="admin_panel" id="nav-admin" style="display:none">
+                <i data-lucide="settings" class="nav-icon lucide"></i> 系统管理
+            </a>
+        </nav>
+        <div class="sidebar-footer">© 2026 职鼠精 · 职瞰未来</div>
+    </aside>
+
+    <!-- ===== 顶部工具栏 ===== -->
+    <header class="toolbar" id="toolbar">
+        <div class="toolbar-left">
+            <span class="page-title" id="page-title">工作台</span>
+            <span class="page-desc" id="page-desc"></span>
+        </div>
+        <div class="toolbar-right">
+            <span class="update-time" id="update-time">数据更新: --</span>
+            <select id="global-industry-filter" onchange="onGlobalIndustryChange()" style="padding:6px 12px;border-radius:8px;border:1px solid #D8E0EC;font-size:0.82rem;min-width:160px;cursor:pointer;">
+                <option value="">全行业</option>
+            </select>
+            <a href="/admin-panel/" class="btn-toolbar admin-link" id="btn-admin-toolbar" style="display:none"><i data-lucide="settings" style="width:0.9rem;height:0.9rem;"></i> 管理</a>
+            <div class="user-info">
+                <div class="user-avatar" id="user-avatar">U</div>
+                <div>
+                    <div class="user-name" id="toolbar-username">用户</div>
+                    <div class="user-role" id="toolbar-role"></div>
+                </div>
+            </div>
+            <button class="btn-toolbar danger" onclick="doLogout()">退出</button>
+        </div>
+    </header>
+
+    <!-- ===== 主内容区 ===== -->
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- ===== 全局 JS ===== -->
+    <script src="/static/js/api.js"></script>
+    <script src="/static/js/auth.js"></script>
+    <script>
+    // ===== 页面元数据 =====
+    var PAGE_META = {
+        'workspace': { title: '工作台', desc: '招聘数据概览与岗位查询' },
+        'dashboard': { title: '可视化分析', desc: '多维度数据图表分析' },
+        'predict':   { title: 'AI 薪资预测', desc: 'DeepSeek 智能薪资估算' },
+        'profile':   { title: '个人中心', desc: '账户信息与安全设置' },
+        'resume':    { title: '简历优化', desc: 'AI 智能简历分析与优化建议' },
+        'enterprise_recommend': { title: '智能企业推荐', desc: '根据专业、技能匹配最佳企业' },
+        'companies': { title: '知名企业库', desc: '各行业头部企业信息概览' },
+        'interview': { title: 'AI模拟视频面试', desc: 'DeepFace微表情分析 + AI追问评估' },
+        'zhishujing': { title: '职鼠精 AI助手', desc: '你的全能职场鼠精灵，懂数据更懂你' },
+        'job_risk': { title: 'AI职业风险雷达', desc: '岗位替代风险评估与职业转型建议' },
+        'admin_panel': { title: '系统管理', desc: '用户管理与数据概览' },
+    };
+
+    // ===== 全局变量 =====
+    var CHART_COLORS = {
+        primary: '#2563EB', blue: '#60A5FA', cyan: '#06B6D4',
+        accent: '#F97316', green: '#22C55E', purple: '#8B5CF6',
+        gray: '#94A3B8',
+    };
+    var charts = {};
+
+    function getChart(domId) {
+        var el = document.getElementById(domId);
+        if (!el) return null;
+        if (charts[domId]) charts[domId].dispose();
+        var c = echarts.init(el, null, {renderer: 'canvas'});
+        // 浅色主题文本色
+        charts[domId] = c;
+        return c;
+    }
+
+    // ===== Toast =====
+    function showToast(msg, type) {
+        var t = document.createElement('div');
+        t.className = 'toast toast-' + (type || 'info');
+        t.textContent = msg;
+        document.body.appendChild(t);
+        setTimeout(function(){ t.remove(); }, 3000);
+    }
+
+    // ===== 导航初始化 =====
+    (function() {
+        var path = window.location.pathname;
+        var matched = false;
+        document.querySelectorAll('.sidebar-nav a').forEach(function(a) {
+            var dp = a.dataset.page;
+            var href = a.getAttribute('href');
+            if (href !== '/' && path.startsWith(href)) {
+                a.classList.add('active');
+                matched = true;
+                if (PAGE_META[dp]) {
+                    document.getElementById('page-title').textContent = PAGE_META[dp].title;
+                    document.getElementById('page-desc').textContent = PAGE_META[dp].desc;
+                }
+            }
+        });
+        if (!matched) {
+            document.getElementById('page-title').textContent = document.title || '职瞰未来';
+        }
+    })();
+
+    // ===== 认证 =====
+    async function checkAuth() {
+        try {
+            var user = await Auth.check();
+            if (!user) { window.location.href = '/login/'; return null; }
+            var initial = (user.username || 'U')[0].toUpperCase();
+            document.getElementById('user-avatar').textContent = initial;
+            document.getElementById('toolbar-username').textContent = user.username || user.user_id;
+            if (user.role === 'admin') {
+                document.getElementById('nav-admin').style.display = 'flex';
+                document.getElementById('btn-admin-toolbar').style.display = 'inline-flex';
+                document.getElementById('toolbar-role').textContent = '管理员';
+            }
+            return user;
+        } catch(e) { window.location.href = '/login/'; return null; }
+    }
+
+    async function doLogout() {
+        try { await Auth.logout(); } catch(e) { console.error('Logout failed:', e.message); }
+        window.location.href = '/login/';
+    }
+
+    // ===== 图表缩放 =====
+    window.addEventListener('resize', function() {
+        Object.values(charts).forEach(function(c) { if (c && c.resize) c.resize(); });
+    });
+
+    // ===== 更新时间 =====
+    function updateTimeDisplay() {
+        var now = new Date();
+        document.getElementById('update-time').textContent =
+            '数据更新: ' + now.getFullYear() + '-' +
+            String(now.getMonth()+1).padStart(2,'0') + '-' +
+            String(now.getDate()).padStart(2,'0') + ' ' +
+            String(now.getHours()).padStart(2,'0') + ':' +
+            String(now.getMinutes()).padStart(2,'0');
+    }
+    updateTimeDisplay();
+
+    // ===== 全局行业筛选器 =====
+    window.GLOBAL_INDUSTRY = '';
+
+    function loadIndustryFilter() {
+        fetch('/api/industry-categories')
+            .then(r => r.json())
+            .then(d => {
+                if (!d.data) return;
+                var sel = document.getElementById('global-industry-filter');
+                d.data.forEach(function(c) {
+                    var opt = document.createElement('option');
+                    opt.value = c.name;
+                    opt.textContent = c.name + ' (' + (c.job_count || 0) + ')';
+                    sel.appendChild(opt);
+                });
+            })
+            .catch(e => console.log('Industry filter load error:', e));
+    }
+
+    function onGlobalIndustryChange() {
+        window.GLOBAL_INDUSTRY = document.getElementById('global-industry-filter').value;
+        // 触发自定义事件，各页面监听此事件刷新图表
+        document.dispatchEvent(new CustomEvent('industryChanged', {detail: window.GLOBAL_INDUSTRY}));
+    }
+
+    loadIndustryFilter();
+
+    // 渲染 Lucide 图标
+    lucide.createIcons();
+    </script>
+    {% block extra_js %}{% endblock %}
+
+    <!-- ===== 职鼠精浮动助手 ===== -->
+    <div class="zsj-widget" id="zsjWidget">
+        <!-- 浮动按钮 -->
+        <button class="zsj-fab" id="zsjFab" title="问问职鼠精 (Ctrl+Shift+Z)" onclick="Zhishujing.toggle()" style="padding:4px;">
+            <img src="/static/images/zhishujing/zsj-avatar.png" alt="职鼠精" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">
+            <span class="zsj-badge" id="zsjBadge">1</span>
+        </button>
+        <!-- 聊天面板 -->
+        <div class="zsj-panel" id="zsjPanel">
+            <div class="zsj-header" id="zsjHeader">
+                <div class="zsj-header-left">
+                    <div class="zsj-avatar"><img src="/static/images/zhishujing/zsj-avatar.png" alt="职鼠精" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
+                    <div class="zsj-header-info">
+                        <div class="zsj-name">职鼠精</div>
+                        <div class="zsj-status">在线</div>
+                    </div>
+                </div>
+                <div class="zsj-header-actions">
+                    <button title="最小化" onclick="Zhishujing.minimize()">─</button>
+                    <button title="全屏对话" onclick="location.href='/zhishujing/'"><i data-lucide="maximize"></i></button>
+                    <button title="关闭" onclick="Zhishujing.close()">×</button>
+                </div>
+            </div>
+            <div class="zsj-messages" id="zsjMessages">
+                <!-- 欢迎消息 -->
+                <div class="zsj-welcome" id="zsjWelcome">
+                    <div class="zsj-welcome-icon"><img src="/static/images/zhishujing/zsj-avatar.png" alt="职鼠精" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
+                    <h3>你好！我是职鼠精</h3>
+                    <p>你的全能职场鼠精灵~<br>薪资预测 <i data-lucide="dollar-sign"></i> | 简历优化 <i data-lucide="file-text"></i> | 面试辅导 <i data-lucide="target"></i><br>职业规划 <i data-lucide="map"></i> | 市场行情 <i data-lucide="trending-up"></i></p>
+                </div>
+                <div class="zsj-chips" id="zsjChips">
+                    <button class="zsj-chip" onclick="Zhishujing.quickAsk('帮我预测一下薪资吧')"><i data-lucide="dollar-sign"></i> 薪资预测</button>
+                    <button class="zsj-chip" onclick="Zhishujing.quickAsk('帮我分析一下简历怎么改')"><i data-lucide="file-text"></i> 简历诊断</button>
+                    <button class="zsj-chip" onclick="Zhishujing.quickAsk('我想准备面试，有什么技巧')"><i data-lucide="target"></i> 面试技巧</button>
+                    <button class="zsj-chip" onclick="Zhishujing.quickAsk('帮我规划一下职业发展路径')"><i data-lucide="map"></i> 职业规划</button>
+                    <button class="zsj-chip" onclick="Zhishujing.quickAsk('现在市场上什么岗位最火')"><i data-lucide="trending-up"></i> 市场行情</button>
+                    <button class="zsj-chip" onclick="Zhishujing.quickAsk('怎么跟HR谈薪资')"><i data-lucide="briefcase"></i> 谈薪策略</button>
+                </div>
+            </div>
+            <div class="zsj-input-area">
+                <input type="text" id="zsjInput" placeholder="输入你的职场问题..."
+                    onkeydown="if(event.key==='Enter')Zhishujing.send()">
+                <button class="zsj-btn-send" id="zsjBtnSend" onclick="Zhishujing.send()" title="发送"><i data-lucide="send"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    (function() {
+        'use strict';
+        var STORAGE_KEY = 'zsj_widget_state';
+
+        function _loadState() {
+            try { var r = sessionStorage.getItem(STORAGE_KEY); return r ? JSON.parse(r) : null; }
+            catch(e) { return null; }
+        }
+
+        function _saveState(s) {
+            try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(s)); }
+            catch(e) {}
+        }
+
+        var Zhishujing = {
+            isOpen: false, isLoading: false, sessionId: null, messages: [],
+
+            _persist: function() {
+                var msgs = this.messages.slice(-20).map(function(m) {
+                    return { role: m.role, content: m.content, source: m.source, ability: m.ability };
+                });
+                _saveState({ isOpen: this.isOpen, sessionId: this.sessionId, messages: msgs, time: Date.now() });
+            },
+
+            toggle: function() { this.isOpen ? this.close() : this.open(); },
+
+            open: function(noAnim) {
+                var panel = document.getElementById('zsjPanel');
+                var fab = document.getElementById('zsjFab');
+                if (noAnim) panel.classList.add('zsj-no-anim');
+                panel.classList.add('zsj-open');
+                panel.classList.remove('zsj-hidden', 'zsj-minimized');
+                fab.classList.add('hidden');
+                document.getElementById('zsjBadge').classList.remove('show');
+                if (noAnim) { panel.offsetHeight; panel.classList.remove('zsj-no-anim'); }
+                this.isOpen = true;
+                try { document.getElementById('zsjInput').focus(); } catch(e) {}
+                this._scrollBottom();
+                this._persist();
+            },
+
+            close: function() {
+                var panel = document.getElementById('zsjPanel');
+                var fab = document.getElementById('zsjFab');
+                panel.classList.remove('zsj-open');
+                panel.classList.add('zsj-hidden');
+                fab.classList.remove('hidden');
+                this.isOpen = false;
+                this._persist();
+            },
+
+            minimize: function() { this.close(); },
+
+            quickAsk: function(msg) {
+                document.getElementById('zsjInput').value = msg;
+                this.open();
+                this.send();
+            },
+
+            send: async function() {
+                if (this.isLoading) return;
+                var input = document.getElementById('zsjInput');
+                if (!input) return;
+                var msg = input.value.trim();
+                if (!msg) return;
+
+                this.isLoading = true; this.lastUserMsg = msg;
+                var btn = document.getElementById('zsjBtnSend');
+                if (btn) { btn.disabled = true; btn.textContent = '■'; }
+
+                var welcome = document.getElementById('zsjWelcome');
+                var chips = document.getElementById('zsjChips');
+                if (welcome) welcome.style.display = 'none';
+                if (chips) chips.style.display = 'none';
+
+                this._appendMsg('user', msg, true);
+                input.value = '';
+                this._scrollBottom();
+                this._persist();
+
+                var el = this._appendMsg('assistant', '', true);
+                var contentDiv = el.querySelector('.zsj-msg-content') || el.querySelector('.zsj-msg-bubble');
+                var fullText = '';
+
+                try {
+                    var token = localStorage.getItem('zhi聘_auth_token') || '';
+                    var resp = await fetch('/api/zhishujing/chat/', {
+                        method: 'POST', credentials: 'include',
+                        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+                        body: JSON.stringify({ message: msg, session_id: this.sessionId || null, stream: true }),
+                    });
+                    if (!resp.ok) { var ed = await resp.json().catch(function(){return{};}); throw new Error(ed.msg || 'Error ' + resp.status); }
+
+                    var reader = resp.body.getReader(), decoder = new TextDecoder(), buffer = '';
+                    while (true) {
+                        var r = await reader.read(); if (r.done) break;
+                        buffer += decoder.decode(r.value, { stream: true });
+                        var lines = buffer.split('\n'); buffer = lines.pop() || '';
+                        for (var i = 0; i < lines.length; i++) {
+                            var line = lines[i].trim(); if (!line || !line.startsWith('data: ')) continue;
+                            var ds = line.slice(6); if (ds === '[DONE]') continue;
+                            try { var d = JSON.parse(ds); if (d.chunk) fullText += d.chunk; else if (d.session_id) this.sessionId = d.session_id; } catch(e) {}
+                        }
+                        contentDiv.innerHTML = this._formatMsg(fullText);
+                        this._scrollBottom();
+                    }
+                } catch(e) {
+                    if (e.name !== 'AbortError') fullText = '吱吱~ ' + (e.message || '出了点问题') + '\n\n请稍后再试~';
+                    else fullText += '\n\n*[已停止]*';
+                    contentDiv.innerHTML = this._formatMsg(fullText);
+                }
+                this.isLoading = false;
+                var btn2 = document.getElementById('zsjBtnSend');
+                if (btn2) { btn2.disabled = false; btn2.innerHTML = '<i data-lucide="send"></i>'; }
+                this._persist();
+                try { input.focus(); } catch(e) {}
+            },
+
+            _getPageContext: function() {
+                var ctx = {};
+                var path = window.location.pathname;
+                if (path.includes('predict')) ctx.page = 'predict';
+                else if (path.includes('resume')) ctx.page = 'resume';
+                else if (path.includes('interview')) ctx.page = 'interview';
+                else if (path.includes('dashboard')) ctx.page = 'dashboard';
+                else if (path.includes('workspace')) ctx.page = 'workspace';
+                else if (path.includes('companies')) ctx.page = 'companies';
+                return Object.keys(ctx).length > 0 ? ctx : null;
+            },
+
+            _appendMsg: function(role, content, source, ability) {
+                var container = document.getElementById('zsjMessages');
+                var div = document.createElement('div');
+                div.className = 'zsj-msg ' + role;
+                var avatar = role === 'assistant'
+    ? '<img src="/static/images/zhishujing/zsj-avatar.png" alt="职鼠精" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">'
+    : '<img src="/static/images/zhishujing/user-avatar.png" alt="用户" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">';
+                var bubble = '<div class="zsj-msg-avatar">' + avatar + '</div><div>';
+                bubble += '<div class="zsj-msg-bubble">' + this._formatMsg(content) + '</div>';
+                bubble += '</div>';
+                div.innerHTML = bubble;
+                container.appendChild(div);
+                return div;
+            },
+
+            _formatMsg: function(text) {
+                if (!text) return '';
+                var esc = this._esc(text);
+                esc = esc.replace(/```(\w*)\n?([\s\S]*?)```/g, function(_, lang, code) { return '<pre><code>' + Zhishujing._esc(code).trim() + '</code></pre>'; });
+                esc = esc.replace(/`([^`\n]+)`/g, '<code>$1</code>');
+                esc = esc.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+                esc = esc.replace(/\*(.+?)\*/g, '<em>$1</em>');
+                esc = esc.replace(/^[\-\*] (.+)$/gm, '<li>$1</li>');
+                esc = esc.replace(/((?:<li>.*<\/li>\n?)+)/g, '<ul>$1</ul>');
+                var blocks = esc.split('\n\n').map(function(p) {
+                    if (!p.trim()) return '';
+                    p = p.replace(/\n/g, '<br>');
+                    return '<p>' + p + '</p>';
+                }).join('');
+                return blocks;
+            },
+
+            _esc: function(s) {
+                var d = document.createElement('div');
+                d.textContent = s || '';
+                return d.innerHTML;
+            },
+
+            _showTyping: function() {
+                var container = document.getElementById('zsjMessages');
+                var div = document.createElement('div');
+                div.className = 'zsj-msg assistant';
+                div.id = 'zsjTypingIndicator';
+                div.innerHTML = '<div class="zsj-msg-avatar"><img src="/static/images/zhishujing/zsj-avatar.png" alt="职鼠精" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>' +
+                    '<div class="zsj-msg-bubble"><div class="zsj-typing"><span></span><span></span><span></span></div></div>';
+                container.appendChild(div);
+                return div;
+            },
+
+            _scrollBottom: function() {
+                var el = document.getElementById('zsjMessages');
+                setTimeout(function() { el.scrollTop = el.scrollHeight; }, 50);
+            },
+
+            _restoreMessages: function(msgs) {
+                var welcome = document.getElementById('zsjWelcome');
+                var chips = document.getElementById('zsjChips');
+                if (welcome) welcome.style.display = 'none';
+                if (chips) chips.style.display = 'none';
+                var self = this;
+                if (msgs && msgs.length) msgs.forEach(function(m) {
+                    self._appendMsg(m.role, m.content, m.source, m.ability);
+                });
+            },
+
+            _init: function() {
+                var self = this;
+                var fab = document.getElementById('zsjFab');
+                if (!fab) { console.warn('[职鼠精] FAB element not found, skipping init'); return; }
+
+                console.log('[职鼠精] Widget initializing...');
+
+                // 从 sessionStorage 同步恢复状态，无闪烁
+                var saved = _loadState();
+                // 超过5分钟视为过期，避免陈旧状态导致问题
+                var fresh = saved && saved.time && (Date.now() - saved.time < 5 * 60 * 1000);
+
+                if (fresh) {
+                    console.log('[职鼠精] Restoring state: isOpen=' + saved.isOpen + ', msgs=' + (saved.messages || []).length);
+                    this.sessionId = saved.sessionId || null;
+                    this.messages = saved.messages || [];
+                    if (saved.isOpen) {
+                        this._restoreMessages(saved.messages);
+                        this.open(true);
+                    }
+                } else {
+                    // 清除过期状态
+                    console.log('[职鼠精] Fresh start (no saved state or expired)');
+                    try { sessionStorage.removeItem(STORAGE_KEY); } catch(e) {}
+                }
+
+                // FAB 就绪，无动画显示
+                requestAnimationFrame(function() {
+                    fab.classList.add('zsj-ready');
+                });
+
+                // 快捷键
+                document.addEventListener('keydown', function(e) {
+                    if (e.ctrlKey && e.shiftKey && e.key === 'Z') {
+                        e.preventDefault(); Zhishujing.toggle();
+                    }
+                    if (e.key === 'Escape' && Zhishujing.isOpen) Zhishujing.close();
+                });
+
+                // 页面离开前保存
+                window.addEventListener('beforeunload', function() { self._persist(); });
+            }
+        };
+
+        window.Zhishujing = Zhishujing;
+        Zhishujing._init();
+    })();
+    </script>
+</body>
+</html>

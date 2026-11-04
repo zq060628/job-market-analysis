@@ -1,0 +1,929 @@
+{% extends 'base.html' %}
+{% block title %}可视化分析 - 职瞰未来{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>可视化分析</h1>
+    <p>多维度数据图表分析，洞察招聘市场趋势</p>
+</div>
+
+<!-- KPI -->
+<div class="kpi-row">
+    <div class="kpi-card">
+        <div class="kpi-icon blue"><i data-lucide="clipboard-list" style="width:1.4rem;height:1.4rem;"></i></div>
+        <div class="kpi-value" id="kpi-jobs">--</div>
+        <div class="kpi-label">岗位总数</div>
+        <div class="kpi-desc">总样本数量</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-icon green"><i data-lucide="building-2" style="width:1.4rem;height:1.4rem;"></i></div>
+        <div class="kpi-value" id="kpi-cities">--</div>
+        <div class="kpi-label">覆盖城市</div>
+        <div class="kpi-desc">城市覆盖范围</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-icon purple"><i data-lucide="building-2" style="width:1.4rem;height:1.4rem;"></i></div>
+        <div class="kpi-value" id="kpi-companies">--</div>
+        <div class="kpi-label">招聘公司</div>
+        <div class="kpi-desc">企业样本数量</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-icon orange"><i data-lucide="dollar-sign" style="width:1.4rem;height:1.4rem;"></i></div>
+        <div class="kpi-value accent" id="kpi-avg">--</div>
+        <div class="kpi-label">平均月薪</div>
+        <div class="kpi-desc">样本平均水平</div>
+    </div>
+</div>
+
+<!-- Row 1: 地图 + 学历 -->
+<div class="chart-row">
+    <div class="chart-panel">
+        <div class="chart-header">
+            <div>
+                <div class="chart-title"><i data-lucide="map" style="width:1rem;height:1rem;vertical-align:-2px;margin-right:4px;"></i> 全国招聘岗位热力图</div>
+                <div class="chart-subtitle">各省份岗位数量分布（城市数据聚合至省份）</div>
+            </div>
+        </div>
+        <div class="chart-box" id="chart-hot-cities"></div>
+    </div>
+    <div class="chart-panel">
+        <div class="chart-header">
+            <div>
+                <div class="chart-title"><i data-lucide="graduation-cap" style="width:1rem;height:1rem;vertical-align:-2px;margin-right:4px;"></i> 学历与薪资关系</div>
+                <div class="chart-subtitle">不同学历要求的平均薪资水平</div>
+            </div>
+        </div>
+        <div class="chart-box" id="chart-education"></div>
+    </div>
+</div>
+
+<!-- Row 2: 城市薪资 + 行业 -->
+<div class="chart-row">
+    <div class="chart-panel">
+        <div class="chart-header">
+            <div>
+                <div class="chart-title"><i data-lucide="building-2" style="width:1rem;height:1rem;vertical-align:-2px;margin-right:4px;"></i> 城市薪资 TOP10</div>
+                <div class="chart-subtitle">平均薪资最高的十大城市</div>
+            </div>
+        </div>
+        <div class="chart-box" id="chart-salary-city"></div>
+    </div>
+    <div class="chart-panel">
+        <div class="chart-header">
+            <div>
+                <div class="chart-title"><i data-lucide="factory" style="width:1rem;height:1rem;vertical-align:-2px;margin-right:4px;"></i> 热门行业分析</div>
+                <div class="chart-subtitle">柱状图：岗位数量 · 折线：平均薪资</div>
+            </div>
+        </div>
+        <div class="chart-box" id="chart-industries"></div>
+    </div>
+</div>
+
+<!-- Row 3: 岗位薪资 + 词云 -->
+<div class="chart-row full">
+    <div class="chart-panel">
+        <div class="chart-header">
+            <div>
+                <div class="chart-title"><i data-lucide="cloud" style="width:1rem;height:1rem;vertical-align:-2px;margin-right:4px;"></i> 热门技能词云</div>
+                <div class="chart-subtitle">市场需求最旺盛的技术技能</div>
+            </div>
+        </div>
+        <div class="chart-box" id="chart-wordcloud" style="min-height:380px"></div>
+    </div>
+</div>
+
+<!-- Row 4: 经验 + 规模 -->
+<div class="chart-row">
+    <div class="chart-panel">
+        <div class="chart-header">
+            <div>
+                <div class="chart-title"><i data-lucide="briefcase" style="width:1rem;height:1rem;vertical-align:-2px;margin-right:4px;"></i> 经验与薪资关系</div>
+                <div class="chart-subtitle">工作经验积累带来的薪资增长</div>
+            </div>
+        </div>
+        <div class="chart-box" id="chart-experience"></div>
+    </div>
+    <div class="chart-panel">
+        <div class="chart-header">
+            <div>
+                <div class="chart-title"><i data-lucide="building-2" style="width:1rem;height:1rem;vertical-align:-2px;margin-right:4px;"></i> 公司规模分布</div>
+                <div class="chart-subtitle">不同规模企业的招聘岗位数量</div>
+            </div>
+        </div>
+        <div class="chart-box" id="chart-scale"></div>
+    </div>
+</div>
+
+<!-- Row 5: 福利词云 + 热门技能 -->
+<div class="chart-row">
+    <div class="chart-panel">
+        <div class="chart-header">
+            <div>
+                <div class="chart-title"><i data-lucide="gift" style="width:1rem;height:1rem;vertical-align:-2px;margin-right:4px;"></i> 福利词云</div>
+                <div class="chart-subtitle">招聘市场最常提供的福利待遇</div>
+            </div>
+        </div>
+        <div class="chart-box" id="chart-welfare-wc"></div>
+    </div>
+    <div class="chart-panel">
+        <div class="chart-header">
+            <div>
+                <div class="chart-title"><i data-lucide="wrench" style="width:1rem;height:1rem;vertical-align:-2px;margin-right:4px;"></i> 热门技能 TOP20</div>
+                <div class="chart-subtitle">市场最需要的技术能力</div>
+            </div>
+        </div>
+        <div class="chart-box" id="chart-top-skills"></div>
+    </div>
+</div>
+
+<!-- Row 6: 薪资区间分布 + 学历需求占比 -->
+<div class="chart-row">
+    <div class="chart-panel">
+        <div class="chart-header">
+            <div>
+                <div class="chart-title"><i data-lucide="bar-chart-3" style="width:1rem;height:1rem;vertical-align:-2px;margin-right:4px;"></i> 薪资区间分布</div>
+                <div class="chart-subtitle">各薪资区间的岗位数量统计</div>
+            </div>
+        </div>
+        <div class="chart-box" id="chart-salary-dist"></div>
+    </div>
+    <div class="chart-panel">
+        <div class="chart-header">
+            <div>
+                <div class="chart-title"><i data-lucide="pie-chart" style="width:1rem;height:1rem;vertical-align:-2px;margin-right:4px;"></i> 学历需求占比</div>
+                <div class="chart-subtitle">招聘市场对各学历层次的需求比例</div>
+            </div>
+        </div>
+        <div class="chart-box" id="chart-edu-pie"></div>
+    </div>
+</div>
+
+<!-- Row 7: 岗位综合对比（全宽） -->
+<div class="chart-row full">
+    <div class="chart-panel">
+        <div class="chart-header">
+            <div>
+                <div class="chart-title"><i data-lucide="bar-chart-3" style="width:1rem;height:1rem;vertical-align:-2px;margin-right:4px;"></i> 岗位综合对比</div>
+                <div class="chart-subtitle">按均薪降序 · 条越长=薪资越高 · 颜色蓝→橙=低→高薪</div>
+            </div>
+        </div>
+        <div class="chart-box" id="chart-job-bubble" style="min-height:400px"></div>
+    </div>
+</div>
+
+<!-- Row 8: 行业→岗位矩形树图（全宽） -->
+<div class="chart-row full">
+    <div class="chart-panel">
+        <div class="chart-header">
+            <div>
+                <div class="chart-title"><i data-lucide="layout-grid" style="width:1rem;height:1rem;vertical-align:-2px;margin-right:4px;"></i> 行业岗位分布</div>
+                <div class="chart-subtitle">按行业总岗位数排序 · 鼠标悬停看TOP5岗位明细</div>
+            </div>
+        </div>
+        <div class="chart-box" id="chart-sunburst" style="height:500px;"></div>
+    </div>
+</div>
+
+<!-- Row 9: 城市雷达图 + 城市×学历热力图 -->
+<div class="chart-row">
+    <div class="chart-panel">
+        <div class="chart-header">
+            <div>
+                <div class="chart-title"><i data-lucide="radar" style="width:1rem;height:1rem;vertical-align:-2px;margin-right:4px;"></i> TOP6 城市多维对比</div>
+                <div class="chart-subtitle">薪资/岗位/公司/学历/经验/密度六维雷达</div>
+            </div>
+        </div>
+        <div class="chart-box" id="chart-radar"></div>
+    </div>
+    <div class="chart-panel">
+        <div class="chart-header">
+            <div>
+                <div class="chart-title"><i data-lucide="grid-3x3" style="width:1rem;height:1rem;vertical-align:-2px;margin-right:4px;"></i> 城市×学历需求热力图</div>
+                <div class="chart-subtitle">颜色越深=该城市对该学历的需求越大</div>
+            </div>
+        </div>
+        <div class="chart-box" id="chart-heatmap"></div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// ===== 浅色主题渲染函数 =====
+var C = CHART_COLORS;
+var splitStyle = { lineStyle: { color: '#EDF1F7' } };
+
+function renderBar(domId, data, config) {
+    var c = getChart(domId);
+    if (!c) return;
+    // 数值标签格式化
+    var labelFmt = config.labelFmt || function(v){ return (v||0).toLocaleString(); };
+    c.setOption({
+        tooltip: { trigger: 'axis', backgroundColor: '#fff', borderColor: '#E5EAF3',
+            textStyle: { color: '#344054' }, boxShadow: '0 4px 16px rgba(0,0,0,0.08)' },
+        grid: { left: '3%', right: '6%', bottom: '3%', top: config.top||'8%', containLabel: true },
+        xAxis: { type: 'category', data: data.map(function(d){return d[config.xKey];}),
+            axisLabel: { color: '#667085', fontSize: 11, rotate: config.rotate||0 },
+            axisLine: { lineStyle: { color: '#E5EAF3' } }, axisTick: { show: false }},
+        yAxis: { type: 'value', axisLabel: { color: '#667085', fontSize: 11 }, splitLine: splitStyle,
+            axisLine: { show: false }, axisTick: { show: false }},
+        series: [{ type: 'bar', data: data.map(function(d){return d[config.yKey];}),
+            itemStyle: { color: new echarts.graphic.LinearGradient(0,0,0,1,
+                [{offset:0,color:config.color||C.primary},{offset:1,color:'#93C5FD'}]), borderRadius: [6,6,0,0] },
+            barWidth: config.barWidth||'55%', emphasis: { itemStyle: { color: config.color||C.primary } },
+            label: { show: true, position: 'top', color: '#667085', fontSize: 10,
+                formatter: function(p){ return p.value > 0 ? labelFmt(p.value) : ''; } }
+        }]
+    });
+}
+
+function renderBarH(domId, data, nameKey, valKey, color) {
+    var c = getChart(domId);
+    if (!c) return;
+    // data已按valKey降序排列，取最大值索引用于高亮
+    var names = data.map(function(d){return d[nameKey];}).reverse();
+    var vals = data.map(function(d){return d[valKey];}).reverse();
+    var topColor = color || C.accent;
+    // 最大值在反转后数组的末尾（即原始data的第一个）
+    var maxIdx = vals.length - 1;
+    var maxVal = maxIdx >= 0 ? vals[maxIdx] : 0;
+    c.setOption({
+        tooltip: { trigger: 'axis', backgroundColor: '#fff', borderColor: '#E5EAF3',
+            textStyle: { color: '#344054' }},
+        grid: { left: '18%', right: '8%', bottom: '3%', top: '3%', containLabel: true },
+        xAxis: { type: 'value', axisLabel: { color: '#667085', fontSize: 11 }, splitLine: splitStyle,
+            axisLine: { show: false }, axisTick: { show: false }},
+        yAxis: { type: 'category', data: names, axisLabel: { color: '#344054', fontSize: 12 },
+            axisLine: { show: false }, axisTick: { show: false }},
+        series: [{ type: 'bar', data: vals, barWidth: '60%',
+            // 最大值橙色高亮，其余蓝色渐变
+            itemStyle: { color: function(p) {
+                return p.value === maxVal ? topColor :
+                    new echarts.graphic.LinearGradient(0,0,1,0,
+                    [{offset:0,color:C.blue},{offset:1,color:'#DBEAFE'}]);
+            }, borderRadius: [0,6,6,0] },
+            label: { show: true, position: 'right', color: '#667085', fontSize: 11,
+                formatter: function(p){return (p.value||0).toLocaleString()+' 元';} }
+        }]
+    });
+}
+
+function renderWordCloud(domId, data) {
+    var c = getChart(domId);
+    if (!c) return;
+    var wcColors = ['#2563EB','#60A5FA','#06B6D4','#F97316','#8B5CF6','#22C55E','#3B82F6','#0EA5E9','#6366F1','#EC4899'];
+    function hashColor(word) {
+        var hash = 0;
+        for (var i = 0; i < word.length; i++) { hash = ((hash << 5) - hash) + word.charCodeAt(i); hash |= 0; }
+        return wcColors[Math.abs(hash) % wcColors.length];
+    }
+    c.setOption({
+        tooltip: { show: true, formatter: '{b}: {c} 次' },
+        series: [{ type: 'wordCloud', shape: 'circle', sizeRange: [14, 56],
+            rotationRange: [-20, 20], gridSize: 6, drawOutOfBound: false,
+            width: '98%', height: '98%',
+            textStyle: { fontFamily: 'PingFang SC, Microsoft YaHei, sans-serif', fontWeight: 'bold',
+                color: function(p){return hashColor(p.name);} },
+            emphasis: { textStyle: { fontSize: 50 } }, data: data.slice(0, 120) }]
+    });
+}
+
+// ===== 新增图表渲染 =====
+
+function renderPie(domId, data, title) {
+    var c = getChart(domId);
+    if (!c) return;
+    var pieColors = ['#2563EB','#60A5FA','#06B6D4','#F97316','#8B5CF6','#22C55E','#E11D48','#94A3B8','#F59E0B','#10B981'];
+    c.setOption({
+        tooltip: { trigger: 'item', backgroundColor: '#fff', borderColor: '#E5EAF3',
+            textStyle: { color: '#344054' },
+            formatter: function(p) {
+                return p.name + '<br/>岗位数: ' + p.value.toLocaleString() + ' (' + p.percent + '%)';
+            }},
+        legend: { orient: 'vertical', right: '2%', top: 'center', textStyle: { color: '#667085', fontSize: 11 },
+            itemWidth: 10, itemHeight: 10, itemGap: 8 },
+        series: [{
+            type: 'pie', radius: ['45%', '75%'], center: ['38%', '52%'],
+            itemStyle: { borderRadius: 6, borderColor: '#fff', borderWidth: 3 },
+            label: { show: false },
+            emphasis: { label: { show: true, fontSize: 13, fontWeight: 'bold' },
+                itemStyle: { shadowBlur: 10, shadowColor: 'rgba(0,0,0,0.15)' }},
+            data: data,
+            color: pieColors
+        }]
+    });
+}
+
+function renderScatter(domId, data) {
+    var c = getChart(domId);
+    if (!c) return;
+    var maxCount = Math.max.apply(null, data.map(function(d){return d.count;}));
+    var minCount = Math.min.apply(null, data.map(function(d){return d.count;}));
+    // 计算平均薪资参考线
+    var totalSalary = 0;
+    data.forEach(function(d){ totalSalary += d.avg_salary; });
+    var avgSalaryLine = data.length > 0 ? Math.round(totalSalary / data.length) : 0;
+
+    c.setOption({
+        tooltip: {
+            trigger: 'item', backgroundColor: '#fff', borderColor: '#E5EAF3',
+            textStyle: { color: '#344054' },
+            formatter: function(p) {
+                var d = p.data;
+                return '<div style="font-size:0.95rem;font-weight:600;margin-bottom:6px;">' + d[3] + '</div>' +
+                    '<div style="line-height:2;">' +
+                    '均薪: <b style="color:#2563EB;">' + (d[1]||0).toLocaleString() + '元/月</b><br/>' +
+                    '需求量: <b>' + (d[2]||0).toLocaleString() + ' 岗</b>' +
+                    '</div>';
+            }
+        },
+        grid: { left: '8%', right: '18%', bottom: '12%', top: '10%', containLabel: true },
+        xAxis: {
+            type: 'value', name: '岗位数量 →',
+            nameTextStyle: { color: '#667085', fontSize: 11 },
+            nameLocation: 'end', nameGap: 8,
+            axisLabel: { color: '#667085', fontSize: 10, formatter: function(v){return (v/1000).toFixed(0)+'K';} },
+            splitLine: { lineStyle: { color: '#EDF1F7', type: 'dashed' } },
+            axisLine: { show: false }, axisTick: { show: false }
+        },
+        yAxis: {
+            type: 'value', name: '平均月薪 (K)',
+            nameTextStyle: { color: '#667085', fontSize: 11 },
+            axisLabel: { color: '#667085', fontSize: 10 },
+            splitLine: { lineStyle: { color: '#EDF1F7', type: 'dashed' } },
+            axisLine: { show: false }, axisTick: { show: false }
+        },
+        series: [{
+            type: 'scatter',
+            data: data.map(function(d) { return [d.count, d.avg_salary, d.city_count, d.name]; }),
+            symbolSize: function(val) {
+                var ratio = maxCount > minCount ? (val[2] - minCount) / (maxCount - minCount) : 0.5;
+                return 16 + ratio * 52;
+            },
+            itemStyle: {
+                opacity: 0.85,
+                borderColor: '#fff',
+                borderWidth: 2.5,
+                // 色阶从浅蓝(低薪)→深蓝(高薪)
+                color: function(params) {
+                    var sv = params.data[1]; // avg_salary (now at index 1)
+                    var minS = Math.min.apply(null, data.map(function(d){return d.avg_salary;}));
+                    var maxS = Math.max.apply(null, data.map(function(d){return d.avg_salary;}));
+                    var t = maxS > minS ? (sv - minS) / (maxS - minS) : 0.5;
+                    // 插值: #93C5FD(浅蓝) → #2563EB(中蓝) → #1E3A8A(深蓝)
+                    return new echarts.graphic.RadialGradient(0.5, 0.4, 1, [
+                        {offset:0, color: t < 0.5 ? '#93C5FD' : '#3B82F6'},
+                        {offset:1, color: t < 0.5 ? '#2563EB' : '#1E40AF'}
+                    ]);
+                }
+            },
+            emphasis: {
+                scale: 1.35,
+                itemStyle: { opacity: 1, shadowBlur: 16, shadowColor: 'rgba(37,99,235,0.4)' },
+                label: { show: true, fontSize: 12, fontWeight: 'bold', color: '#172033' }
+            },
+            label: {
+                show: true,
+                position: 'top',
+                distance: 4,
+                fontSize: 9.5,
+                color: '#344054',
+                fontWeight: 500,
+                formatter: function(p) {
+                    var name = p.data[3];
+                    return name.length > 8 ? name.slice(0, 8) + '...' : name;
+                }
+            },
+            // 橙色虚线：平均薪资参考线
+            markLine: {
+                silent: true, symbol: 'none',
+                lineStyle: { color: '#F97316', type: 'dashed', width: 1.5 },
+                label: { formatter: '均薪\n' + (avgSalaryLine/1000).toFixed(0) + 'K', color: '#F97316', fontSize: 10, position: 'end' },
+                data: [{ xAxis: avgSalaryLine }]
+            }
+        }]
+    });
+}
+
+// ===== 高级图表渲染 =====
+
+function renderSunburst(domId, data) {
+    if (!data || !data.length) return;
+    var el = document.getElementById(domId);
+    if (!el || el.clientHeight === 0) return;
+    var c = getChart(domId);
+    if (!c) return;
+
+    // 每行业一个柱，按总量降序
+    var bars = data.map(function(ind) {
+        var total = (ind.children||[]).reduce(function(s,c){return s+(c.value||0);},0);
+        var top3 = (ind.children||[]).slice(0,3).map(function(j){return j.name+'('+(j.value||0)+')';}).join(' / ');
+        return { name: ind.name, value: total, top3: top3, children: ind.children };
+    });
+    bars.sort(function(a,b){ return b.value - a.value; });
+
+    var names = bars.map(function(b){ return b.name; });
+    var vals  = bars.map(function(b){ return b.value; });
+    var maxV  = vals[0];
+    var colors = ['#2563EB','#3B82F6','#60A5FA','#818CF8','#8B5CF6','#A78BFA','#F97316','#F59E0B'];
+
+    c.setOption({
+        tooltip: { trigger: 'item', backgroundColor: '#fff', borderColor: '#E5EAF3',
+            textStyle: { color: '#344054' },
+            formatter: function(p) {
+                var b = bars[p.dataIndex];
+                var s = '<b>' + b.name + '</b><br/>总岗位: <b>' + b.value.toLocaleString() + '</b><br/>';
+                (b.children||[]).slice(0,5).forEach(function(j) {
+                    s += '· ' + j.name + ': ' + (j.value||0).toLocaleString() + ' 岗<br/>';
+                });
+                return s;
+            }
+        },
+        grid: { left: '12%', right: '5%', top: '3%', bottom: '3%', containLabel: true },
+        xAxis: { type: 'value',
+            axisLabel: { color: '#667085', fontSize: 10 },
+            splitLine: { lineStyle: { color: '#EDF1F7', type: 'dashed' } },
+            axisLine: { show: false }, axisTick: { show: false } },
+        yAxis: { type: 'category', data: names, inverse: true,
+            axisLabel: { color: '#344054', fontSize: 11, fontWeight: 500 },
+            axisLine: { show: false }, axisTick: { show: false } },
+        series: [{
+            type: 'bar', barWidth: '55%',
+            data: vals.map(function(v, i) {
+                return { value: v, itemStyle: { color: colors[i], borderRadius: [0,6,6,0] } };
+            }),
+            label: { show: true, position: 'right', color: '#667085', fontSize: 10,
+                formatter: function(p) {
+                    var b = bars[p.dataIndex];
+                    var top = (b.children||[])[0];
+                    return p.value.toLocaleString() + ' 岗  |  ' + (top ? top.name : '');
+                } }
+        }]
+    });
+}
+
+function renderTreemap_OLD(domId, data) {
+    var c = getChart(domId);
+    if (!c) return;
+
+    // 给每个行业分配鲜明颜色
+    var industryColors = [
+        '#2563EB','#0D9488','#7C3AED','#EA580C','#DC2626',
+        '#0891B2','#16A34A','#CA8A04','#4F46E5','#DB2777'
+    ];
+    // 为每个行业标记颜色，tooltip 中关联显示
+    data.forEach(function(ind, i) {
+        ind._color = industryColors[i % industryColors.length];
+        (ind.children || []).forEach(function(job) {
+            job._parentColor = ind._color;
+        });
+    });
+
+    c.setOption({
+        backgroundColor: '#F7F9FC',
+        tooltip: {
+            trigger: 'item', backgroundColor: '#fff', borderColor: '#E5EAF3',
+            textStyle: { color: '#344054' },
+            formatter: function(p) {
+                var salary = p.data && p.data.avg_salary ? '<br/>平均薪资: <b>' + (p.data.avg_salary/1000).toFixed(1) + 'K/月</b>' : '';
+                var parent = p.data._parentColor ? '<br/>所属行业: <b style="color:' + p.data._parentColor + '">' + (p.treePathInfo && p.treePathInfo.length>1 ? p.treePathInfo[p.treePathInfo.length-2].name : '') + '</b>' : '';
+                return '<b style="font-size:1rem;">' + p.name + '</b>' +
+                    '<br/>岗位数: <b>' + (p.value || 0).toLocaleString() + '</b>' + salary + parent;
+            }
+        },
+        series: [{
+            type: 'treemap',
+            data: data,
+            width: '96%', height: '88%',
+            left: '2%', top: '3%',
+            roam: false,
+            nodeClick: 'link',
+            breadcrumb: {
+                show: true, height: 28, bottom: 2,
+                itemStyle: { color: '#fff', borderColor: '#E5EAF3', textStyle: { color: '#000' } },
+                emphasis: { itemStyle: { color: '#EFF6FF', textStyle: { color: '#2563EB' } } }
+            },
+            label: {
+                show: true,
+                formatter: function(p) {
+                    if (p.data.children && p.data.children.length > 0) {
+                        // 行业标题 — 白色文字 + 行业专属色半透明底
+                        return '{title|' + p.name + '}';
+                    }
+                    var name = p.name.length > 8 ? p.name.slice(0, 8) + '…' : p.name;
+                    var val = p.value > 1000 ? (p.value/1000).toFixed(1) + 'k' : p.value;
+                    return '{name|' + name + '}\n{val|' + val + '}';
+                },
+                rich: {
+                    title: {
+                        fontSize: 13, fontWeight: 700, color: '#fff',
+                        padding: [5, 10], backgroundColor: 'rgba(0,0,0,0.25)', borderRadius: 6
+                    },
+                    name: { fontSize: 11, fontWeight: 600, color: '#000', lineHeight: 18 },
+                    val:  { fontSize: 12, fontWeight: 700, color: '#000', lineHeight: 18 }
+                }
+            },
+            upperLabel: {
+                show: true, height: 24,
+                formatter: function(p) { return p.name; },
+                color: '#fff', fontSize: 12, fontWeight: 700,
+                textShadowBlur: 4, textShadowColor: 'rgba(0,0,0,0.3)'
+            },
+            itemStyle: {
+                borderColor: '#fff', borderWidth: 3, gapWidth: 2, borderRadius: 3
+            },
+            emphasis: {
+                itemStyle: { shadowBlur: 16, shadowColor: 'rgba(0,0,0,0.25)', borderWidth: 0, borderRadius: 6 },
+                label: { fontSize: 13, fontWeight: 'bold' }
+            },
+            levels: [
+                {   // 行业层
+                    color: industryColors,
+                    itemStyle: { borderWidth: 4, gapWidth: 5, borderColor: '#fff', borderRadius: 4 },
+                    upperLabel: { show: true },
+                    label: { show: true }
+                },
+                {   // 岗位层 — 用 upperLabel 显示岗位名（黑色），浅蓝底色清晰
+                    colorMapping: 'value',
+                    color: ['#F0F4FF','#DBEAFE','#BFDBFE','#93C5FD','#60A5FA','#3B82F6','#2563EB'],
+                    itemStyle: { borderWidth: 2, gapWidth: 2.5, borderColor: '#fff', borderRadius: 2 },
+                    upperLabel: { show: true, color: '#1E293B', fontSize: 10, fontWeight: 600, height: 18,
+                        textShadowBlur: 0 },
+                    label: { show: true, color: '#000', fontSize: 10 }
+                }
+            ]
+        }]
+    });
+}
+
+function renderRadar(domId, resp) {
+    var c = getChart(domId);
+    if (!c) return;
+    var cities = resp.cities;
+    var dims = resp.dimensions;
+    var radarColors = ['#2563EB','#F97316','#22C55E','#8B5CF6','#06B6D4','#E11D48'];
+
+    // 每维度归一化到 0-100 以便雷达图展示
+    var normalized = cities.map(function(city, ci) {
+        return {
+            name: city.city,
+            value: dims.map(function(d) { return city[d] || 0; }),
+            _raw: city,
+            itemStyle: { color: radarColors[ci] },
+            lineStyle: { color: radarColors[ci], width: 2 },
+            areaStyle: { color: radarColors[ci], opacity: 0.06 }
+        };
+    });
+
+    // 各维度 max 值
+    var maxVals = {};
+    dims.forEach(function(d) {
+        maxVals[d] = Math.max.apply(null, cities.map(function(c){return c[d]||0;}));
+    });
+
+    // 归一化
+    normalized.forEach(function(item) {
+        item.value = item.value.map(function(v, i) {
+            var maxV = maxVals[dims[i]] || 1;
+            return +(v / maxV * 100).toFixed(2);
+        });
+    });
+
+    c.setOption({
+        tooltip: {
+            trigger: 'item', backgroundColor: '#fff', borderColor: '#E5EAF3',
+            textStyle: { color: '#344054' },
+            formatter: function(p) {
+                if (!p || !p.name) return '';
+                var raw = cities.find(function(c){return c.city === p.name;});
+                if (!raw) return p.name;
+                return '<b>' + p.name + '</b><br/>' +
+                    dims.map(function(d) {
+                        var v = raw[d];
+                        if (d === '平均薪资') v = v + 'K';
+                        else if (d === '学历门槛' || d === '经验要求' || d === '公司密度') v = v.toFixed(2);
+                        else v = (v||0).toLocaleString();
+                        return '● ' + d + ': <b>' + v + '</b>';
+                    }).join('<br/>');
+            }
+        },
+        legend: {
+            bottom: 4, data: cities.map(function(c){return c.city;}),
+            textStyle: { color: '#667085', fontSize: 11 },
+            itemWidth: 10, itemHeight: 10
+        },
+        radar: {
+            center: ['50%', '48%'],
+            radius: '62%',
+            indicator: dims.map(function(d, i) {
+                return { name: d, max: 100 };
+            }),
+            axisName: { color: '#667085', fontSize: 10.5, borderRadius: 3,
+                formatter: function(v){return v;} },
+            splitArea: { areaStyle: { color: ['#fff','#F8FAFC','#fff','#F8FAFC'] } }
+        },
+        series: [{
+            type: 'radar',
+            data: normalized,
+            symbol: 'circle',
+            symbolSize: 5,
+            emphasis: { lineStyle: { width: 3 } }
+        }]
+    });
+}
+
+function renderHeatmap(domId, resp) {
+    var c = getChart(domId);
+    if (!c) return;
+    var xData = resp.xAxis;
+    var yData = resp.yAxis;
+    var gridData = resp.grid; // [[edu, city, count], ...]
+    var maxVal = 0;
+    gridData.forEach(function(d) { if (d[2] > maxVal) maxVal = d[2]; });
+    if (!maxVal) return;
+
+    // 按值大小分5级着色
+    function heatColor(val) {
+        if (val <= 0) return '#F0F4FF';
+        var ratio = val / maxVal;
+        if (ratio < 0.2) return '#DBEAFE';
+        if (ratio < 0.4) return '#93C5FD';
+        if (ratio < 0.6) return '#60A5FA';
+        if (ratio < 0.8) return '#3B82F6';
+        return '#2563EB';
+    }
+
+    c.setOption({
+        tooltip: {
+            trigger: 'item', backgroundColor: '#fff', borderColor: '#E5EAF3',
+            textStyle: { color: '#344054' },
+            formatter: function(p) {
+                var d = p.data;
+                return '<b>' + (d[1]||'') + '</b> × <b>' + (d[0]||'') + '</b><br/>' +
+                    '岗位数: <b>' + (d[2]||0).toLocaleString() + '</b>';
+            }
+        },
+        grid: { left: '14%', right: '4%', bottom: '4%', top: '6%', containLabel: true },
+        xAxis: {
+            type: 'category', data: xData, position: 'top',
+            axisLabel: { color: '#667085', fontSize: 10, rotate: 20 },
+            axisLine: { show: false }, axisTick: { show: false }
+        },
+        yAxis: {
+            type: 'category', data: yData,
+            axisLabel: { color: '#344054', fontSize: 11, fontWeight: 500 },
+            axisLine: { show: false }, axisTick: { show: false }
+        },
+        series: [{
+            type: 'heatmap',
+            data: gridData,
+            label: {
+                show: true, fontSize: 9.5,
+                formatter: function(p) {
+                    var v = p.data[2];
+                    if (v <= 0) return '';
+                    return v > 1000 ? (v/1000).toFixed(1)+'k' : v;
+                },
+                color: '#000'
+            },
+            emphasis: { itemStyle: { shadowBlur: 8, shadowColor: 'rgba(0,0,0,0.2)', borderRadius: 3 } },
+            itemStyle: {
+                borderColor: '#fff', borderWidth: 2, borderRadius: 3,
+                color: function(p) { return heatColor(p.data[2]); }
+            }
+        }]
+    });
+}
+
+// ===== 主加载（渐进式：KPI立即 → 核心图表 → 次级图表）=====
+async function loadAll() {
+    var user = await checkAuth();
+    if (!user) return;
+
+    try {
+        // 单请求聚合所有数据
+        var bundle = await api.get('/dashboard-data');
+
+        // ═══ 第1波：KPI（立即显示） ═══
+        var stats = bundle.stats;
+        document.getElementById('kpi-jobs').textContent = (stats.total_jobs||0).toLocaleString();
+        document.getElementById('kpi-cities').textContent = stats.total_cities||0;
+        document.getElementById('kpi-companies').textContent = (stats.total_companies||0).toLocaleString();
+        document.getElementById('kpi-avg').textContent = (stats.avg_salary||0).toLocaleString()+' 元/月';
+
+        // ═══ 第2波：核心图表（地图 + 学历 + 城市薪资 + 行业，延迟50ms） ═══
+        setTimeout(function() {
+            loadChinaMapWithData(bundle.province_stats);
+
+            var eduOrder = ['学历不限','大专','本科','硕士','博士'];
+            var eduData = bundle.salary_by_education;
+            eduData.sort(function(a,b){ return eduOrder.indexOf(a.education) - eduOrder.indexOf(b.education); });
+            renderBar('chart-education', eduData, {xKey:'education', yKey:'avg_salary', color:C.primary,
+                labelFmt: function(v){ return (v/1000).toFixed(1)+'K'; }, top: '12%'});
+
+            renderBarH('chart-salary-city', bundle.salary_by_city, 'city', 'avg_salary', C.accent);
+
+            var indData = bundle.hot_industries;
+            indData.sort(function(a,b){ return b.count - a.count; });
+            renderIndustries('chart-industries', indData);
+        }, 50);
+
+        // ═══ 第3波：次要图表（词云 + 经验 + 规模 + 福利 + 技能 + 薪资分布 + 学历饼图，延迟150ms） ═══
+        setTimeout(function() {
+            renderWordCloud('chart-wordcloud', bundle.skill_wordcloud);
+
+            var expOrder = ['经验不限','在校生/应届生','1年以下','1-3年','3-5年','5-10年','10年以上'];
+            var expData = bundle.salary_by_experience;
+            expData.sort(function(a,b){ return expOrder.indexOf(a.experience) - expOrder.indexOf(b.experience); });
+            renderBar('chart-experience', expData, {xKey:'experience', yKey:'avg_salary', color:C.purple, rotate:30,
+                labelFmt: function(v){ return (v/1000).toFixed(1)+'K'; }, top: '12%'});
+
+            renderBar('chart-scale', bundle.company_scale, {xKey:'scale', yKey:'count', color:C.cyan,
+                labelFmt: function(v){ return v > 1000 ? (v/1000).toFixed(1)+'k' : v; }});
+
+            renderWordCloud('chart-welfare-wc', bundle.welfare_wordcloud);
+            renderBarH('chart-top-skills', bundle.top_skills, 'name', 'value', C.green);
+
+            renderBar('chart-salary-dist', bundle.salary_distribution, {xKey:'range', yKey:'count', color:C.orange, barWidth:'60%',
+                labelFmt: function(v){ return v > 1000 ? (v/1000).toFixed(1)+'k' : v; }, top: '14%'});
+
+            renderPie('chart-edu-pie', bundle.education_demand_ratio);
+        }, 150);
+
+        // ═══ 第4波：重图表（岗位对比 + 旭日图 + 雷达 + 热力图，延迟250ms） ═══
+        setTimeout(function() {
+            renderJobCompare('chart-job-bubble', bundle.job_type_bubble);
+            try { renderSunburst('chart-sunburst', bundle.industry_job_sunburst); } catch(e) { console.error('Sunburst:', e); }
+            renderRadar('chart-radar', bundle.city_radar);
+            renderHeatmap('chart-heatmap', bundle.city_education_heatmap);
+        }, 250);
+
+    } catch(e) { console.error(e); showToast('数据加载失败，请确保后端服务已启动', 'error'); }
+}
+
+// ===== 城市→省份聚合（匹配GeoJSON省级地图） =====
+var CITY_TO_PROVINCE = {
+    '北京':'北京市','上海':'上海市','天津':'天津市','重庆':'重庆市',
+    '深圳':'广东省','广州':'广东省','东莞':'广东省','佛山':'广东省','珠海':'广东省','惠州':'广东省','中山':'广东省',
+    '杭州':'浙江省','宁波':'浙江省','温州':'浙江省','嘉兴':'浙江省',
+    '苏州':'江苏省','南京':'江苏省','无锡':'江苏省','常州':'江苏省','南通':'江苏省',
+    '成都':'四川省','绵阳':'四川省','武汉':'湖北省','宜昌':'湖北省',
+    '长沙':'湖南省','株洲':'湖南省','西安':'陕西省','咸阳':'陕西省',
+    '郑州':'河南省','洛阳':'河南省','济南':'山东省','青岛':'山东省','烟台':'山东省','潍坊':'山东省',
+    '合肥':'安徽省','芜湖':'安徽省','福州':'福建省','厦门':'福建省','泉州':'福建省',
+    '沈阳':'辽宁省','大连':'辽宁省','哈尔滨':'黑龙江省','大庆':'黑龙江省',
+    '长春':'吉林省','吉林':'吉林省','石家庄':'河北省','唐山':'河北省','保定':'河北省',
+    '太原':'山西省','大同':'山西省','南昌':'江西省','九江':'江西省',
+    '昆明':'云南省','曲靖':'云南省','贵阳':'贵州省','遵义':'贵州省',
+    '南宁':'广西壮族自治区','桂林':'广西壮族自治区','柳州':'广西壮族自治区',
+    '海口':'海南省','三亚':'海南省','兰州':'甘肃省','天水':'甘肃省',
+    '乌鲁木齐':'新疆维吾尔自治区','呼和浩特':'内蒙古自治区','包头':'内蒙古自治区',
+    '银川':'宁夏回族自治区','西宁':'青海省','拉萨':'西藏自治区',
+    '香港':'香港特别行政区','澳门':'澳门特别行政区','台北':'台湾省',
+};
+// 全国34个省级行政区默认值（避免无数据省份显示NaN）
+var ALL_PROVINCES_MAP = {
+    '北京市':0,'上海市':0,'天津市':0,'重庆市':0,
+    '河北省':0,'山西省':0,'辽宁省':0,'吉林省':0,'黑龙江省':0,
+    '江苏省':0,'浙江省':0,'安徽省':0,'福建省':0,'江西省':0,
+    '山东省':0,'河南省':0,'湖北省':0,'湖南省':0,'广东省':0,
+    '海南省':0,'四川省':0,'贵州省':0,'云南省':0,'陕西省':0,
+    '甘肃省':0,'青海省':0,'台湾省':0,
+    '内蒙古自治区':0,'广西壮族自治区':0,'西藏自治区':0,
+    '宁夏回族自治区':0,'新疆维吾尔自治区':0,
+    '香港特别行政区':0,'澳门特别行政区':0,
+};
+function aggregateCitiesToProvinces(cityData) {
+    var provinceMap = {};
+    // 初始化所有省份为0
+    for (var p in ALL_PROVINCES_MAP) { if (ALL_PROVINCES_MAP.hasOwnProperty(p)) provinceMap[p] = 0; }
+    // 叠加城市数据
+    cityData.forEach(function(d) {
+        var province = CITY_TO_PROVINCE[d.name] || d.name;
+        provinceMap[province] = (provinceMap[province]||0) + Number(d.value||0);
+    });
+    return Object.keys(provinceMap).map(function(k) {
+        return { name: k, value: provinceMap[k] };
+    });
+}
+
+// ===== 中国地图（使用预加载省份数据，避免二次请求）=====
+async function loadChinaMapWithData(provinceData) {
+    try {
+        var geoResp = await fetch('/static/china.json');
+        var geoJson = await geoResp.json();
+        echarts.registerMap('china', geoJson);
+        var data = aggregateCitiesToProvinces(provinceData);
+        var c = getChart('chart-hot-cities');
+        if (!c) return;
+        var maxV = Math.max.apply(null, data.map(function(d){return d.value;}));
+        c.setOption({
+            tooltip: { trigger: 'item', formatter: function(p){var v=Number(p.value);return p.name+': '+(isNaN(v)?0:v).toLocaleString()+' 个岗位';} },
+            visualMap: { min: 0, max: maxV||100, text: ['高', '低'], calculable: true, orient: 'horizontal', left: 'center', bottom: 6,
+                inRange: { color: ['#EFF6FF','#BFDBFE','#60A5FA','#2563EB','#1E40AF'] },
+                textStyle: { color: '#667085', fontSize: 10 } },
+            series: [{ type: 'map', map: 'china', roam: 'scale', zoom: 1.15,
+                layoutSize: '92%', layoutCenter: ['50%', '52%'],
+                scaleLimit: { min: 1, max: 3 },
+                label: { show: true, color: '#667085', fontSize: 9 },
+                itemStyle: { areaColor: '#F1F5F9', borderColor: '#fff', borderWidth: 1 },
+                emphasis: { label: { color: '#172033' }, itemStyle: { areaColor: '#F97316' }},
+                data: data }]
+        });
+    } catch(e) { console.error('Map:', e); }
+}
+
+// 兼容旧调用
+function loadChinaMap() {
+    api.get('/province-stats').then(function(provinceData) {
+        loadChinaMapWithData(provinceData);
+    }).catch(function(e) { console.error('Map:', e); });
+}
+
+// ===== 岗位综合对比（横向柱状 + 薪资标注） =====
+function renderJobCompare(domId, data) {
+    if (!data || !data.length) return;
+    var el = document.getElementById(domId);
+    if (!el) return;
+
+    data.sort(function(a,b){ return b.avg_salary - a.avg_salary; });
+    var maxSal = data[0].avg_salary;
+    var maxCnt = Math.max.apply(null, data.map(function(d){return d.count;}));
+    var minSal = data[data.length-1].avg_salary;
+    var total = data.length;
+
+    // 薪资渐变色：低→高 = 蓝→青→紫→橙
+    function salColor(i, total) {
+        var t = i / (total - 1 || 1);
+        if (t < 0.2)  return '#3B82F6';
+        if (t < 0.4)  return '#06B6D4';
+        if (t < 0.6)  return '#8B5CF6';
+        if (t < 0.8)  return '#F59E0B';
+        return '#F97316';
+    }
+
+    var html = '<table style=\"width:100%;border-collapse:collapse;font-size:0.84rem;font-family:system-ui,-apple-system,sans-serif;\">';
+    html += '<thead><tr style=\"color:#98A2B3;font-size:0.72rem;border-bottom:2px solid #E5EAF3;\">';
+    html += '<th style=\"text-align:left;padding:6px 10px;width:130px;\">岗位类别</th>';
+    html += '<th style=\"text-align:left;padding:6px 4px 6px 4px;\">月薪 ← 低 → 高</th>';
+    html += '<th style=\"text-align:right;padding:6px 10px;width:72px;\">需求量</th>';
+    html += '<th style=\"text-align:center;padding:6px 4px;width:40px;\">城市</th></tr></thead><tbody>';
+
+    data.forEach(function(d, i) {
+        var salPct = ((d.avg_salary - 3000) / (maxSal - 3000)) * 100;
+        salPct = Math.max(3, Math.min(100, salPct));
+        var color = salColor(i, total);
+        var bg = i % 2 === 0 ? '#F9FAFB' : '#fff';
+
+        html += '<tr style=\"background:' + bg + ';border-bottom:1px solid #F0F2F5;\">';
+        html += '<td style=\"padding:8px 10px;font-weight:600;color:#1F2937;white-space:nowrap;\">' + d.name + '</td>';
+        var insideLabel = salPct > 70;
+        html += '<td style=\"padding:8px 4px;\">' +
+            '<div style=\"height:16px;width:' + salPct.toFixed(0) + '%;background:' + color + ';border-radius:3px;position:relative;min-width:40px;\">' +
+            '<span style=\"position:absolute;' + (insideLabel ? 'right:6px;color:#fff;' : 'right:-50px;color:' + color + ';') + 'top:-1px;font-weight:700;font-size:0.78rem;text-shadow:' + (insideLabel ? '0 1px 2px rgba(0,0,0,0.3)' : 'none') + ';\">' + (d.avg_salary/1000).toFixed(1) + 'K</span></div></td>';
+        html += '<td style=\"padding:8px 10px;text-align:right;font-weight:600;color:#6B7280;font-size:0.78rem;white-space:nowrap;\">' + d.count.toLocaleString() + '</td>';
+        html += '<td style=\"padding:8px 4px;text-align:center;color:#9CA3AF;font-size:0.72rem;\">' + d.city_count + '</td>';
+        html += '</tr>';
+    });
+
+    html += '</tbody></table>';
+    el.innerHTML = html;
+    el.style.overflowY = 'auto';
+    el.style.maxHeight = '560px';
+    el.style.overflowX = 'hidden';
+}
+
+// ===== 行业组合图 =====
+function renderIndustries(domId, data) {
+    var c = getChart(domId);
+    if (!c) return;
+    c.setOption({
+        tooltip: { trigger: 'axis', backgroundColor: '#fff', borderColor: '#E5EAF3',
+            textStyle: { color: '#344054' }},
+        legend: { data: ['岗位数量','平均薪资'], textStyle: { color: '#667085', fontSize: 12 }, top: 0 },
+        grid: { left: '3%', right: '5%', bottom: '8%', top: '12%', containLabel: true },
+        xAxis: { type: 'category', data: data.map(function(d){return d.industry;}),
+            axisLabel: { color: '#667085', fontSize: 10, rotate: 30 },
+            axisLine: { lineStyle: { color: '#E5EAF3' } }, axisTick: { show: false }},
+        yAxis: [
+            { type: 'value', name: '岗位数量', nameTextStyle: { color: '#667085', fontSize: 11 },
+              axisLabel: { color: '#667085', fontSize: 10 }, splitLine: splitStyle,
+              axisLine: { show: false }, axisTick: { show: false }},
+            { type: 'value', name: '薪资(元)', nameTextStyle: { color: '#667085', fontSize: 11 },
+              axisLabel: { color: '#667085', fontSize: 10 }, axisLine: { show: false }, axisTick: { show: false }}
+        ],
+        series: [
+            { name: '岗位数量', type: 'bar', data: data.map(function(d){return d.count;}),
+              itemStyle: { color: '#60A5FA', borderRadius: [6,6,0,0] }, barWidth: '50%' },
+            { name: '平均薪资', type: 'line', yAxisIndex: 1,
+              data: data.map(function(d){return d.avg_salary;}),
+              lineStyle: { color: '#F97316', width: 2.5 },
+              itemStyle: { color: '#F97316' }, symbol: 'circle', symbolSize: 8,
+              smooth: true }
+        ]
+    });
+}
+
+window.addEventListener('load', loadAll);
+</script>
+{% endblock %}

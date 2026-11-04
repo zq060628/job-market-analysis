@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>图19 系统总体架构</title>
+<style>
+  /* ═══════════════════════════════════════════════
+     Academic paper style — restrained, print-ready
+     ═══════════════════════════════════════════════ */
+  :root {
+    --ink:        #1a1a1a;
+    --ink-light:  #4a4a4a;
+    --ink-muted:  #777777;
+    --white:      #ffffff;
+    --border:     #cccccc;
+    --border-light: #e0e0e0;
+    --shade:      #f5f5f5;
+    --shade2:     #ebebeb;
+    --accent:     #2c5f8a;
+    --accent-l:   #eaf0f6;
+    --rule:       #999999;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'SimSun', 'Noto Serif CJK SC', 'Source Han Serif SC', 'Songti SC', 'Times New Roman', serif;
+    background: var(--white);
+    display: flex;
+    justify-content: center;
+    padding: 36px 24px;
+    color: var(--ink);
+  }
+
+  .diagram {
+    width: 1100px;
+    background: var(--white);
+    padding: 32px 36px 28px;
+    border: 1px solid var(--border);
+  }
+
+  /* ── Title block ── */
+  .title-block {
+    text-align: center;
+    margin-bottom: 28px;
+  }
+  .title-main {
+    font-size: 15pt;
+    font-weight: bold;
+    color: var(--ink);
+    letter-spacing: .04em;
+    margin-bottom: 4px;
+  }
+  .title-sub {
+    font-size: 9pt;
+    color: var(--ink-muted);
+    letter-spacing: .03em;
+  }
+  .title-fig {
+    font-size: 9pt;
+    color: var(--ink-muted);
+    margin-top: 2px;
+  }
+
+  /* ── Layer blocks ── */
+  .layers { display: flex; flex-direction: column; }
+
+  .layer {
+    border: 1.5pt solid var(--border);
+    padding: 14px 20px 12px;
+    margin-bottom: 0;
+    position: relative;
+  }
+  .layer + .layer { border-top: none; }
+
+  .layer-header {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 0.8pt solid var(--border-light);
+  }
+  .layer-tag {
+    font-size: 10pt;
+    font-weight: bold;
+    color: var(--ink);
+    letter-spacing: .05em;
+  }
+  .layer-note {
+    font-size: 8pt;
+    color: var(--ink-muted);
+  }
+
+  .layer-top    { background: var(--shade); border-top: 2pt solid var(--ink); }
+  .layer-mid    { background: var(--white); border-left: 2pt solid var(--accent); border-right: 2pt solid var(--accent); }
+  .layer-bottom { background: var(--shade); }
+
+  /* ── Node grid ── */
+  .node-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .node-row + .node-row { margin-top: 8px; }
+
+  .node {
+    background: var(--white);
+    border: 1pt solid var(--border);
+    padding: 10px 18px;
+    text-align: center;
+    font-size: 9pt;
+    font-weight: normal;
+    color: var(--ink);
+    min-width: 80px;
+  }
+
+  .node-key {
+    background: var(--accent-l);
+    border-color: var(--accent);
+    font-weight: bold;
+  }
+
+  /* ── Data split layout ── */
+  .data-split {
+    display: flex;
+    gap: 16px;
+  }
+  .data-half {
+    flex: 1;
+    border: 0.8pt dashed var(--rule);
+    padding: 12px 14px 8px;
+    background: rgba(255,255,255,.60);
+  }
+  .data-half-label {
+    font-size: 8pt;
+    font-weight: bold;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    margin-bottom: 10px;
+    text-align: center;
+  }
+
+  /* ── Flow arrow between layers ── */
+  .flow-sep {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 26px;
+    font-size: 8pt;
+    color: var(--ink-muted);
+  }
+  .flow-sep .arrow {
+    font-size: 10pt;
+    color: var(--rule);
+  }
+
+  /* ── Footer ── */
+  .diagram-footer {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 0.8pt solid var(--border-light);
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    font-size: 8pt;
+    color: var(--ink-muted);
+    flex-wrap: wrap;
+  }
+
+  @media print {
+    body { padding: 0; }
+    .diagram { border: none; width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="diagram">
+
+  <!-- ====== TITLE ====== -->
+  <div class="title-block">
+    <div class="title-main">基于大数据的招聘数据分析与AI薪资预测系统 — 总体架构</div>
+    <div class="title-fig">图19 系统总体架构图</div>
+  </div>
+
+  <div class="layers">
+
+    <!-- ══ LAYER 1: PRESENTATION ══ -->
+    <div class="layer layer-top">
+      <div class="layer-header">
+        <span class="layer-tag">展示层 (Presentation Layer)</span>
+        <span class="layer-note">Django Templates  ·  ECharts 5.x  ·  Bootstrap 5</span>
+      </div>
+      <div class="node-row">
+        <div class="node">管理后台</div>
+        <div class="node">数据大屏</div>
+        <div class="node">ECharts 图表</div>
+        <div class="node node-key">AI 薪资预测</div>
+        <div class="node">岗位推荐</div>
+      </div>
+    </div>
+
+    <!-- ── separator ── -->
+    <div class="flow-sep">
+      <span class="arrow">↓</span> HTTP / REST API <span class="arrow">↓</span>
+    </div>
+
+    <!-- ══ LAYER 2: BUSINESS LOGIC ══ -->
+    <div class="layer layer-mid">
+      <div class="layer-header">
+        <span class="layer-tag">业务逻辑层 (Business Logic Layer)</span>
+        <span class="layer-note">Django 4.x  ·  Django REST Framework  ·  JWT 认证  ·  ORM</span>
+      </div>
+      <div class="node-row">
+        <div class="node">用户模块</div>
+        <div class="node">岗位模块</div>
+        <div class="node">分析模块</div>
+        <div class="node">预测模块</div>
+        <div class="node">REST API</div>
+      </div>
+    </div>
+
+    <!-- ── separator ── -->
+    <div class="flow-sep">
+      <span class="arrow">↓</span> Django ORM  ·  PySpark I/O  ·  API 调用 <span class="arrow">↓</span>
+    </div>
+
+    <!-- ══ LAYER 3: DATA ══ -->
+    <div class="layer layer-bottom">
+      <div class="layer-header">
+        <span class="layer-tag">数据存储与计算层 (Data Storage &amp; Compute Layer)</span>
+        <span class="layer-note">分布式存储  ·  大数据计算  ·  AI 推理</span>
+      </div>
+
+      <div class="data-split">
+        <!-- Storage -->
+        <div class="data-half">
+          <div class="data-half-label">数据存储</div>
+          <div class="node-row">
+            <div class="node">MySQL</div>
+            <div class="node">HDFS</div>
+            <div class="node">Redis</div>
+            <div class="node">CSV / JSON</div>
+          </div>
+        </div>
+
+        <!-- Compute -->
+        <div class="data-half">
+          <div class="data-half-label">数据处理与计算</div>
+          <div class="node-row">
+            <div class="node">Scrapy</div>
+            <div class="node">Pandas</div>
+            <div class="node node-key">Spark</div>
+            <div class="node node-key">DeepSeek</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- .layers -->
+
+  <!-- ====== FOOTER ====== -->
+  <div class="diagram-footer">
+    <span>架构模式：MTV (Django) + 三层分层架构</span>
+    <span>|</span>
+    <span>核心技术栈：Python · Spark · HDFS · DeepSeek · ECharts</span>
+    <span>|</span>
+    <span>数据规模：2,961 条记录 / 57 城市 / 126 岗位类型 / 13 行业分类</span>
+  </div>
+
+</div>
+
+</body>
+</html>

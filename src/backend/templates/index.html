@@ -1,0 +1,271 @@
+{% extends 'base.html' %}
+{% block title %}工作台 - 职瞰未来{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>招聘数据工作台</h1>
+    <p>快速查看全行业岗位规模、城市覆盖、企业数量与平均薪资 <span id="industry-label" style="color:var(--accent);font-weight:600;"></span></p>
+</div>
+
+<!-- KPI 卡片 -->
+<div class="kpi-row">
+    <div class="kpi-card">
+        <div class="kpi-icon blue"><i data-lucide="clipboard-list" style="width:1.4rem;height:1.4rem;"></i></div>
+        <div class="kpi-value" id="kpi-jobs">--</div>
+        <div class="kpi-label">岗位总数</div>
+        <div class="kpi-desc">总样本数量</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-icon green"><i data-lucide="building-2" style="width:1.4rem;height:1.4rem;"></i></div>
+        <div class="kpi-value" id="kpi-cities">--</div>
+        <div class="kpi-label">覆盖城市</div>
+        <div class="kpi-desc">城市覆盖范围</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-icon purple"><i data-lucide="building-2" style="width:1.4rem;height:1.4rem;"></i></div>
+        <div class="kpi-value" id="kpi-companies">--</div>
+        <div class="kpi-label">招聘公司</div>
+        <div class="kpi-desc">企业样本数量</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-icon orange"><i data-lucide="dollar-sign" style="width:1.4rem;height:1.4rem;"></i></div>
+        <div class="kpi-value accent" id="kpi-avg">--</div>
+        <div class="kpi-label">平均月薪</div>
+        <div class="kpi-desc">样本平均水平</div>
+    </div>
+</div>
+
+<!-- 查询筛选区 -->
+<div class="card">
+    <div class="card-header">
+        <div>
+            <div class="card-title">岗位数据查询</div>
+            <div class="card-subtitle">搜索、筛选并浏览招聘岗位数据（支持全行业筛选）</div>
+        </div>
+        <div style="display:flex;gap:8px">
+            <button class="btn btn-primary" onclick="loadJobs(1)"><i data-lucide="search" style="width:0.9rem;height:0.9rem;"></i> 查询</button>
+            <button class="btn btn-secondary" onclick="resetFilters()">重置</button>
+        </div>
+    </div>
+    <div class="search-bar">
+        <div style="flex:1;min-width:200px">
+            <label class="form-label">关键词</label>
+            <input type="text" class="form-input" id="search-keyword" placeholder="输入岗位名称或公司..." onkeyup="if(event.key==='Enter')loadJobs(1)">
+        </div>
+        <div style="min-width:140px">
+            <label class="form-label">城市</label>
+            <select class="form-select" id="search-city" onchange="loadJobs(1)"><option value="">全部城市</option></select>
+        </div>
+        <div style="min-width:140px">
+            <label class="form-label">行业</label>
+            <select class="form-select" id="search-industry" onchange="loadJobs(1)"><option value="">全部行业</option></select>
+        </div>
+        <div style="min-width:140px">
+            <label class="form-label">岗位类型</label>
+            <select class="form-select" id="search-type" onchange="loadJobs(1)"><option value="">全部类型</option></select>
+        </div>
+        <div style="min-width:120px">
+            <label class="form-label">学历</label>
+            <select class="form-select" id="search-education" onchange="loadJobs(1)">
+                <option value="">全部学历</option>
+                <option value="博士">博士</option><option value="硕士">硕士</option>
+                <option value="本科">本科</option><option value="大专">大专</option><option value="学历不限">学历不限</option>
+            </select>
+        </div>
+        <div style="min-width:120px">
+            <label class="form-label">经验</label>
+            <select class="form-select" id="search-experience" onchange="loadJobs(1)">
+                <option value="">全部经验</option>
+                <option value="在校/应届">在校/应届</option><option value="1年以内">1年以内</option>
+                <option value="1-3年">1-3年</option><option value="3-5年">3-5年</option><option value="5-10年">5-10年</option><option value="10年以上">10年以上</option>
+            </select>
+        </div>
+        <div style="min-width:110px">
+            <label class="form-label">最低薪资</label>
+            <input type="number" class="form-input" id="search-salary-min" placeholder="如 10000" onkeyup="if(event.key==='Enter')loadJobs(1)" min="0" step="1000">
+        </div>
+        <div style="min-width:110px">
+            <label class="form-label">最高薪资</label>
+            <input type="number" class="form-input" id="search-salary-max" placeholder="如 50000" onkeyup="if(event.key==='Enter')loadJobs(1)" min="0" step="1000">
+        </div>
+    </div>
+</div>
+
+<!-- 岗位表格 -->
+<div class="card">
+    <div style="overflow-x:auto">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>#</th><th>岗位名称</th><th>公司</th><th>城市</th>
+                    <th>行业</th><th>学历</th><th>经验</th><th>月薪</th><th>类型</th>
+                </tr>
+            </thead>
+            <tbody id="job-table-body">
+                <tr><td colspan="9" style="text-align:center;padding:32px;color:var(--text-muted)">加载中...</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="pagination" id="pagination">
+        <span class="page-info" id="page-info">共 0 条</span>
+        <div class="page-btns" id="page-btns"></div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+var currentPage = 1, totalPages = 1, totalRecords = 0;
+
+async function init() {
+    var user = await checkAuth();
+    if (!user) return;
+
+    // 行业筛选下拉框
+    try {
+        var indData = await api.get('/industry-categories');
+        var isel = document.getElementById('search-industry');
+        indData.forEach(function(c) {
+            var opt = document.createElement('option');
+            opt.value = c.name;
+            opt.textContent = c.name;
+            isel.appendChild(opt);
+        });
+    } catch(e) {}
+
+    loadKPIs();
+    loadJobs(1);
+
+    // 全局行业筛选器变化时刷新
+    document.addEventListener('industryChanged', function(e) {
+        document.getElementById('search-industry').value = e.detail || '';
+        if (e.detail) document.getElementById('industry-label').textContent = ' — 当前筛选: ' + e.detail;
+        else document.getElementById('industry-label').textContent = '';
+        loadKPIs();
+        loadJobs(1);
+    });
+}
+
+async function loadKPIs() {
+    var params = {};
+    if (window.GLOBAL_INDUSTRY) params.industry = window.GLOBAL_INDUSTRY;
+    try {
+        var stats = await api.get('/stats', params);
+        document.getElementById('kpi-jobs').textContent = (stats.total_jobs || 0).toLocaleString();
+        document.getElementById('kpi-cities').textContent = stats.total_cities || 0;
+        document.getElementById('kpi-companies').textContent = (stats.total_companies || 0).toLocaleString();
+        document.getElementById('kpi-avg').textContent = (stats.avg_salary || 0).toLocaleString() + ' 元/月';
+    } catch(e) {}
+}
+
+// HTML 转义（防止特殊字符破坏页面结构）
+function escHTML(s) {
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+// 下拉框异步加载
+async function loadDropdowns() {
+    try {
+        var cities = await api.get('/city-list');
+        var cs = document.getElementById('search-city');
+        var frag = document.createDocumentFragment();
+        cities.forEach(function(c) {
+            var opt = document.createElement('option');
+            opt.value = c.city;
+            opt.textContent = c.city + ' (' + c.count + ')';
+            frag.appendChild(opt);
+        });
+        cs.appendChild(frag);
+    } catch(e) { console.error('loadCities:', e); }
+    try {
+        var types = await api.get('/type-list');
+        var ts = document.getElementById('search-type');
+        var frag = document.createDocumentFragment();
+        // 限制展示前200条，避免下拉框过长
+        types.slice(0, 200).forEach(function(t) {
+            var opt = document.createElement('option');
+            opt.value = t.type;
+            opt.textContent = t.type + ' (' + t.count + ')';
+            frag.appendChild(opt);
+        });
+        ts.appendChild(frag);
+    } catch(e) { console.error('loadTypes:', e); }
+}
+
+loadDropdowns();
+
+async function loadJobs(page) {
+    currentPage = page;
+    var params = {
+        page: page, limit: 20,
+        keyword: document.getElementById('search-keyword').value.trim(),
+        city: document.getElementById('search-city').value,
+        type: document.getElementById('search-type').value,
+        education: document.getElementById('search-education').value,
+        experience: document.getElementById('search-experience').value,
+        salary_min: document.getElementById('search-salary-min').value,
+        salary_max: document.getElementById('search-salary-max').value,
+    };
+    var ind = document.getElementById('search-industry').value || window.GLOBAL_INDUSTRY;
+    if (ind) params.industry = ind;
+
+    try {
+        var result = await api.get('/jobs', params);
+        var items = result.items || [];
+        totalRecords = result.total || 0;
+        totalPages = Math.ceil(totalRecords / (result.limit || 20));
+
+        var tbody = document.getElementById('job-table-body');
+        tbody.innerHTML = '';
+        if (!items.length) {
+            tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:32px;color:var(--text-muted)">暂无数据</td></tr>';
+        } else {
+            items.forEach(function(j, i) {
+                var num = (page-1)*20 + i + 1;
+                tbody.innerHTML +=
+                    '<tr>'+
+                    '<td style="color:var(--text-muted)">'+num+'</td>'+
+                    '<td style="color:var(--primary);font-weight:500;cursor:pointer">'+escHTML((j.name||'').substring(0,40))+'</td>'+
+                    '<td>'+escHTML((j.company||'').substring(0,22))+'</td>'+
+                    '<td><span class="tag tag-blue">'+escHTML(j.city||'')+'</span></td>'+
+                    '<td><span class="tag tag-purple">'+escHTML(j.industry_category||'--')+'</span></td>'+
+                    '<td><span class="tag tag-gray">'+escHTML(j.education||'')+'</span></td>'+
+                    '<td><span class="tag tag-gray">'+escHTML(j.experience||'')+'</span></td>'+
+                    '<td><span class="tag tag-orange salary-tag">'+(j.avg_salary?Number(j.avg_salary).toLocaleString()+' 元':'面议')+'</span></td>'+
+                    '<td><span class="tag tag-blue">'+escHTML(j.type||'')+'</span></td>'+
+                    '</tr>';
+            });
+        }
+
+        document.getElementById('page-info').textContent = '共 ' + totalRecords + ' 条记录';
+        var btns = document.getElementById('page-btns');
+        btns.innerHTML = '';
+        if (totalPages > 1) {
+            btns.innerHTML += '<button onclick="loadJobs('+(page-1)+')" '+(page<=1?'disabled':'')+'>‹</button>';
+            for (var p = Math.max(1,page-2); p <= Math.min(totalPages,page+2); p++) {
+                btns.innerHTML += '<button onclick="loadJobs('+p+')" class="'+(p===page?'active':'')+'">'+p+'</button>';
+            }
+            btns.innerHTML += '<button onclick="loadJobs('+(page+1)+')" '+(page>=totalPages?'disabled':'')+'>›</button>';
+        }
+    } catch(e) {
+        document.getElementById('job-table-body').innerHTML = '<tr><td colspan="9" style="text-align:center;padding:32px;color:#DC2626">加载失败: '+e.message+'</td></tr>';
+    }
+}
+
+function resetFilters() {
+    document.getElementById('search-keyword').value = '';
+    document.getElementById('search-city').value = '';
+    document.getElementById('search-industry').value = '';
+    document.getElementById('search-type').value = '';
+    document.getElementById('search-education').value = '';
+    document.getElementById('search-experience').value = '';
+    document.getElementById('search-salary-min').value = '';
+    document.getElementById('search-salary-max').value = '';
+    loadJobs(1);
+}
+
+window.addEventListener('load', init);
+
+init();
+</script>
+{% endblock %}

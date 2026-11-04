@@ -1,0 +1,213 @@
+{% extends 'base.html' %}
+{% block title %}简历优化 - 职瞰未来{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1><i data-lucide="file-text"></i> 职鼠精 · 简历优化</h1>
+    <p>上传简历，职鼠精 AI 智能分析并提供专业化改进建议</p>
+</div>
+
+<!-- 上传区域 -->
+<div class="card" id="upload-card">
+    <div class="card-header">
+        <div>
+            <div class="card-title"><i data-lucide="upload" style="width:1rem;height:1rem;vertical-align:-2px;margin-right:6px;"></i>上传简历</div>
+            <div class="card-subtitle">支持 PDF、DOCX、TXT 格式，文件大小不超过 5MB</div>
+        </div>
+    </div>
+    <div id="drop-zone" style="border: 2px dashed #D8E0EC; border-radius: 16px; padding: 48px 24px; text-align: center; cursor: pointer; transition: all 0.3s; background: #FAFBFC;">
+        <div style="font-size: 3rem; margin-bottom: 12px;"><i data-lucide="file-text" style="width:2.5rem;height:2.5rem;color:var(--text-muted);"></i></div>
+        <div style="font-size: 1rem; font-weight: 600; color: var(--text-primary); margin-bottom: 6px;">点击上传或拖拽文件到此处</div>
+        <div style="font-size: 0.8rem; color: var(--text-muted);">PDF / DOCX / TXT · 最大 5MB</div>
+        <input type="file" id="file-input" accept=".pdf,.docx,.doc,.txt" style="display: none;">
+    </div>
+    <div id="upload-progress" style="display: none; text-align: center; padding: 20px;">
+        <div style="display: flex; align-items: center; justify-content: center; gap: 10px;">
+            <div class="spinner" style="width: 24px; height: 24px; border: 3px solid #E5EAF3; border-top-color: var(--primary); border-radius: 50%; animation: spin 0.8s linear infinite;"></div>
+            <span id="progress-text" style="color: var(--text-secondary); font-size: 0.9rem;">正在上传并分析中...</span>
+        </div>
+    </div>
+</div>
+
+<!-- 分析结果 -->
+<div id="result-section" style="display: none;">
+
+    <!-- 评分 & 摘要 -->
+    <div class="chart-row" style="grid-template-columns: 280px 1fr;">
+        <!-- 评分圆环 -->
+        <div class="card" style="text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+            <div class="card-title" style="margin-bottom: 8px;">综合评分</div>
+            <div class="score-ring" id="score-ring">
+                <svg width="180" height="180" viewBox="0 0 180 180">
+                    <circle cx="90" cy="90" r="78" fill="none" stroke="#EDF1F7" stroke-width="12"/>
+                    <circle id="score-circle" cx="90" cy="90" r="78" fill="none" stroke="#2563EB" stroke-width="12"
+                        stroke-linecap="round" stroke-dasharray="0 490" transform="rotate(-90 90 90)"
+                        style="transition: stroke-dasharray 1s ease, stroke 0.5s;"/>
+                </svg>
+                <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center;">
+                    <span id="score-value" style="font-size: 2.5rem; font-weight: 700; color: var(--text-primary);">--</span>
+                    <span style="font-size: 1rem; color: var(--text-muted);">/100</span>
+                </div>
+            </div>
+            <div class="score-ring" style="position: relative;">
+            </div>
+            <span id="score-source" style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;"></span>
+        </div>
+
+        <!-- 整体评价 -->
+        <div class="card">
+            <div class="card-title"><i data-lucide="lightbulb" style="width:1rem;height:1rem;vertical-align:-2px;margin-right:6px;"></i>整体评价</div>
+            <p id="result-summary" style="margin-top: 12px; color: var(--text-body); line-height: 1.8; font-size: 0.9rem;"></p>
+            <div id="result-meta" style="margin-top: 12px; font-size: 0.78rem; color: var(--text-muted);"></div>
+        </div>
+    </div>
+
+    <!-- 分段评分 -->
+    <div class="card">
+        <div class="card-title"><i data-lucide="bar-chart-3" style="width:1rem;height:1rem;vertical-align:-2px;margin-right:6px;"></i>各维度评分</div>
+        <div id="section-scores" style="margin-top: 12px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px;"></div>
+    </div>
+
+    <!-- 优点 / 不足 -->
+    <div class="chart-row">
+        <div class="card">
+            <div class="card-title" style="color: var(--success);"><i data-lucide="check-circle" style="width:1rem;height:1rem;vertical-align:-2px;margin-right:6px;"></i>简历优点</div>
+            <ul id="strengths-list" style="margin-top: 12px; padding-left: 18px; line-height: 2; font-size: 0.88rem; color: var(--text-body);"></ul>
+        </div>
+        <div class="card">
+            <div class="card-title" style="color: var(--danger);"><i data-lucide="alert-triangle" style="width:1rem;height:1rem;vertical-align:-2px;margin-right:6px;"></i>需要改进</div>
+            <ul id="weaknesses-list" style="margin-top: 12px; padding-left: 18px; line-height: 2; font-size: 0.88rem; color: var(--text-body);"></ul>
+        </div>
+    </div>
+
+    <!-- 改进建议 -->
+    <div class="card">
+        <div class="card-title"><i data-lucide="target" style="width:1rem;height:1rem;vertical-align:-2px;margin-right:6px;"></i>改进建议</div>
+        <div id="suggestions-list" style="margin-top: 12px;"></div>
+    </div>
+
+    <!-- 格式 & 关键词 & 结构 -->
+    <div class="chart-row">
+        <div class="card">
+            <div class="card-title"><i data-lucide="ruler" style="width:1rem;height:1rem;vertical-align:-2px;margin-right:6px;"></i>格式问题</div>
+            <div id="format-issues" style="margin-top: 12px;"></div>
+        </div>
+        <div class="card">
+            <div class="card-title"><i data-lucide="key" style="width:1rem;height:1rem;vertical-align:-2px;margin-right:6px;"></i>关键词优化</div>
+            <div id="keyword-optimization" style="margin-top: 12px;"></div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title"><i data-lucide="construction" style="width:1rem;height:1rem;vertical-align:-2px;margin-right:6px;"></i>结构建议</div>
+        <p id="structure-advice" style="margin-top: 12px; color: var(--text-body); line-height: 1.8; font-size: 0.9rem; white-space: pre-line;"></p>
+    </div>
+
+    <!-- 改写示例 -->
+    <div class="card">
+        <div class="card-title"><i data-lucide="pen-line" style="width:1rem;height:1rem;vertical-align:-2px;margin-right:6px;"></i>具体改写示例</div>
+        <div id="rewrite-examples" style="margin-top: 12px;"></div>
+    </div>
+
+    <!-- 行业建议 -->
+    <div class="card">
+        <div class="card-title"><i data-lucide="factory" style="width:1rem;height:1rem;vertical-align:-2px;margin-right:6px;"></i>行业定制建议</div>
+        <p id="industry-advice" style="margin-top: 12px; color: var(--text-body); line-height: 1.8; font-size: 0.9rem;"></p>
+    </div>
+</div>
+
+<!-- 空白状态 -->
+<div id="empty-state" class="card" style="text-align: center; padding: 60px 20px;">
+    <div style="font-size: 4rem; margin-bottom: 12px;"><i data-lucide="file-text" style="width:3.5rem;height:3.5rem;color:var(--text-muted);"></i></div>
+    <div style="font-size: 1.1rem; font-weight: 600; color: var(--text-primary); margin-bottom: 6px;">暂无分析记录</div>
+    <div style="font-size: 0.85rem; color: var(--text-muted);">上传您的简历，获取 AI 专业分析建议</div>
+</div>
+
+<!-- 历史记录 -->
+<div class="card" id="history-card">
+    <div class="card-header">
+        <div class="card-title"><i data-lucide="book-open" style="width:1rem;height:1rem;vertical-align:-2px;margin-right:6px;"></i>历史记录</div>
+        <span id="history-count" style="font-size: 0.8rem; color: var(--text-muted);"></span>
+    </div>
+    <div id="history-list" style="max-height: 400px; overflow-y: auto;"></div>
+</div>
+
+<style>
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .score-ring { position: relative; display: inline-block; margin-bottom: 4px; }
+    .suggestion-card {
+        background: #FAFBFC;
+        border: 1px solid var(--border-light);
+        border-radius: var(--radius);
+        padding: 16px;
+        margin-bottom: 12px;
+        transition: all 0.2s;
+    }
+    .suggestion-card:hover { border-color: #BFDBFE; background: #F8FBFF; }
+    .suggestion-card .sug-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 8px;
+    }
+    .suggestion-card .sug-title { font-weight: 600; font-size: 0.9rem; color: var(--text-primary); }
+    .suggestion-card .sug-desc { font-size: 0.84rem; color: var(--text-body); line-height: 1.7; }
+    .suggestion-card .sug-example {
+        margin-top: 8px;
+        padding: 10px 14px;
+        background: #F0FDF4;
+        border-left: 3px solid var(--success);
+        border-radius: 0 8px 8px 0;
+        font-size: 0.8rem;
+        color: #15803D;
+        display: none;
+    }
+    .history-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--border-light);
+        cursor: pointer;
+        transition: background 0.15s;
+    }
+    .history-item:hover { background: #F8FBFF; }
+    .history-item.active { background: var(--primary-light); border-left: 3px solid var(--primary); }
+    .history-item .hi-left { display: flex; align-items: center; gap: 12px; }
+    .history-item .hi-icon { font-size: 1.5rem; }
+    .history-item .hi-name { font-weight: 500; color: var(--text-primary); font-size: 0.88rem; }
+    .history-item .hi-meta { font-size: 0.75rem; color: var(--text-muted); }
+    .history-item .hi-score {
+        font-weight: 700;
+        font-size: 0.9rem;
+        padding: 4px 10px;
+        border-radius: 8px;
+    }
+    .history-item .hi-score.high { background: #F0FDF4; color: #15803D; }
+    .history-item .hi-score.mid { background: #FFF7ED; color: #C2410C; }
+    .history-item .hi-score.low { background: #FEF2F2; color: #B91C1C; }
+    #drop-zone.drag-over { border-color: var(--primary) !important; background: #EFF6FF !important; }
+    .section-score-item { text-align: center; }
+    .section-score-bar { width: 100%; height: 8px; background: #EDF1F7; border-radius: 4px; margin-top: 8px; overflow: hidden; }
+    .section-score-fill { height: 100%; border-radius: 4px; transition: width 0.8s ease; }
+    .rewrite-block { border: 1px solid var(--border-light); border-radius: var(--radius); margin-bottom: 16px; overflow: hidden; }
+    .rewrite-block .rw-header { background: #F8FAFC; padding: 10px 16px; font-size: 0.82rem; font-weight: 600; color: var(--text-secondary); border-bottom: 1px solid var(--border-light); }
+    .rewrite-block .rw-body { padding: 16px; }
+    .rewrite-block .rw-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .rw-original { background: #FEF2F2; border: 1px solid #FECACA; border-radius: 8px; padding: 12px 14px; }
+    .rw-original .rw-label { font-size: 0.73rem; font-weight: 600; color: #B91C1C; margin-bottom: 6px; text-transform: uppercase; }
+    .rw-original .rw-text { font-size: 0.82rem; color: var(--text-body); line-height: 1.6; }
+    .rw-rewritten { background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 8px; padding: 12px 14px; }
+    .rw-rewritten .rw-label { font-size: 0.73rem; font-weight: 600; color: #15803D; margin-bottom: 6px; text-transform: uppercase; }
+    .rw-rewritten .rw-text { font-size: 0.82rem; color: var(--text-body); line-height: 1.6; }
+    .rw-why { margin-top: 10px; padding: 8px 12px; background: #EFF6FF; border-radius: 6px; font-size: 0.78rem; color: #1D4ED8; }
+    @media (max-width: 640px) {
+        .rewrite-block .rw-row { grid-template-columns: 1fr; }
+        #section-scores { grid-template-columns: repeat(2, 1fr) !important; }
+    }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/resume.js"></script>
+{% endblock %}

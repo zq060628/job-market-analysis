@@ -1,0 +1,1 @@
+# migrations for jobrisk app

@@ -1,0 +1,16 @@
+Django>=4.2,<5.3
+channels>=4,<5
+daphne>=4,<5
+whitenoise>=6,<7
+djangorestframework>=3.14
+django-cors-headers>=4.0
+djangorestframework-simplejwt>=5.3
+pymysql>=1.1
+pandas>=2.0
+numpy>=1.24
+opencv-python>=4.8
+openai>=1.0
+requests>=2.31
+python-docx>=1.1
+pdfplumber>=0.10
+chardet>=5.0

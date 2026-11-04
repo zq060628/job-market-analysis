@@ -1,0 +1,59 @@
+# Local configuration, credentials and editor state
+.env
+.env.*
+!.env.example
+.claude/
+.idea/
+.vscode/
+.cache/
+*.local.json
+*.pem
+*.key
+cookies/
+browser_data/
+
+# Python environments, build and test output
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+*.egg
+dist/
+build/
+.pytest_cache/
+.coverage
+
+# Runtime output, datasets, and trained models
+*.log
+*.bak
+*.sqlite3
+*.csv
+*.pkl
+*.h5
+*.keras
+.deepface/
+/src/data/
+/src/crawler/spider/data/
+/src/backend/staticfiles/
+/src/backend/media/
+
+# Coursework submissions and reference material
+*.doc
+*.docx
+*.pdf
+/报告撰写说明.md
+/generate_report.js
+/docs/reports/
+/reference/
+/figures/ref-images/
+/figures/architecture/generate_architecture_v1_v3_archive/
+
+# Temporary files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+~$*
+temp/

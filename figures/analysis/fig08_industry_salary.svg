@@ -1,0 +1,409 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="390.986265pt" height="352.885pt" viewBox="0 0 390.986265 352.885" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-07-27T15:52:59.057941</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.9, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 352.885 
+L 390.986265 352.885 
+L 390.986265 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 66.025859 314.966813 
+L 344.194849 314.966813 
+L 344.194849 29.522812 
+L 66.025859 29.522812 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="m1ac7487930" d="M 0 0 
+L 0 4.8 
+" style="stroke: #262626"/>
+      </defs>
+      <g>
+       <use xlink:href="#m1ac7487930" x="66.025859" y="314.966813" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 8.8px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: middle; fill: #262626" x="66.025859" y="329.565687" transform="rotate(-0 66.025859 329.565687)">¥0k</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#m1ac7487930" x="104.757789" y="314.966813" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 8.8px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: middle; fill: #262626" x="104.757789" y="329.565687" transform="rotate(-0 104.757789 329.565687)">¥5k</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#m1ac7487930" x="143.489718" y="314.966813" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 8.8px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: middle; fill: #262626" x="143.489718" y="329.565687" transform="rotate(-0 143.489718 329.565687)">¥10k</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m1ac7487930" x="182.221647" y="314.966813" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 8.8px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: middle; fill: #262626" x="182.221647" y="329.565687" transform="rotate(-0 182.221647 329.565687)">¥15k</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#m1ac7487930" x="220.953576" y="314.966813" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 8.8px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: middle; fill: #262626" x="220.953576" y="329.565687" transform="rotate(-0 220.953576 329.565687)">¥20k</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m1ac7487930" x="259.685505" y="314.966813" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 8.8px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: middle; fill: #262626" x="259.685505" y="329.565687" transform="rotate(-0 259.685505 329.565687)">¥25k</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#m1ac7487930" x="298.417434" y="314.966813" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 8.8px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: middle; fill: #262626" x="298.417434" y="329.565687" transform="rotate(-0 298.417434 329.565687)">¥30k</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m1ac7487930" x="337.149363" y="314.966813" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 8.8px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: middle; fill: #262626" x="337.149363" y="329.565687" transform="rotate(-0 337.149363 329.565687)">¥35k</text>
+     </g>
+    </g>
+    <g id="text_9">
+     <text style="font-size: 10px; font-family: 'Noto Sans SC'; text-anchor: middle; fill: #262626" x="205.110354" y="343.255313" transform="rotate(-0 205.110354 343.255313)">平均月薪 (元)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_9">
+      <defs>
+       <path id="m8881e8b8df" d="M 0 0 
+L -4.8 0 
+" style="stroke: #262626"/>
+      </defs>
+      <g>
+       <use xlink:href="#m8881e8b8df" x="66.025859" y="51.293965" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 8.5px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="57.725859" y="54.336035" transform="rotate(-0 57.725859 54.336035)">金融业</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m8881e8b8df" x="66.025859" y="73.285028" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font-size: 8.5px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="57.725859" y="76.327099" transform="rotate(-0 57.725859 76.327099)">信息传输/软件/IT</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_11">
+      <g>
+       <use xlink:href="#m8881e8b8df" x="66.025859" y="95.276091" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="font-size: 8.5px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="57.725859" y="98.318162" transform="rotate(-0 57.725859 98.318162)">医疗健康</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#m8881e8b8df" x="66.025859" y="117.267155" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_13">
+      <text style="font-size: 8.5px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="57.725859" y="120.309225" transform="rotate(-0 57.725859 120.309225)">政府/非营利/科研</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_13">
+      <g>
+       <use xlink:href="#m8881e8b8df" x="66.025859" y="139.258218" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_14">
+      <text style="font-size: 8.5px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="57.725859" y="142.300288" transform="rotate(-0 57.725859 142.300288)">能源/环保</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#m8881e8b8df" x="66.025859" y="161.249281" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_15">
+      <text style="font-size: 8.5px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="57.725859" y="164.291351" transform="rotate(-0 57.725859 164.291351)">文化/传媒/娱乐</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_15">
+      <g>
+       <use xlink:href="#m8881e8b8df" x="66.025859" y="183.240344" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_16">
+      <text style="font-size: 8.5px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="57.725859" y="186.282414" transform="rotate(-0 57.725859 186.282414)">房地产/建筑</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#m8881e8b8df" x="66.025859" y="205.231407" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_17">
+      <text style="font-size: 8.5px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="57.725859" y="208.273478" transform="rotate(-0 57.725859 208.273478)">其他</text>
+     </g>
+    </g>
+    <g id="ytick_9">
+     <g id="line2d_17">
+      <g>
+       <use xlink:href="#m8881e8b8df" x="66.025859" y="227.22247" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_18">
+      <text style="font-size: 8.5px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="57.725859" y="230.264541" transform="rotate(-0 57.725859 230.264541)">制造业</text>
+     </g>
+    </g>
+    <g id="ytick_10">
+     <g id="line2d_18">
+      <g>
+       <use xlink:href="#m8881e8b8df" x="66.025859" y="249.213534" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_19">
+      <text style="font-size: 8.5px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="57.725859" y="252.255604" transform="rotate(-0 57.725859 252.255604)">教育/培训</text>
+     </g>
+    </g>
+    <g id="ytick_11">
+     <g id="line2d_19">
+      <g>
+       <use xlink:href="#m8881e8b8df" x="66.025859" y="271.204597" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_20">
+      <text style="font-size: 8.5px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="57.725859" y="274.246667" transform="rotate(-0 57.725859 274.246667)">批发/零售/电商</text>
+     </g>
+    </g>
+    <g id="ytick_12">
+     <g id="line2d_20">
+      <g>
+       <use xlink:href="#m8881e8b8df" x="66.025859" y="293.19566" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_21">
+      <text style="font-size: 8.5px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="57.725859" y="296.23773" transform="rotate(-0 57.725859 296.23773)">交通运输/物流</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 66.025859 42.49754 
+L 330.948707 42.49754 
+L 330.948707 60.09039 
+L 66.025859 60.09039 
+z
+" clip-path="url(#pc076d2baa5)" style="fill: #5c2868; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 66.025859 64.488603 
+L 237.690814 64.488603 
+L 237.690814 82.081453 
+L 66.025859 82.081453 
+z
+" clip-path="url(#pc076d2baa5)" style="fill: #6f2c6d; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 66.025859 86.479666 
+L 202.367364 86.479666 
+L 202.367364 104.072517 
+L 66.025859 104.072517 
+z
+" clip-path="url(#pc076d2baa5)" style="fill: #822f70; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 66.025859 108.470729 
+L 196.195635 108.470729 
+L 196.195635 126.06358 
+L 66.025859 126.06358 
+z
+" clip-path="url(#pc076d2baa5)" style="fill: #943471; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 66.025859 130.461792 
+L 191.149625 130.461792 
+L 191.149625 148.054643 
+L 66.025859 148.054643 
+z
+" clip-path="url(#pc076d2baa5)" style="fill: #a6396e; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 66.025859 152.452856 
+L 181.266184 152.452856 
+L 181.266184 170.045706 
+L 66.025859 170.045706 
+z
+" clip-path="url(#pc076d2baa5)" style="fill: #b93e6a; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 66.025859 174.443919 
+L 180.930007 174.443919 
+L 180.930007 192.036769 
+L 66.025859 192.036769 
+z
+" clip-path="url(#pc076d2baa5)" style="fill: #ca4564; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 66.025859 196.434982 
+L 176.45611 196.434982 
+L 176.45611 214.027833 
+L 66.025859 214.027833 
+z
+" clip-path="url(#pc076d2baa5)" style="fill: #d8525e; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 66.025859 218.426045 
+L 163.72142 218.426045 
+L 163.72142 236.018896 
+L 66.025859 236.018896 
+z
+" clip-path="url(#pc076d2baa5)" style="fill: #e1635c; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 66.025859 240.417108 
+L 152.973253 240.417108 
+L 152.973253 258.009959 
+L 66.025859 258.009959 
+z
+" clip-path="url(#pc076d2baa5)" style="fill: #e67660; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 66.025859 262.408172 
+L 145.423267 262.408172 
+L 145.423267 280.001022 
+L 66.025859 280.001022 
+z
+" clip-path="url(#pc076d2baa5)" style="fill: #e98a6a; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 66.025859 284.399235 
+L 126.807813 284.399235 
+L 126.807813 301.992085 
+L 66.025859 301.992085 
+z
+" clip-path="url(#pc076d2baa5)" style="fill: #eb9d75; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 66.025859 314.966813 
+L 66.025859 29.522812 
+" style="fill: none; stroke: #262626; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 66.025859 314.966813 
+L 344.194849 314.966813 
+" style="fill: none; stroke: #262626; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans SC'; text-anchor: start; fill: #262626" x="332.497984" y="53.360567" transform="rotate(-0 332.497984 53.360567)">¥34,200 (n=139)</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans SC'; text-anchor: start; fill: #262626" x="239.240091" y="75.35163" transform="rotate(-0 239.240091 75.35163)">¥22,161 (n=407)</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans SC'; text-anchor: start; fill: #262626" x="203.916641" y="97.342693" transform="rotate(-0 203.916641 97.342693)">¥17,601 (n=185)</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans SC'; text-anchor: start; fill: #262626" x="197.744912" y="119.333756" transform="rotate(-0 197.744912 119.333756)">¥16,804 (n=42)</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans SC'; text-anchor: start; fill: #262626" x="192.698903" y="141.324819" transform="rotate(-0 192.698903 141.324819)">¥16,153 (n=156)</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans SC'; text-anchor: start; fill: #262626" x="182.815461" y="163.315882" transform="rotate(-0 182.815461 163.315882)">¥14,877 (n=145)</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans SC'; text-anchor: start; fill: #262626" x="182.479284" y="185.306946" transform="rotate(-0 182.479284 185.306946)">¥14,833 (n=216)</text>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans SC'; text-anchor: start; fill: #262626" x="178.005387" y="207.298009" transform="rotate(-0 178.005387 207.298009)">¥14,256 (n=136)</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans SC'; text-anchor: start; fill: #262626" x="165.270697" y="229.289072" transform="rotate(-0 165.270697 229.289072)">¥12,612 (n=195)</text>
+   </g>
+   <g id="text_31">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans SC'; text-anchor: start; fill: #262626" x="154.52253" y="251.280135" transform="rotate(-0 154.52253 251.280135)">¥11,224 (n=199)</text>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans SC'; text-anchor: start; fill: #262626" x="146.972544" y="273.271198" transform="rotate(-0 146.972544 273.271198)">¥10,250 (n=195)</text>
+   </g>
+   <g id="text_33">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans SC'; text-anchor: start; fill: #262626" x="128.35709" y="295.262262" transform="rotate(-0 128.35709 295.262262)">¥7,846 (n=144)</text>
+   </g>
+   <g id="text_34">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'Noto Sans SC'; text-anchor: middle; fill: #262626" x="205.110354" y="17.522812" transform="rotate(-0 205.110354 17.522812)">各行业平均薪资对比 TOP 12</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pc076d2baa5">
+   <rect x="66.025859" y="29.522812" width="278.16899" height="285.444"/>
+  </clipPath>
+ </defs>
+</svg>

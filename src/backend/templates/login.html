@@ -1,0 +1,478 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录 - 职瞰未来：基于大数据的AI智聘数据分析平台</title>
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+            background: #0f1729;
+            color: #fff;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+        /* ===== 背景 ===== */
+        .bg-photo {
+            position: fixed; inset: 0; z-index: 0;
+            background: url('{% static "images/wenhui-library.jpg" %}') center 30% / cover no-repeat;
+        }
+
+        /* ===== 页面 ===== */
+        .page {
+            position: relative; z-index: 2;
+            min-height: 100vh;
+            display: flex; flex-direction: column;
+        }
+
+        /* ===== 导航栏 ===== */
+        .navbar {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0 64px; height: 68px;
+            background: rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(255,255,255,0.10);
+        }
+        .navbar__left {
+            display: flex; align-items: center; gap: 48px;
+        }
+        .navbar__brand {
+            display: flex; align-items: center; gap: 11px;
+            text-decoration: none;
+        }
+        .navbar__emblem {
+            width: 32px; height: 32px;
+            border-radius: 8px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        .navbar__emblem img {
+            width: 100%; height: 100%; object-fit: contain;
+        }
+        .navbar__brand-text {
+            color: #fff;
+            font-size: 0.84rem; font-weight: 500;
+            letter-spacing: 0.04em;
+            white-space: nowrap;
+        }
+        .navbar__links {
+            display: flex; align-items: center; gap: 32px; list-style: none;
+        }
+        .navbar__links a {
+            text-decoration: none;
+            color: rgba(255,255,255,0.62);
+            font-size: 0.78rem; font-weight: 400;
+            letter-spacing: 0.05em;
+            transition: color 0.25s var(--ease);
+            padding: 4px 0;
+            position: relative;
+        }
+        .navbar__links a::after {
+            content: '';
+            position: absolute; bottom: -2px; left: 0; right: 0;
+            height: 1.5px; background: #0B5ED7;
+            transform: scaleX(0);
+            transition: transform 0.25s var(--ease);
+        }
+        .navbar__links a:hover { color: #fff; }
+        .navbar__links a:hover::after { transform: scaleX(1); }
+
+        .navbar__actions {
+            display: flex; align-items: center; gap: 14px;
+        }
+        .navbar__back {
+            font-size: 0.78rem; font-weight: 500;
+            color: #fff; background: #0B5ED7;
+            border: none; padding: 7px 20px;
+            border-radius: 7px; cursor: pointer;
+            text-decoration: none;
+            letter-spacing: 0.03em;
+            transition: all 0.25s var(--ease);
+        }
+        .navbar__back:hover { background: #1a6de8; }
+
+        /* ===== 主体 ===== */
+        .main {
+            flex: 1;
+            display: flex; align-items: center; justify-content: center;
+            padding: 30px 64px;
+        }
+
+        /* ===== 登录卡片 ===== */
+        .login-card {
+            width: 420px;
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(28px);
+            -webkit-backdrop-filter: blur(28px);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 18px;
+            padding: 44px 40px 36px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.45), 0 0 0 1px rgba(255,255,255,0.05) inset;
+            animation: fadeUp 0.7s var(--ease);
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(28px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .login-card__header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+        .login-card__icon {
+            width: 64px; height: 64px;
+            border-radius: 16px;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 16px;
+            overflow: hidden;
+        }
+        .login-card__icon img {
+            width: 100%; height: 100%; object-fit: contain;
+        }
+        .login-card__title {
+            font-size: 1.35rem; font-weight: 700;
+            color: #fff;
+            margin-bottom: 4px;
+            letter-spacing: 0.03em;
+        }
+        .login-card__subtitle {
+            font-size: 0.82rem;
+            color: rgba(255,255,255,0.50);
+            letter-spacing: 0.02em;
+        }
+
+        /* ===== 表单 ===== */
+        .form-group {
+            margin-bottom: 18px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 0.80rem; font-weight: 500;
+            color: rgba(255,255,255,0.65);
+            margin-bottom: 7px;
+            letter-spacing: 0.03em;
+        }
+        .form-input {
+            width: 100%;
+            height: 48px;
+            padding: 0 16px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.14);
+            font-size: 0.90rem;
+            color: #fff;
+            background: rgba(255,255,255,0.07);
+            transition: all 0.25s var(--ease);
+            outline: none;
+            font-family: inherit;
+        }
+        .form-input:focus {
+            border-color: rgba(11, 94, 215, 0.55);
+            background: rgba(255,255,255,0.12);
+            box-shadow: 0 0 0 3px rgba(11, 94, 215, 0.12);
+        }
+        .form-input::placeholder { color: rgba(255,255,255,0.28); }
+
+        .btn-submit {
+            width: 100%;
+            height: 48px;
+            border-radius: 10px;
+            border: none;
+            background: linear-gradient(135deg, #0B5ED7, #3B82F6);
+            color: #fff;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            letter-spacing: 0.05em;
+            transition: all 0.28s var(--ease);
+            box-shadow: 0 4px 20px rgba(11, 94, 215, 0.35);
+            font-family: inherit;
+        }
+        .btn-submit:hover {
+            box-shadow: 0 10px 30px rgba(11, 94, 215, 0.50);
+            transform: translateY(-2px);
+        }
+
+        /* ===== 消息 ===== */
+        .msg-box {
+            font-size: 0.80rem;
+            text-align: center;
+            margin-top: 14px;
+            padding: 10px 14px;
+            border-radius: 9px;
+            display: none;
+            letter-spacing: 0.02em;
+        }
+        .msg-error {
+            background: rgba(220, 38, 38, 0.15);
+            color: #FCA5A5;
+            border: 1px solid rgba(220, 38, 38, 0.25);
+        }
+        .msg-success {
+            background: rgba(22, 163, 74, 0.15);
+            color: #86EFAC;
+            border: 1px solid rgba(22, 163, 74, 0.25);
+        }
+
+        /* ===== 切换 ===== */
+        .toggle-row {
+            text-align: center;
+            margin-top: 26px;
+            font-size: 0.84rem;
+            color: rgba(255,255,255,0.40);
+        }
+        .toggle-row button {
+            background: none;
+            border: none;
+            color: #3B82F6;
+            cursor: pointer;
+            font-size: 0.84rem;
+            font-weight: 500;
+            transition: color 0.2s;
+            font-family: inherit;
+        }
+        .toggle-row button:hover { color: #0B5ED7; text-decoration: underline; }
+
+        /* ===== 底部 ===== */
+        .login-footer {
+            text-align: center;
+            margin-top: 24px;
+            font-size: 0.68rem;
+            color: rgba(255,255,255,0.22);
+            line-height: 1.8;
+            letter-spacing: 0.03em;
+        }
+        .footer-bar {
+            display: flex; justify-content: space-between;
+            align-items: flex-end;
+            padding: 0 64px 20px;
+        }
+        .footer-bar__credit {
+            font-size: 0.58rem; color: rgba(255,255,255,0.20);
+            letter-spacing: 0.05em;
+        }
+        .footer-bar__scroll {
+            font-size: 0.58rem; letter-spacing: 0.08em;
+            color: rgba(255,255,255,0.20);
+            writing-mode: vertical-rl;
+        }
+
+        /* ===== 响应式 ===== */
+        @media (max-width: 768px) {
+            .navbar { padding: 0 24px; height: 60px; }
+            .navbar__left { gap: 20px; }
+            .navbar__links { display: none; }
+            .main { padding: 28px 20px; }
+            .login-card { width: 100%; max-width: 400px; padding: 32px 24px; }
+            .footer-bar { padding: 0 24px 14px; }
+        }
+        @media (max-width: 480px) {
+            .login-card { padding: 28px 20px; border-radius: 14px; }
+            .navbar__brand-text { font-size: 0.76rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-photo"></div>
+
+    <div class="page">
+        <!-- 顶部导航 -->
+        <nav class="navbar">
+            <div class="navbar__left">
+                <a href="/" class="navbar__brand">
+                    <div class="navbar__emblem">
+                        <img src="{% static 'images/icon.png' %}" alt="职瞰未来">
+                    </div>
+                    <span class="navbar__brand-text">职瞰未来</span>
+                </a>
+                <ul class="navbar__links">
+                    <li><a href="/">首页</a></li>
+                    <li><a href="/dashboard/">数据看板</a></li>
+                    <li><a href="/predict/">AI 薪资预测</a></li>
+                </ul>
+            </div>
+            <div class="navbar__actions">
+                <a href="/" class="navbar__back">← 返回首页</a>
+            </div>
+        </nav>
+
+        <!-- 登录卡片 -->
+        <main class="main">
+            <div class="login-card">
+                <div class="login-card__header">
+                    <div class="login-card__icon">
+                    <img src="{% static 'images/icon.png' %}" alt="职瞰未来">
+                </div>
+                    <h1 class="login-card__title" id="form-title">欢迎回来</h1>
+                    <p class="login-card__subtitle" id="form-subtitle">登录您的账号以继续</p>
+                </div>
+
+                <form id="auth-form">
+                    <div class="form-group">
+                        <label>账号</label>
+                        <input type="text" class="form-input" id="account" placeholder="请输入登录账号" required autocomplete="username">
+                    </div>
+                    <div class="form-group" id="nickname-group" style="display:none">
+                        <label>昵称 <span style="color:rgba(255,255,255,0.25);font-weight:400">（选填，默认同账号）</span></label>
+                        <input type="text" class="form-input" id="nickname" placeholder="给自己取个名字吧" autocomplete="nickname">
+                    </div>
+                    <div class="form-group" id="email-group" style="display:none">
+                        <label>邮箱 <span style="color:rgba(255,255,255,0.25);font-weight:400">（选填）</span></label>
+                        <input type="email" class="form-input" id="email" placeholder="请输入邮箱" autocomplete="email">
+                    </div>
+                    <div class="form-group">
+                        <label>密码</label>
+                        <input type="password" class="form-input" id="password" placeholder="请输入密码" required autocomplete="current-password">
+                    </div>
+                    <button type="submit" class="btn-submit" id="submit-btn">登 录</button>
+                </form>
+
+                <div class="msg-box msg-error" id="error-msg"></div>
+                <div class="msg-box msg-success" id="success-msg"></div>
+
+                <div class="toggle-row">
+                    <span id="toggle-text">还没有账号？</span>
+                    <button type="button" id="toggle-btn">立即注册</button>
+                </div>
+
+                <div class="login-footer">
+                    钱伟长图书馆 · 上海大学宝山校区<br>
+                    数据采集 → 数据清洗 → 数据存储 → 数据分析 → AI薪资预测
+                </div>
+            </div>
+        </main>
+
+        <!-- 底部 -->
+        <footer class="footer-bar">
+            <span class="footer-bar__credit">
+                背景摄影：上海大学钱伟长图书馆
+            </span>
+            <span class="footer-bar__scroll">LOGIN</span>
+        </footer>
+    </div>
+
+    <script>
+    (function() {
+        var API_BASE = window.location.origin + '/api';
+        var TOKEN_KEY = 'zhi聘_auth_token';
+
+        function apiPost(url, body) {
+            return fetch(API_BASE + url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                credentials: 'include',
+                body: JSON.stringify(body)
+            }).then(function(r) { return r.json(); });
+        }
+
+        function apiGet(url) {
+            var token = localStorage.getItem(TOKEN_KEY);
+            var headers = {};
+            if (token) headers['Authorization'] = 'Bearer ' + token;
+            return fetch(API_BASE + url, { credentials: 'include', headers: headers })
+                .then(function(r) { return r.json(); });
+        }
+
+        // 已登录则跳转
+        apiGet('/user/info').then(function(data) {
+            if (data.code === 200 && data.data) {
+                window.location.href = '/workspace/';
+            }
+        });
+
+        var isLogin = true;
+        var form = document.getElementById('auth-form');
+        var titleEl = document.getElementById('form-title');
+        var subtitleEl = document.getElementById('form-subtitle');
+        var submitBtn = document.getElementById('submit-btn');
+        var toggleBtn = document.getElementById('toggle-btn');
+        var toggleText = document.getElementById('toggle-text');
+        var nicknameGroup = document.getElementById('nickname-group');
+        var emailGroup = document.getElementById('email-group');
+        var errorEl = document.getElementById('error-msg');
+        var successEl = document.getElementById('success-msg');
+
+        toggleBtn.addEventListener('click', function() {
+            isLogin = !isLogin;
+            if (isLogin) {
+                titleEl.textContent = '欢迎回来';
+                subtitleEl.textContent = '请输入账号密码登录';
+                submitBtn.textContent = '登 录';
+                toggleText.textContent = '还没有账号？';
+                toggleBtn.textContent = '立即注册';
+                nicknameGroup.style.display = 'none';
+                emailGroup.style.display = 'none';
+            } else {
+                titleEl.textContent = '创建账号';
+                subtitleEl.textContent = '注册新账号开始使用';
+                submitBtn.textContent = '创建账号';
+                toggleText.textContent = '已有账号？';
+                toggleBtn.textContent = '去登录';
+                nicknameGroup.style.display = 'block';
+                emailGroup.style.display = 'block';
+            }
+            errorEl.style.display = 'none';
+            successEl.style.display = 'none';
+        });
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            var account = document.getElementById('account').value.trim();
+            var password = document.getElementById('password').value.trim();
+            var nickname = document.getElementById('nickname').value.trim();
+            var email = document.getElementById('email').value.trim();
+            if (!account || !password) return;
+
+            errorEl.style.display = 'none';
+            successEl.style.display = 'none';
+            submitBtn.disabled = true;
+            submitBtn.textContent = '处理中...';
+
+            var url = isLogin ? '/login' : '/register';
+            var body = isLogin
+                ? { account: account, password: password }
+                : { account: account, password: password, username: nickname, email: email };
+            apiPost(url, body)
+                .then(function(data) {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = isLogin ? '登 录' : '创建账号';
+                    if (data.code === 200) {
+                        if (data.data && data.data.tokens) {
+                            localStorage.setItem(TOKEN_KEY, data.data.tokens.access);
+                        }
+                        successEl.textContent = (isLogin ? '登录成功' : '注册成功') + '，正在跳转...';
+                        successEl.className = 'msg-box msg-success';
+                        successEl.style.display = 'block';
+                        setTimeout(function() { window.location.href = '/workspace/'; }, 600);
+                    } else {
+                        errorEl.textContent = data.msg || '操作失败';
+                        errorEl.className = 'msg-box msg-error';
+                        errorEl.style.display = 'block';
+                    }
+                })
+                .catch(function(err) {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = isLogin ? '登 录' : '创建账号';
+                    errorEl.textContent = '网络错误，请检查连接后重试';
+                    errorEl.className = 'msg-box msg-error';
+                    errorEl.style.display = 'block';
+                });
+        });
+    })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>图27 系统技术栈</title>
+<style>
+  :root {
+    --ink:        #1a1a1a;
+    --ink-muted:  #777777;
+    --white:      #ffffff;
+    --border:     #cccccc;
+    --border-light: #e0e0e0;
+    --shade:      #f5f5f5;
+    --shade2:     #ebebeb;
+    --rule:       #999999;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'SimSun', 'Noto Serif CJK SC', 'Source Han Serif SC', 'Songti SC', 'Times New Roman', serif;
+    background: var(--white);
+    display: flex;
+    justify-content: center;
+    padding: 36px 24px;
+    color: var(--ink);
+  }
+
+  .diagram {
+    width: 1050px;
+    background: var(--white);
+    padding: 32px 36px 28px;
+    border: 1px solid var(--border);
+  }
+
+  .title-block {
+    text-align: center;
+    margin-bottom: 26px;
+  }
+  .title-main {
+    font-size: 15pt;
+    font-weight: bold;
+    letter-spacing: .04em;
+    margin-bottom: 4px;
+  }
+  .title-fig {
+    font-size: 9pt;
+    color: var(--ink-muted);
+  }
+
+  /* ── Stack layers ── */
+  .stack {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stack-layer {
+    border: 1.2pt solid var(--border);
+    padding: 14px 20px 12px;
+    background: var(--white);
+  }
+  .stack-layer + .stack-layer { border-top: none; }
+
+  .sl-header {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 0.6pt solid var(--border-light);
+  }
+  .sl-label {
+    font-size: 9pt;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .sl-note {
+    font-size: 7.5pt;
+    color: var(--ink-muted);
+  }
+
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tag {
+    background: var(--shade);
+    border: 0.8pt solid var(--border-light);
+    padding: 6px 14px;
+    font-size: 8.5pt;
+    color: var(--ink);
+  }
+
+  /* ── Infrastructure ── */
+  .infra-bar {
+    margin-top: 16px;
+    border: 1.2pt solid var(--border);
+    padding: 12px 20px;
+    background: var(--shade);
+  }
+  .infra-title {
+    font-size: 8pt;
+    font-weight: bold;
+    color: var(--ink-muted);
+    letter-spacing: .08em;
+    margin-bottom: 8px;
+    text-align: center;
+  }
+  .infra-tags {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .infra-tag {
+    font-size: 7.5pt;
+    color: var(--ink-muted);
+    padding: 4px 10px;
+    border: 0.6pt solid var(--border-light);
+    background: var(--white);
+  }
+
+  @media print {
+    body { padding: 0; }
+    .diagram { border: none; width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="diagram">
+
+  <div class="title-block">
+    <div class="title-main">系统技术栈全景</div>
+    <div class="title-fig">图27 系统技术栈图</div>
+  </div>
+
+  <div class="stack">
+
+    <!-- Layer 1: Data Collection -->
+    <div class="stack-layer">
+      <div class="sl-header">
+        <span class="sl-label">数据采集层</span>
+        <span class="sl-note">网络爬虫 · 网页解析 · 请求调度</span>
+      </div>
+      <div class="tag-row">
+        <span class="tag">Python 3.10+</span>
+        <span class="tag">Scrapy 2.x</span>
+        <span class="tag">Selenium 4.x</span>
+        <span class="tag">Requests</span>
+        <span class="tag">UA 代理池</span>
+        <span class="tag">IP 代理</span>
+        <span class="tag">正则表达式</span>
+      </div>
+    </div>
+
+    <!-- Layer 2: Data Storage -->
+    <div class="stack-layer">
+      <div class="sl-header">
+        <span class="sl-label">数据存储层</span>
+        <span class="sl-note">关系型数据库 · 分布式文件系统 · 缓存 · 文件存储</span>
+      </div>
+      <div class="tag-row">
+        <span class="tag">MySQL 8.0</span>
+        <span class="tag">HDFS 3.x</span>
+        <span class="tag">Redis 7.x</span>
+        <span class="tag">CSV / JSON</span>
+        <span class="tag">Django ORM</span>
+        <span class="tag">PySpark I/O</span>
+      </div>
+    </div>
+
+    <!-- Layer 3: Data Processing -->
+    <div class="stack-layer">
+      <div class="sl-header">
+        <span class="sl-label">数据处理层</span>
+        <span class="sl-note">分布式计算 · 数据分析 · 自然语言处理</span>
+      </div>
+      <div class="tag-row">
+        <span class="tag">Apache Spark 3.x</span>
+        <span class="tag">SparkSQL</span>
+        <span class="tag">Pandas 2.x</span>
+        <span class="tag">NumPy / SciPy</span>
+        <span class="tag">Jieba 分词</span>
+        <span class="tag">Scikit-learn</span>
+      </div>
+    </div>
+
+    <!-- Layer 4: Application -->
+    <div class="stack-layer">
+      <div class="sl-header">
+        <span class="sl-label">应用服务与展示层</span>
+        <span class="sl-note">Web 框架 · API 服务 · 前端可视化 · AI 集成</span>
+      </div>
+      <div class="tag-row">
+        <span class="tag">Django 4.x</span>
+        <span class="tag">Django REST Framework</span>
+        <span class="tag">ECharts 5.x</span>
+        <span class="tag">DeepSeek API</span>
+        <span class="tag">Bootstrap 5</span>
+        <span class="tag">Nginx</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Infrastructure -->
+  <div class="infra-bar">
+    <div class="infra-title">基础设施与运维</div>
+    <div class="infra-tags">
+      <span class="infra-tag">Linux (CentOS / Ubuntu)</span>
+      <span class="infra-tag">Git</span>
+      <span class="infra-tag">Docker</span>
+      <span class="infra-tag">Prometheus + Grafana</span>
+      <span class="infra-tag">CI/CD (GitHub Actions)</span>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

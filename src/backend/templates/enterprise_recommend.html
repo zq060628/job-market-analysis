@@ -1,0 +1,545 @@
+{% extends 'base.html' %}
+{% block title %}智能企业推荐 - 职瞰未来{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1><i data-lucide="building-2" style="width:1.4rem;height:1.4rem;vertical-align:-4px;margin-right:8px;"></i>智能企业推荐</h1>
+    <p>根据您的专业、技能和兴趣，智能匹配最适合的企业</p>
+</div>
+
+<!-- 输入表单 -->
+<div class="card" id="input-card">
+    <div class="card-header">
+        <div>
+            <div class="card-title"><i data-lucide="target" style="width:1rem;height:1rem;vertical-align:-2px;margin-right:6px;"></i>个人画像</div>
+            <div class="card-subtitle">填写以下信息，系统将为您精准匹配企业（可从简历导入）</div>
+        </div>
+        <div style="display:flex;gap:8px;">
+            <button class="btn btn-secondary btn-sm" onclick="loadFromResume()" id="btn-load-resume">
+                <i data-lucide="file-text" style="width:0.9rem;height:0.9rem;vertical-align:-2px;"></i> 从简历导入
+            </button>
+            <select id="resume-select" style="display:none;padding:6px 12px;border-radius:8px;border:1px solid #D8E0EC;font-size:0.82rem;max-width:200px;" onchange="onResumeSelect()">
+                <option value="">选择简历...</option>
+            </select>
+        </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:16px;">
+        <div class="form-group">
+            <label class="form-label"><i data-lucide="book-open" style="width:0.85rem;height:0.85rem;vertical-align:-2px;margin-right:4px;"></i>专业</label>
+            <input type="text" class="form-input" id="input-major" placeholder="如：计算机科学、软件工程、金融学...">
+        </div>
+        <div class="form-group">
+            <label class="form-label"><i data-lucide="briefcase" style="width:0.85rem;height:0.85rem;vertical-align:-2px;margin-right:4px;"></i>经验水平</label>
+            <select class="form-select" id="input-experience">
+                <option value="">请选择</option>
+                <option value="应届生">应届生</option>
+                <option value="1年以下">1年以下</option>
+                <option value="1-3年">1-3年</option>
+                <option value="3-5年">3-5年</option>
+                <option value="5-10年">5-10年</option>
+                <option value="10年以上">10年以上</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label class="form-label"><i data-lucide="map-pin" style="width:0.85rem;height:0.85rem;vertical-align:-2px;margin-right:4px;"></i>意向城市</label>
+            <input type="text" class="form-input" id="input-city" placeholder="如：北京、上海、深圳...">
+        </div>
+        <div class="form-group">
+            <label class="form-label"><i data-lucide="wrench" style="width:0.85rem;height:0.85rem;vertical-align:-2px;margin-right:4px;"></i>技能（逗号分隔）</label>
+            <input type="text" class="form-input" id="input-skills" placeholder="如：Python, Java, 机器学习, 数据分析...">
+        </div>
+        <div class="form-group">
+            <label class="form-label"><i data-lucide="factory" style="width:0.85rem;height:0.85rem;vertical-align:-2px;margin-right:4px;"></i>意向行业</label>
+            <select class="form-select" id="input-industry">
+                <option value="">不限</option>
+                <option value="信息传输/软件/IT">信息传输/软件/IT</option>
+                <option value="金融业">金融业</option>
+                <option value="制造业">制造业</option>
+                <option value="医疗健康">医疗健康</option>
+                <option value="教育/培训">教育/培训</option>
+                <option value="批发/零售/电商">批发/零售/电商</option>
+                <option value="房地产/建筑">房地产/建筑</option>
+                <option value="交通运输/物流">交通运输/物流</option>
+                <option value="能源/环保">能源/环保</option>
+                <option value="文化/传媒/娱乐">文化/传媒/娱乐</option>
+                <option value="住宿/餐饮/旅游">住宿/餐饮/旅游</option>
+                <option value="政府/非营利/科研">政府/非营利/科研</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label class="form-label"><i data-lucide="star" style="width:0.85rem;height:0.85rem;vertical-align:-2px;margin-right:4px;"></i>个人兴趣方向</label>
+            <input type="text" class="form-input" id="input-interests" placeholder="如：人工智能, 后端开发, 数据分析, 金融科技...">
+        </div>
+    </div>
+    <div style="display:flex;gap:12px;align-items:center;margin-top:8px;">
+        <button class="btn btn-primary btn-lg" onclick="searchEnterprises()" id="btn-search">
+            <i data-lucide="search" style="width:0.9rem;height:0.9rem;vertical-align:-2px;"></i> 智能匹配企业
+        </button>
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:0.84rem;color:var(--text-secondary);">
+            <input type="checkbox" id="use-ai" style="width:16px;height:16px;">
+            <i data-lucide="cpu" style="width:0.85rem;height:0.85rem;vertical-align:-2px;margin-right:4px;"></i>AI增强推荐
+        </label>
+    </div>
+</div>
+
+<!-- 加载状态 -->
+<div id="loading-state" style="display:none;text-align:center;padding:60px 20px;">
+    <div style="display:flex;align-items:center;justify-content:center;gap:12px;">
+        <div class="spinner" style="width:32px;height:32px;border:4px solid #E5EAF3;border-top-color:var(--primary);border-radius:50%;animation:spin 0.8s linear infinite;"></div>
+        <span style="font-size:1rem;color:var(--text-secondary);">正在智能匹配企业中...</span>
+    </div>
+</div>
+
+<!-- 结果区域 -->
+<div id="result-section" style="display:none;">
+
+    <!-- 用户画像摘要 -->
+    <div class="card" id="profile-summary-card" style="background:linear-gradient(135deg, #EFF6FF 0%, #F5F3FF 100%);border-color:#BFDBFE;">
+        <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+            <span style="font-size:0.82rem;color:var(--text-muted);">匹配画像：</span>
+            <span id="profile-tags" style="display:flex;gap:8px;flex-wrap:wrap;"></span>
+        </div>
+    </div>
+
+    <!-- 统计信息 -->
+    <div class="kpi-row" style="grid-template-columns:repeat(3, 1fr);">
+        <div class="kpi-card">
+            <div class="kpi-icon blue"><i data-lucide="building-2" style="width:1.4rem;height:1.4rem;"></i></div>
+            <div class="kpi-value" id="kpi-enterprise-count">--</div>
+            <div class="kpi-label">匹配企业数</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-icon green"><i data-lucide="dollar-sign" style="width:1.4rem;height:1.4rem;"></i></div>
+            <div class="kpi-value accent" id="kpi-avg-salary">--</div>
+            <div class="kpi-label">推荐企业平均薪资</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-icon purple"><i data-lucide="target" style="width:1.4rem;height:1.4rem;"></i></div>
+            <div class="kpi-value" id="kpi-top-score">--</div>
+            <div class="kpi-label">最高匹配分</div>
+        </div>
+    </div>
+
+    <!-- 企业列表 -->
+    <div id="enterprise-list"></div>
+</div>
+
+<!-- 空结果 -->
+<div id="empty-result" style="display:none;" class="card" style="text-align:center;padding:60px 20px;">
+    <i data-lucide="search" style="width:4rem;height:4rem;stroke-width:1;color:var(--text-muted);margin-bottom:12px;"></i>
+    <div style="font-size:1.1rem;font-weight:600;color:var(--text-primary);margin-bottom:6px;">未找到匹配企业</div>
+    <div style="font-size:0.85rem;color:var(--text-muted);">请调整筛选条件后重试，或扩大搜索范围</div>
+</div>
+
+<style>
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .enterprise-card {
+        background: var(--card);
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow-sm);
+        padding: 24px;
+        margin-bottom: 16px;
+        transition: all 0.25s;
+        position: relative;
+        overflow: hidden;
+    }
+    .enterprise-card:hover {
+        box-shadow: var(--shadow);
+        transform: translateY(-2px);
+        border-color: #BFDBFE;
+    }
+    .enterprise-card::before {
+        content: '';
+        position: absolute;
+        left: 0; top: 0; bottom: 0;
+        width: 4px;
+        background: var(--primary);
+        border-radius: 0 3px 3px 0;
+    }
+    .enterprise-card.top-match::before {
+        background: linear-gradient(180deg, #F97316, #EF4444);
+    }
+    .enterprise-card .ent-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 12px;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+    .enterprise-card .ent-name {
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .enterprise-card .ent-score-wrap {
+        text-align: center;
+        min-width: 80px;
+    }
+    .enterprise-card .ent-score {
+        font-size: 2rem;
+        font-weight: 700;
+        line-height: 1;
+    }
+    .enterprise-card .ent-score-label {
+        font-size: 0.7rem;
+        color: var(--text-muted);
+        margin-top: 2px;
+    }
+    .enterprise-card .ent-meta {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        font-size: 0.82rem;
+        color: var(--text-secondary);
+        margin-bottom: 12px;
+    }
+    .enterprise-card .ent-meta-item {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+    }
+    .enterprise-card .ent-reasons {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin-bottom: 12px;
+    }
+    .ent-ai-reason {
+        background: linear-gradient(135deg, #FEF3C7, #FDE68A);
+        border: 1px solid #FCD34D;
+        border-radius: var(--radius);
+        padding: 10px 14px;
+        font-size: 0.84rem;
+        color: #92400E;
+        line-height: 1.6;
+        margin-bottom: 12px;
+        display: flex;
+        align-items: flex-start;
+        gap: 6px;
+    }
+    .job-mini-card {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 12px;
+        background: #F8FAFC;
+        border: 1px solid var(--border-light);
+        border-radius: 8px;
+        margin: 4px;
+        font-size: 0.78rem;
+        cursor: pointer;
+        transition: all 0.15s;
+        text-decoration: none;
+        color: var(--text-body);
+    }
+    .job-mini-card:hover {
+        background: #EFF6FF;
+        border-color: #BFDBFE;
+    }
+    .progress-bar-wrap {
+        height: 6px;
+        background: #EDF1F7;
+        border-radius: 3px;
+        margin-top: 12px;
+        overflow: hidden;
+    }
+    .progress-bar-fill {
+        height: 100%;
+        border-radius: 3px;
+        transition: width 0.8s ease;
+    }
+    @media (max-width: 768px) {
+        #input-card > div:first-of-type { grid-template-columns: 1fr !important; }
+        .enterprise-card .ent-header { flex-direction: column; }
+    }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function () {
+    'use strict';
+
+    var currentResult = null;
+
+    // ===== 从简历导入 =====
+    window.loadFromResume = async function () {
+        var sel = document.getElementById('resume-select');
+        if (sel.style.display === 'none') {
+            // 加载简历列表
+            try {
+                var data = await api.get('/resume/list', { limit: 20 });
+                var items = data.items || [];
+                if (items.length === 0) {
+                    showToast('暂无可导入的简历，请先上传简历', 'info');
+                    return;
+                }
+                sel.innerHTML = '<option value="">选择简历...</option>';
+                items.forEach(function (item) {
+                    var opt = document.createElement('option');
+                    opt.value = item.id;
+                    opt.textContent = (item.original_filename || '简历') + ' (' + (item.score || '--') + '分)';
+                    sel.appendChild(opt);
+                });
+                sel.style.display = 'inline-block';
+                document.getElementById('btn-load-resume').innerHTML = '<i data-lucide="clipboard-list" style="width:0.9rem;height:0.9rem;vertical-align:-2px;"></i> 取消导入';
+            } catch (e) {
+                showToast('加载简历列表失败: ' + (e.message || '未知错误'), 'error');
+            }
+        } else {
+            sel.style.display = 'none';
+            document.getElementById('btn-load-resume').innerHTML = '<i data-lucide="file-text" style="width:0.9rem;height:0.9rem;vertical-align:-2px;"></i> 从简历导入';
+            sel.value = '';
+        }
+    };
+
+    window.onResumeSelect = async function () {
+        var resumeId = document.getElementById('resume-select').value;
+        if (!resumeId) return;
+
+        try {
+            var item = await api.get('/resume/detail/' + resumeId);
+            var result = item.analysis_result;
+            if (!result) {
+                showToast('该简历暂无分析结果', 'warning');
+                return;
+            }
+
+            // 从分析结果中提取信息
+            var kw = result.keyword_optimization || {};
+            if (kw.suggested_keywords && kw.suggested_keywords.length > 0) {
+                document.getElementById('input-skills').value = kw.suggested_keywords.slice(0, 8).join(', ');
+            }
+            if (result.industry_advice) {
+                // 尝试从行业建议中提取行业
+                var industryPatterns = ['IT', '互联网', '金融', '制造', '医疗', '教育', '零售', '房地产', '物流', '能源', '传媒'];
+                for (var i = 0; i < industryPatterns.length; i++) {
+                    if (result.industry_advice.indexOf(industryPatterns[i]) !== -1) {
+                        document.getElementById('input-industry').value = industryPatterns[i];
+                        break;
+                    }
+                }
+            }
+            showToast('已从简历导入技能和行业偏好', 'success');
+        } catch (e) {
+            showToast('导入失败: ' + (e.message || '未知错误'), 'error');
+        }
+    };
+
+    // ===== 搜索企业 =====
+    window.searchEnterprises = async function () {
+        var major = document.getElementById('input-major').value.trim();
+        var skills = document.getElementById('input-skills').value.trim();
+        var experience = document.getElementById('input-experience').value;
+        var city = document.getElementById('input-city').value.trim();
+        var industry = document.getElementById('input-industry').value;
+        var interests = document.getElementById('input-interests').value.trim();
+        var useAi = document.getElementById('use-ai').checked;
+
+        if (!major && !skills && !experience && !city && !interests) {
+            showToast('请至少填写一项个人信息以获得精准推荐', 'info');
+            return;
+        }
+
+        // 显示加载状态
+        document.getElementById('loading-state').style.display = 'block';
+        document.getElementById('result-section').style.display = 'none';
+        document.getElementById('empty-result').style.display = 'none';
+        document.getElementById('btn-search').disabled = true;
+
+        try {
+            var data = await api.post('/recommend/enterprises', {
+                major: major,
+                skills: skills,
+                experience: experience,
+                preferred_city: city,
+                preferred_industry: industry,
+                interests: interests,
+                use_ai: useAi,
+                limit: 20
+            });
+
+            currentResult = data;
+            renderResult(data);
+
+        } catch (e) {
+            showToast('推荐失败: ' + (e.message || '未知错误'), 'error');
+        } finally {
+            document.getElementById('loading-state').style.display = 'none';
+            document.getElementById('btn-search').disabled = false;
+        }
+    };
+
+    // ===== 渲染结果 =====
+    function renderResult(data) {
+        var enterprises = data.enterprises || [];
+
+        if (enterprises.length === 0) {
+            document.getElementById('empty-result').style.display = 'block';
+            document.getElementById('result-section').style.display = 'none';
+            return;
+        }
+
+        document.getElementById('result-section').style.display = 'block';
+        document.getElementById('empty-result').style.display = 'none';
+
+        // 用户画像标签
+        var profile = data.user_profile || {};
+        var tagsHtml = '';
+        if (profile.major) tagsHtml += '<span class="tag tag-blue"><i data-lucide="book-open" style="width:0.75rem;height:0.75rem;vertical-align:-2px;"></i> ' + escapeHtml(profile.major) + '</span>';
+        if (profile.experience) tagsHtml += '<span class="tag tag-orange"><i data-lucide="briefcase" style="width:0.75rem;height:0.75rem;vertical-align:-2px;"></i> ' + escapeHtml(profile.experience) + '</span>';
+        if (profile.preferred_city) tagsHtml += '<span class="tag tag-green"><i data-lucide="map-pin" style="width:0.75rem;height:0.75rem;vertical-align:-2px;"></i> ' + escapeHtml(profile.preferred_city) + '</span>';
+        if (profile.target_industries && profile.target_industries.length > 0) {
+            profile.target_industries.forEach(function (ind) {
+                tagsHtml += '<span class="tag tag-purple"><i data-lucide="factory" style="width:0.75rem;height:0.75rem;vertical-align:-2px;"></i> ' + escapeHtml(ind) + '</span>';
+            });
+        }
+        if (profile.skills && profile.skills.length > 0) {
+            var skillTags = profile.skills.slice(0, 6).map(function (s) {
+                return '<span class="tag tag-gray">#' + escapeHtml(s) + '</span>';
+            }).join('');
+            tagsHtml += skillTags;
+        }
+        if (data.method === 'ai_enhanced') {
+            tagsHtml += '<span class="tag" style="background:linear-gradient(135deg,#FEF3C7,#FDE68A);color:#92400E;"><i data-lucide="cpu" style="width:0.75rem;height:0.75rem;vertical-align:-2px;"></i> AI增强</span>';
+        }
+        document.getElementById('profile-tags').innerHTML = tagsHtml || '<span style="color:var(--text-muted);">未指定</span>';
+
+        // KPI统计
+        document.getElementById('kpi-enterprise-count').textContent = enterprises.length + ' 家';
+        var totalSalary = 0, salaryCount = 0, maxScore = 0;
+        enterprises.forEach(function (ent) {
+            if (ent.avg_salary > 0) { totalSalary += ent.avg_salary; salaryCount++; }
+            if (ent.comprehensive_score > maxScore) maxScore = ent.comprehensive_score;
+        });
+        document.getElementById('kpi-avg-salary').textContent = salaryCount > 0 ? '¥' + formatNum(Math.round(totalSalary / salaryCount)) + '/月' : '--';
+        document.getElementById('kpi-top-score').textContent = maxScore.toFixed(1) + ' 分';
+
+        // 企业列表
+        renderEnterpriseList(enterprises);
+
+        // 滚动到结果
+        document.getElementById('result-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderEnterpriseList(enterprises) {
+        var container = document.getElementById('enterprise-list');
+        container.innerHTML = '';
+
+        enterprises.forEach(function (ent, idx) {
+            var card = document.createElement('div');
+            card.className = 'enterprise-card' + (idx < 3 ? ' top-match' : '');
+
+            // 得分颜色
+            var score = ent.comprehensive_score || 0;
+            var scoreColor = score >= 70 ? '#16A34A' : score >= 45 ? '#F97316' : '#6B7280';
+            var scoreLevel = score >= 70 ? '强烈推荐' : score >= 45 ? '推荐' : '可考虑';
+
+            // 排名徽章
+            var rankBadge = '';
+            if (idx === 0) rankBadge = '1st';
+            else if (idx === 1) rankBadge = '2nd';
+            else if (idx === 2) rankBadge = '3rd';
+
+            // 匹配理由标签
+            var reasonsHtml = '';
+            (ent.match_reasons || []).forEach(function (r) {
+                reasonsHtml += '<span class="tag tag-green" style="font-size:0.75rem;"><i data-lucide="check-circle" style="width:0.75rem;height:0.75rem;vertical-align:-2px;"></i> ' + escapeHtml(r) + '</span>';
+            });
+
+            // AI推荐理由
+            var aiReasonHtml = '';
+            if (ent.ai_reason) {
+                aiReasonHtml = '<div class="ent-ai-reason"><i data-lucide="cpu" style="width:0.75rem;height:0.75rem;vertical-align:-2px;"></i> <span>' + escapeHtml(ent.ai_reason) + '</span></div>';
+            }
+
+            // 行业标签
+            var industriesHtml = '';
+            (ent.industry_categories || []).forEach(function (ind) {
+                industriesHtml += '<span class="tag tag-blue" style="font-size:0.73rem;">' + escapeHtml(ind) + '</span>';
+            });
+
+            // 匹配岗位
+            var jobsHtml = '';
+            (ent.matched_jobs || []).slice(0, 6).forEach(function (job) {
+                var salaryStr = job.avg_salary > 0 ? '¥' + formatNum(job.avg_salary) + '/月' : '薪资面议';
+                jobsHtml += '<span class="job-mini-card" title="' + escapeHtml(job.job_name || '') + ' - ' + salaryStr + '">' +
+                    '<i data-lucide="briefcase" style="width:0.75rem;height:0.75rem;vertical-align:-2px;"></i> ' + escapeHtml((job.job_name || '').length > 20 ? (job.job_name || '').substring(0, 18) + '...' : (job.job_name || '')) +
+                    '<span style="color:var(--accent);font-weight:600;">' + salaryStr + '</span>' +
+                    '</span>';
+            });
+            if ((ent.matched_jobs || []).length === 0 && ent.total_jobs > 0) {
+                jobsHtml = '<span style="font-size:0.78rem;color:var(--text-muted);">' + ent.total_jobs + ' 个在招岗位</span>';
+            }
+
+            // 公司规模
+            var scaleText = ent.scale || '规模未知';
+            var cityText = ent.city || '多地';
+
+            card.innerHTML =
+                '<div class="ent-header">' +
+                    '<div style="flex:1;">' +
+                        '<div class="ent-name">' +
+                            rankBadge + ' ' + escapeHtml(ent.company) +
+                            (idx === 0 ? ' <span class="tag tag-orange" style="font-size:0.7rem;"><i data-lucide="trophy" style="width:0.75rem;height:0.75rem;vertical-align:-2px;"></i> 最佳匹配</span>' : '') +
+                        '</div>' +
+                        '<div class="ent-meta" style="margin-top:6px;">' +
+                            '<span class="ent-meta-item"><i data-lucide="map-pin" style="width:0.75rem;height:0.75rem;vertical-align:-2px;"></i> ' + escapeHtml(cityText) + '</span>' +
+                            '<span class="ent-meta-item"><i data-lucide="users" style="width:0.75rem;height:0.75rem;vertical-align:-2px;"></i> ' + escapeHtml(scaleText) + '</span>' +
+                            '<span class="ent-meta-item"><i data-lucide="clipboard-list" style="width:0.75rem;height:0.75rem;vertical-align:-2px;"></i> ' + (ent.total_jobs || 0) + '个在招岗位</span>' +
+                            '<span class="ent-meta-item"><i data-lucide="dollar-sign" style="width:0.75rem;height:0.75rem;vertical-align:-2px;"></i> 均薪 ¥' + formatNum(ent.avg_salary || 0) + '/月</span>' +
+                        '</div>' +
+                        '<div style="margin-top:8px;">' + industriesHtml + '</div>' +
+                    '</div>' +
+                    '<div class="ent-score-wrap">' +
+                        '<div class="ent-score" style="color:' + scoreColor + ';">' + score.toFixed(0) + '</div>' +
+                        '<div class="ent-score-label">匹配分</div>' +
+                        '<div style="font-size:0.7rem;color:' + scoreColor + ';">' + scoreLevel + '</div>' +
+                    '</div>' +
+                '</div>' +
+                '<div class="progress-bar-wrap">' +
+                    '<div class="progress-bar-fill" style="width:' + Math.min(score / 80 * 100, 100) + '%;background:' + scoreColor + ';"></div>' +
+                '</div>' +
+                aiReasonHtml +
+                (reasonsHtml ? '<div class="ent-reasons">' + reasonsHtml + '</div>' : '') +
+                (jobsHtml ? '<div style="margin-top:8px;"><span style="font-size:0.78rem;color:var(--text-muted);"><i data-lucide="link" style="width:0.75rem;height:0.75rem;vertical-align:-2px;"></i> 匹配岗位：</span>' + jobsHtml + '</div>' : '');
+
+            container.appendChild(card);
+        });
+    }
+
+    // ===== 工具函数 =====
+    function escapeHtml(str) {
+        if (!str) return '';
+        var div = document.createElement('div');
+        div.textContent = String(str);
+        return div.innerHTML;
+    }
+
+    function formatNum(num) {
+        num = Number(num) || 0;
+        if (num >= 10000) return (num / 10000).toFixed(1) + '万';
+        if (num >= 1000) return (num / 1000).toFixed(1) + 'k';
+        return num.toString();
+    }
+
+    // ===== 页面初始化 =====
+    window.addEventListener('load', async function () {
+        var user = await checkAuth();
+        if (!user) return;
+    });
+
+    // ===== 支持回车搜索 =====
+    document.querySelectorAll('#input-card .form-input').forEach(function (input) {
+        input.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') searchEnterprises();
+        });
+    });
+})();
+</script>
+{% endblock %}

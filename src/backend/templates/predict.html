@@ -1,0 +1,1004 @@
+{% extends 'base.html' %}
+{% block title %}AI薪资预测 - 职瞰未来{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* ===== 布局 ===== */
+    .predict-layout {
+        display: grid; grid-template-columns: 3fr 2fr;
+        gap: 20px; margin-bottom: 20px;
+        align-items: start;
+    }
+    .predict-layout > .card { margin-bottom: 0; }
+
+    .details-layout {
+        display: grid; grid-template-columns: 1fr 1fr;
+        gap: 20px; margin-bottom: 20px;
+    }
+
+    /* ===== Banner ===== */
+    .predict-banner {
+        background: #F8FAFC; border-radius: var(--radius-lg);
+        padding: 16px 24px; margin-bottom: 20px;
+        display: flex; justify-content: space-between; align-items: center;
+        border: 1px solid var(--border); gap: 12px; flex-wrap: wrap;
+    }
+    .predict-banner h2 { font-size: 1rem; color: var(--text-primary); margin-bottom: 2px; font-weight: 600; }
+    .predict-banner p { font-size: 0.78rem; color: var(--text-muted); }
+
+    .mode-toggle { display: flex; gap: 1px; background: #EDF0F4; border-radius: 7px; padding: 2px; }
+    .mode-toggle button {
+        border: none; background: none; padding: 6px 16px; border-radius: 5px;
+        font-size: 0.78rem; cursor: pointer; color: var(--text-secondary); font-weight: 500;
+        transition: all 0.15s;
+    }
+    .mode-toggle button.active { background: #fff; color: var(--text-primary); box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
+
+    /* ===== 表单内网格 ===== */
+    .form-grid {
+        display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;
+    }
+    .form-grid.col2 { grid-template-columns: 1fr 1fr; }
+
+    /* ===== 能力维度折叠区 ===== */
+    .cap-section {
+        border: 1px solid #E8ECF1; border-radius: 8px; margin-top: 8px;
+        background: #FBFCFD; overflow: hidden;
+    }
+    .cap-header {
+        padding: 9px 14px; cursor: pointer; display: flex;
+        justify-content: space-between; align-items: center;
+        font-size: 0.80rem; font-weight: 600; color: var(--text-primary);
+        user-select: none; transition: background 0.15s;
+    }
+    .cap-header:hover { background: #F4F6F9; }
+    .cap-header .arr {
+        display: inline-block; width: 0; height: 0;
+        border-left: 5px solid #A0AEC0;
+        border-top: 4px solid transparent;
+        border-bottom: 4px solid transparent;
+        transition: transform 0.2s;
+    }
+    .cap-header.open .arr { transform: rotate(90deg); }
+    .cap-body { display: none; padding: 2px 14px 12px 14px; }
+    .cap-body.open { display: block; }
+
+    .skill-row, .comp-row, .intern-row, .proj-row, .paper-row {
+        display: flex; gap: 8px; align-items: center; margin-bottom: 6px; flex-wrap: wrap;
+    }
+    .cap-body input, .cap-body select {
+        padding: 5px 8px; border: 1px solid #D5DAE0; border-radius: 4px;
+        font-size: 0.77rem; background: #fff; color: var(--text-primary);
+    }
+    .add-row-btn {
+        font-size: 0.72rem; color: #5B6E8C; cursor: pointer;
+        border: 1px solid #D5DAE0; background: #fff;
+        padding: 4px 12px; border-radius: 4px; margin-top: 2px;
+    }
+    .add-row-btn:hover { background: #F4F6F9; }
+    .remove-row-btn {
+        font-size: 0.75rem; color: #94A3B8; cursor: pointer;
+        background: none; border: none; padding: 2px 6px;
+        line-height: 1;
+    }
+    .remove-row-btn:hover { color: #DC2626; }
+    .cert-tag-input {
+        width: 100%; padding: 6px 10px; border: 1px solid #D5DAE0;
+        border-radius: 4px; font-size: 0.77rem; background: #fff;
+    }
+
+    /* ===== 右侧面板: 评估指南 ===== */
+    .guide-panel { display: block; }
+    .guide-panel.hidden { display: none; }
+
+    .guide-dim {
+        padding: 10px 12px; border-radius: 8px;
+        background: #FBFCFD; border: 1px solid #EDF0F4;
+        transition: background 0.2s;
+    }
+    .guide-dim:hover { background: #F4F6F9; }
+    .dim-dot {
+        width: 8px; height: 8px; border-radius: 50%;
+        display: inline-block; margin-right: 8px; flex-shrink: 0;
+    }
+    .guide-dim .dim-name { font-weight: 600; font-size: 0.80rem; color: var(--text-primary); margin-bottom: 2px; }
+    .guide-dim .dim-desc { font-size: 0.70rem; color: var(--text-muted); line-height: 1.4; }
+
+    /* ===== 右侧面板: 预测结果 ===== */
+    .result-panel { display: none; }
+    .result-panel.visible { display: block; }
+
+    .result-salary-big {
+        font-size: 2.6rem; font-weight: 700; color: var(--text-primary);
+        text-align: center; line-height: 1.1; letter-spacing: -0.02em;
+        padding: 6px 0 2px;
+    }
+    .result-salary-big .unit { font-size: 0.85rem; font-weight: 400; color: var(--text-muted); }
+
+    .result-chip-row { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+    .result-chip {
+        display: inline-block; padding: 5px 13px; border-radius: 6px;
+        font-size: 0.76rem; font-weight: 500;
+        background: #F1F4F7; color: #475569;
+    }
+    .result-chip.score { background: #EEF2F7; color: #3D4F6B; font-weight: 600; }
+    .result-chip.pos { background: #EFF6FF; color: #1D4ED8; }
+
+    /* 分布条 */
+    .dist-bar-wrap { margin: 4px 8px 16px; }
+    .dist-bar-labels { display: flex; justify-content: space-between; font-size: 0.64rem; color: #A0AEC0; margin-bottom: 3px; padding: 0 2px; }
+    .dist-bar { height: 5px; background: #EDF0F4; border-radius: 3px; position: relative; }
+    .dist-bar .range { position: absolute; top: 0; bottom: 0; background: #DCE3EC; border-radius: 3px; }
+    .dist-bar .marker {
+        position: absolute; width: 8px; height: 8px; background: #3D4F6B;
+        border-radius: 50%; top: 50%; transform: translate(-50%,-50%); border: 2px solid #fff;
+    }
+
+    .result-info-rows { border-top: 1px solid #EDF0F4; padding-top: 10px; }
+    .result-info-row {
+        display: flex; justify-content: space-between; padding: 5px 0;
+        font-size: 0.76rem;
+    }
+    .result-info-row .lbl { color: #94A3B8; }
+    .result-info-row .val { font-weight: 500; color: var(--text-primary); }
+
+    /* ===== 左侧: 预测后能力画像 ===== */
+    .profile-inline { display: none; margin-top: 16px; padding-top: 14px; border-top: 1px solid #EDF0F4; }
+    .profile-inline.visible { display: block; }
+
+    .profile-header {
+        display: flex; align-items: center; gap: 12px; margin-bottom: 14px;
+        padding: 10px 12px; background: #F8FAFC; border-radius: 8px; border: 1px solid #EDF0F4;
+    }
+    .profile-header .big-score { font-size: 1.8rem; font-weight: 700; color: var(--text-primary); line-height: 1; }
+    .profile-header .big-label { font-size: 0.75rem; color: #94A3B8; }
+
+    .dim-bar-wrap { margin-bottom: 10px; }
+    .dim-bar-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 3px; }
+    .dim-bar-head .dim-name { font-size: 0.77rem; font-weight: 600; color: var(--text-primary); }
+    .dim-bar-head .dim-weight { font-size: 0.70rem; color: #94A3B8; }
+    .dim-bar-row { display: flex; align-items: center; gap: 8px; }
+    .dim-bar-row .bar-outer { flex: 1; }
+    .dim-bar-outer-v2 { height: 5px; background: #EDF0F4; border-radius: 3px; overflow: hidden; }
+    .dim-bar-inner-v2 { height: 100%; border-radius: 3px; background: #607590; transition: width 0.5s ease; }
+    .dim-bar-row .bar-val { font-size: 0.78rem; font-weight: 600; color: var(--text-primary); min-width: 32px; text-align: right; }
+    .dim-detail-row { font-size: 0.69rem; color: #94A3B8; margin-top: 2px; }
+
+    /* ===== 市场分析区 (全宽) ===== */
+    .analysis-panel { display: none; }
+    .analysis-panel.visible { display: grid; }
+
+    .analysis-summary {
+        font-size: 0.82rem; color: #475569; line-height: 1.55; margin-bottom: 14px;
+        padding: 10px 14px; background: #FBFCFD; border: 1px solid #EDF0F4; border-radius: 6px;
+    }
+
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-bottom: 14px; }
+    .stat-item {
+        padding: 7px 10px; background: #FBFCFD; border-radius: 4px; border: 1px solid #F1F4F7;
+    }
+    .stat-item .stat-val { font-weight: 600; font-size: 0.82rem; color: var(--text-primary); }
+    .stat-item .stat-lbl { font-size: 0.68rem; color: var(--text-muted); }
+
+    .section-label { font-size: 0.73rem; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; }
+
+    .insight-item {
+        font-size: 0.76rem; color: #64748B; padding: 4px 0 4px 12px;
+        border-left: 2px solid #7C9CB0; margin: 4px 0;
+    }
+    .insight-item.caution { border-left-color: #B0A080; }
+
+    .suggestion-item {
+        display: flex; align-items: flex-start; gap: 8px; padding: 6px 0;
+        border-bottom: 1px solid #F4F6F9; font-size: 0.76rem;
+    }
+    .suggestion-item .diff-tag {
+        flex-shrink: 0; font-size: 0.65rem; color: #94A3B8;
+        padding: 1px 6px; border: 1px solid #E5EAF3; border-radius: 3px;
+    }
+    .suggestion-item .sug-area { font-weight: 600; color: #475569; }
+    .suggestion-item .sug-detail { color: #64748B; margin-top: 1px; }
+    .suggestion-item .sug-impact { flex-shrink: 0; font-size: 0.7rem; color: #607590; margin-left: auto; }
+
+    /* 过渡动画 */
+    @keyframes fadeSlideIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+    .profile-inline.visible, .analysis-panel.visible, .result-panel.visible {
+        animation: fadeSlideIn 0.35s ease;
+    }
+
+    /* 响应式 */
+    @media (max-width: 900px) {
+        .predict-layout, .details-layout { grid-template-columns: 1fr; }
+        .form-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 500px) {
+        .form-grid, .form-grid.col2 { grid-template-columns: 1fr; }
+    }
+
+    /* 加载 */
+    .spinner {
+        display: inline-block; width: 18px; height: 18px;
+        border: 2px solid #E5EAF3; border-top-color: #607590;
+        border-radius: 50%; animation: spin 0.6s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>AI 薪资预测</h1>
+    <p>基于7维能力画像与真实市场数据校准的确定性薪资评估</p>
+</div>
+
+<!-- Banner -->
+<div class="predict-banner">
+    <div style="flex:1">
+        <h2>能力画像驱动预测</h2>
+        <p>技能、竞赛、实习、项目、论文、证书、学历 — 综合评估市场价值</p>
+    </div>
+    <div class="mode-toggle" id="mode-toggle">
+        <button class="active" onclick="setMode('smart')">能力画像</button>
+        <button onclick="setMode('fast')">快速预测</button>
+    </div>
+</div>
+
+<!-- 主区域: 左(表单) + 右(指南/结果) -->
+<div class="predict-layout">
+    <!-- ===== 左侧: 表单 (始终可见) ===== -->
+    <div class="card" style="display:flex;flex-direction:column">
+        <div class="card-title" style="margin-bottom:14px">预测条件</div>
+
+        <div class="form-grid">
+            <div class="form-group" style="margin-bottom:10px">
+                <label class="form-label">城市</label>
+                <select class="form-select" id="pred-city"><option value="">选择城市</option></select>
+            </div>
+            <div class="form-group" style="margin-bottom:10px">
+                <label class="form-label">学历</label>
+                <select class="form-select" id="pred-edu">
+                    <option value="">选择学历</option>
+                    <option value="博士">博士</option><option value="硕士">硕士</option>
+                    <option value="本科">本科</option><option value="大专">大专</option><option value="学历不限">学历不限</option>
+                </select>
+            </div>
+            <div class="form-group" style="margin-bottom:10px">
+                <label class="form-label">经验</label>
+                <select class="form-select" id="pred-exp">
+                    <option value="">选择经验</option>
+                    <option value="在校/应届">在校/应届</option><option value="1年以内">1年以内</option>
+                    <option value="1-3年">1-3年</option><option value="3-5年">3-5年</option><option value="5-10年">5-10年</option><option value="10年以上">10年以上</option>
+                </select>
+            </div>
+            <div class="form-group" style="margin-bottom:10px">
+                <label class="form-label">岗位类型</label>
+                <select class="form-select" id="pred-type"><option value="">选择岗位</option></select>
+            </div>
+            <div class="form-group" style="margin-bottom:10px">
+                <label class="form-label">所属行业</label>
+                <select class="form-select" id="pred-industry"><option value="">选择行业</option></select>
+            </div>
+            <div class="form-group" style="margin-bottom:10px">
+                <label class="form-label">公司规模</label>
+                <select class="form-select" id="pred-scale">
+                    <option value="">选择规模</option>
+                    <option value="0-20">0-20人</option><option value="20-99">20-99人</option>
+                    <option value="100-499">100-499人</option><option value="500-999">500-999人</option>
+                    <option value="1000-9999">1000-9999人</option><option value="10000+">10000+人</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="edu-extra" class="form-grid col2" style="margin-top:2px">
+            <div class="form-group" style="margin-bottom:10px">
+                <label class="form-label">学校梯队</label>
+                <select class="form-select" id="pred-school">
+                    <option value="未知">未知</option>
+                    <option value="985">985</option><option value="211">211</option>
+                    <option value="双一流">双一流</option><option value="普通本科">普通本科</option><option value="专科">专科</option>
+                </select>
+            </div>
+            <div class="form-group" style="margin-bottom:10px">
+                <label class="form-label">专业匹配度</label>
+                <select class="form-select" id="pred-major">
+                    <option value="未知">未知</option>
+                    <option value="对口">对口</option><option value="相关">相关</option><option value="跨专业">跨专业</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- 能力维度 (仅能力画像模式) -->
+        <div id="cap-sections">
+            <div class="cap-section" id="cap-skills">
+                <div class="cap-header" onclick="toggleCap('skills')">
+                    技能体系 <span class="arr"></span>
+                </div>
+                <div class="cap-body" id="cap-body-skills">
+                    <div id="skill-rows">
+                        <div class="skill-row">
+                            <input type="text" placeholder="技能名称" class="skill-name" style="flex:1;min-width:80px">
+                            <select class="skill-level">
+                                <option value="入门">入门</option><option value="了解">了解</option>
+                                <option value="熟练" selected>熟练</option><option value="精通">精通</option><option value="专家">专家</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="add-row-btn" onclick="addSkillRow()">+ 添加技能</button>
+                </div>
+            </div>
+
+            <div class="cap-section" id="cap-competitions">
+                <div class="cap-header" onclick="toggleCap('competitions')">
+                    竞赛履历 <span class="arr"></span>
+                </div>
+                <div class="cap-body" id="cap-body-competitions">
+                    <div id="comp-rows"></div>
+                    <button class="add-row-btn" onclick="addCompRow()">+ 添加竞赛</button>
+                </div>
+            </div>
+
+            <div class="cap-section" id="cap-internships">
+                <div class="cap-header" onclick="toggleCap('internships')">
+                    实习经历 <span class="arr"></span>
+                </div>
+                <div class="cap-body" id="cap-body-internships">
+                    <div id="intern-rows"></div>
+                    <button class="add-row-btn" onclick="addInternRow()">+ 添加实习</button>
+                </div>
+            </div>
+
+            <div class="cap-section" id="cap-projects">
+                <div class="cap-header" onclick="toggleCap('projects')">
+                    项目经验 <span class="arr"></span>
+                </div>
+                <div class="cap-body" id="cap-body-projects">
+                    <div id="proj-rows"></div>
+                    <button class="add-row-btn" onclick="addProjRow()">+ 添加项目</button>
+                </div>
+            </div>
+
+            <div class="cap-section" id="cap-papers">
+                <div class="cap-header" onclick="toggleCap('papers')">
+                    论文产出 <span class="arr"></span>
+                </div>
+                <div class="cap-body" id="cap-body-papers">
+                    <div id="paper-rows"></div>
+                    <button class="add-row-btn" onclick="addPaperRow()">+ 添加论文</button>
+                </div>
+            </div>
+
+            <div class="cap-section" id="cap-certificates">
+                <div class="cap-header" onclick="toggleCap('certificates')">
+                    证书与认证 <span class="arr"></span>
+                </div>
+                <div class="cap-body" id="cap-body-certificates">
+                    <input type="text" class="cert-tag-input" id="cert-input"
+                           placeholder="输入证书名称，用逗号分隔（如 AWS-SAA, PMP, CFA）">
+                </div>
+            </div>
+        </div>
+
+        <!-- 能力画像评分内联 (预测后显示) -->
+        <div class="profile-inline" id="profile-inline">
+            <div id="profile-inline-content"></div>
+        </div>
+
+        <button class="btn btn-primary btn-lg" onclick="doPredict()" style="width:100%;margin-top:14px" id="predict-btn">
+            开始评估
+        </button>
+    </div>
+
+    <!-- ===== 右侧面板 ===== -->
+    <div class="card" style="display:flex;flex-direction:column;overflow:hidden">
+        <!-- 预测前: 评估指南 -->
+        <div class="guide-panel" id="guide-panel">
+            <div class="card-title" style="margin-bottom:4px">30秒读懂评估维度</div>
+            <div style="font-size:0.73rem;color:var(--text-muted);margin-bottom:14px">以下 7 个维度的综合表现决定最终薪资预测</div>
+
+            <div style="display:flex;flex-direction:column;gap:8px">
+                <div class="guide-dim">
+                    <div style="display:flex;align-items:center;margin-bottom:2px">
+                        <span class="dim-dot" style="background:#2563EB"></span>
+                        <span class="dim-name">技能体系</span>
+                    </div>
+                    <div class="dim-desc">技能数量、掌握深度及市场稀缺度综合评定。精通多项高稀缺技能可获得更高分数。</div>
+                </div>
+                <div class="guide-dim">
+                    <div style="display:flex;align-items:center;margin-bottom:2px">
+                        <span class="dim-dot" style="background:#F97316"></span>
+                        <span class="dim-name">竞赛履历</span>
+                    </div>
+                    <div class="dim-desc">竞赛级别与获奖等级反映专业竞争力。国际级/国家级奖项权重最高。</div>
+                </div>
+                <div class="guide-dim">
+                    <div style="display:flex;align-items:center;margin-bottom:2px">
+                        <span class="dim-dot" style="background:#16A34A"></span>
+                        <span class="dim-name">实习经历</span>
+                    </div>
+                    <div class="dim-desc">公司梯队、实习时长与岗位相关度综合评估。大厂实习加分显著。</div>
+                </div>
+                <div class="guide-dim">
+                    <div style="display:flex;align-items:center;margin-bottom:2px">
+                        <span class="dim-dot" style="background:#7C3AED"></span>
+                        <span class="dim-name">项目经验</span>
+                    </div>
+                    <div class="dim-desc">项目规模、承担角色与技术难度加权。主导企业级项目可获高分。</div>
+                </div>
+                <div class="guide-dim">
+                    <div style="display:flex;align-items:center;margin-bottom:2px">
+                        <span class="dim-dot" style="background:#DC2626"></span>
+                        <span class="dim-name">论文产出</span>
+                    </div>
+                    <div class="dim-desc">发表级别、作者位次与研究方向影响力。高水平一作论文权重最高。</div>
+                </div>
+                <div class="guide-dim">
+                    <div style="display:flex;align-items:center;margin-bottom:2px">
+                        <span class="dim-dot" style="background:#64748B"></span>
+                        <span class="dim-name">证书认证</span>
+                    </div>
+                    <div class="dim-desc">职业资格与技术认证的行业认可度。高含金量证书可提升竞争力评估。</div>
+                </div>
+                <div class="guide-dim">
+                    <div style="display:flex;align-items:center;margin-bottom:2px">
+                        <span class="dim-dot" style="background:#2563EB"></span>
+                        <span class="dim-name">学历层次</span>
+                    </div>
+                    <div class="dim-desc">学历层级、学校梯队与专业匹配度。985/211 对口专业具有竞争优势。</div>
+                </div>
+            </div>
+
+            <div style="margin-top:14px;padding:10px 12px;background:#FBFCFD;border:1px solid #EDF0F4;border-radius:6px;font-size:0.73rem;color:var(--text-muted);line-height:1.5">
+                <b style="color:var(--text-secondary)">提示</b>：填写左侧表单后点击「开始评估」。能力画像信息越完整，预测结果越精准。系统会将能力总分映射至真实招聘市场薪资分布。
+            </div>
+        </div>
+
+        <!-- 预测后: 薪资结果 -->
+        <div class="result-panel" id="result-panel">
+            <div class="card-title" style="margin-bottom:8px">预测结果</div>
+            <div id="result-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== 市场分析区 (预测后全宽展开) ===== -->
+<div class="analysis-panel details-layout" id="analysis-panel">
+    <div class="card" style="margin-bottom:0">
+        <div class="card-title" style="margin-bottom:12px" id="analysis-left-title">市场定位</div>
+        <div id="analysis-left-content"></div>
+    </div>
+    <div class="card" style="margin-bottom:0">
+        <div class="card-title" style="margin-bottom:12px" id="analysis-right-title">AI 分析</div>
+        <div id="analysis-right-content"></div>
+    </div>
+</div>
+
+<!-- ===== 预测历史 ===== -->
+<div class="card">
+    <div class="card-title" style="margin-bottom:12px">预测历史</div>
+    <div style="overflow-x:auto">
+        <table class="data-table">
+            <thead><tr><th>城市</th><th>学历</th><th>经验</th><th>岗位</th><th>能力分</th><th>预测薪资</th><th>市场位置</th><th>时间</th></tr></thead>
+            <tbody id="history-table"><tr><td colspan="8" style="text-align:center;padding:20px;color:var(--text-muted)">暂无预测记录</td></tr></tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+var predictHistory = JSON.parse(localStorage.getItem('predict_history_v3') || '[]');
+var currentMode = 'smart';
+
+function setMode(mode) {
+    currentMode = mode;
+    document.querySelectorAll('#mode-toggle button').forEach(function(btn, i) {
+        btn.classList.toggle('active', (i === 0 && mode === 'smart') || (i === 1 && mode === 'fast'));
+    });
+    document.getElementById('edu-extra').style.display = mode === 'smart' ? '' : 'none';
+    document.getElementById('cap-sections').style.display = mode === 'smart' ? '' : 'none';
+}
+
+function toggleCap(name) {
+    var body = document.getElementById('cap-body-' + name);
+    var header = body.previousElementSibling;
+    body.classList.toggle('open');
+    header.classList.toggle('open');
+}
+
+/* ---- 动态行操作 ---- */
+function addSkillRow() {
+    var div = document.createElement('div');
+    div.className = 'skill-row';
+    div.innerHTML = '<input type="text" placeholder="技能名称" class="skill-name" style="flex:1;min-width:80px">' +
+        '<select class="skill-level"><option value="入门">入门</option><option value="了解">了解</option>' +
+        '<option value="熟练" selected>熟练</option><option value="精通">精通</option><option value="专家">专家</option></select>' +
+        '<button class="remove-row-btn" onclick="this.parentElement.remove()">&times;</button>';
+    document.getElementById('skill-rows').appendChild(div);
+}
+
+function addCompRow() {
+    var div = document.createElement('div');
+    div.className = 'comp-row';
+    div.innerHTML = '<input type="text" placeholder="竞赛名称" style="flex:1;min-width:80px">' +
+        '<select class="comp-level"><option value="国际">国际</option><option value="全国">全国</option>' +
+        '<option value="区域">区域</option><option value="省级">省级</option><option value="校级">校级</option></select>' +
+        '<select class="comp-award"><option value="一等奖">一等奖</option><option value="二等奖">二等奖</option>' +
+        '<option value="三等奖">三等奖</option><option value="优秀奖">优秀奖</option><option value="参与奖">参与奖</option></select>' +
+        '<button class="remove-row-btn" onclick="this.parentElement.remove()">&times;</button>';
+    document.getElementById('comp-rows').appendChild(div);
+}
+
+function addInternRow() {
+    var div = document.createElement('div');
+    div.className = 'intern-row';
+    div.innerHTML = '<input type="text" placeholder="公司名称" style="flex:1;min-width:80px">' +
+        '<input type="text" placeholder="岗位" style="width:80px">' +
+        '<input type="number" placeholder="月数" value="3" min="1" max="24" style="width:50px">' +
+        '<select class="intern-relevant"><option value="1">相关</option><option value="0">不相关</option></select>' +
+        '<button class="remove-row-btn" onclick="this.parentElement.remove()">&times;</button>';
+    document.getElementById('intern-rows').appendChild(div);
+}
+
+function addProjRow() {
+    var div = document.createElement('div');
+    div.className = 'proj-row';
+    div.innerHTML = '<input type="text" placeholder="项目名称" style="flex:1;min-width:80px">' +
+        '<select class="proj-scale"><option value="中型">中型</option><option value="大型">大型</option>' +
+        '<option value="企业级">企业级</option><option value="开源万星">开源万星</option><option value="个人">个人</option><option value="课程">课程</option></select>' +
+        '<select class="proj-role"><option value="主导">主导</option><option value="架构">架构</option>' +
+        '<option value="核心开发">核心开发</option><option value="参与">参与</option></select>' +
+        '<select class="proj-tech"><option value="high">高难度</option><option value="medium">中等</option><option value="low">普通</option></select>' +
+        '<button class="remove-row-btn" onclick="this.parentElement.remove()">&times;</button>';
+    document.getElementById('proj-rows').appendChild(div);
+}
+
+function addPaperRow() {
+    var div = document.createElement('div');
+    div.className = 'paper-row';
+    div.innerHTML = '<input type="text" placeholder="论文标题" style="flex:1;min-width:80px">' +
+        '<select class="paper-level"><option value="CCF-A">CCF-A</option><option value="CCF-B">CCF-B</option>' +
+        '<option value="CCF-C">CCF-C</option><option value="SCI一区">SCI一区</option>' +
+        '<option value="SCI二区">SCI二区</option><option value="EI">EI</option>' +
+        '<option value="中文核心">中文核心</option><option value="普刊">普刊</option></select>' +
+        '<select class="paper-pos"><option value="一作">一作</option><option value="共同一作">共同一作</option>' +
+        '<option value="二作">二作</option><option value="三作">三作</option><option value="其他">其他</option></select>' +
+        '<button class="remove-row-btn" onclick="this.parentElement.remove()">&times;</button>';
+    document.getElementById('paper-rows').appendChild(div);
+}
+
+/* ---- 数据收集 (与原版相同) ---- */
+function collectCapability() {
+    if (currentMode !== 'smart') return {};
+    var data = {};
+
+    var skills = [];
+    document.querySelectorAll('#skill-rows .skill-row').forEach(function(row) {
+        var name = (row.querySelector('.skill-name') || {}).value;
+        if (name && name.trim()) skills.push({ name: name.trim(), level: row.querySelector('.skill-level').value });
+    });
+    if (skills.length) data.skills = skills;
+
+    var comps = [];
+    document.querySelectorAll('#comp-rows .comp-row').forEach(function(row) {
+        var inputs = row.querySelectorAll('input');
+        var sel = row.querySelectorAll('select');
+        if (inputs.length >= 1 && inputs[0].value.trim()) {
+            comps.push({ name: inputs[0].value.trim(), level: (sel[0]||{}).value || '', award: (sel[1]||{}).value || '' });
+        }
+    });
+    if (comps.length) data.competitions = comps;
+
+    var interns = [];
+    document.querySelectorAll('#intern-rows .intern-row').forEach(function(row) {
+        var inputs = row.querySelectorAll('input');
+        var sel = row.querySelectorAll('select');
+        if (inputs.length >= 1 && inputs[0].value.trim()) {
+            interns.push({ company: inputs[0].value.trim(), role: (inputs[1]||{}).value || '',
+                months: parseInt((inputs[2]||{}).value) || 3, relevant: ((sel[0]||{}).value || '1') === '1' });
+        }
+    });
+    if (interns.length) data.internships = interns;
+
+    var projs = [];
+    document.querySelectorAll('#proj-rows .proj-row').forEach(function(row) {
+        var inputs = row.querySelectorAll('input');
+        var sels = row.querySelectorAll('select');
+        if (inputs.length >= 1 && inputs[0].value.trim()) {
+            projs.push({ name: inputs[0].value.trim(), scale: (sels[0]||{}).value || '中型',
+                role: (sels[1]||{}).value || '参与', tech_depth: (sels[2]||{}).value || 'medium' });
+        }
+    });
+    if (projs.length) data.projects = projs;
+
+    var papers = [];
+    document.querySelectorAll('#paper-rows .paper-row').forEach(function(row) {
+        var inputs = row.querySelectorAll('input');
+        var sels = row.querySelectorAll('select');
+        if (inputs.length >= 1 && inputs[0].value.trim()) {
+            papers.push({ name: inputs[0].value.trim(), level: (sels[0]||{}).value || '普刊', position: (sels[1]||{}).value || '其他' });
+        }
+    });
+    if (papers.length) data.papers = papers;
+
+    var certStr = (document.getElementById('cert-input').value || '').trim();
+    if (certStr) data.certificates = certStr.split(/[,，、\s]+/).filter(function(c) { return c.length >= 2; });
+
+    data.school_tier = document.getElementById('pred-school').value || '未知';
+    data.major_match = document.getElementById('pred-major').value || '未知';
+    return data;
+}
+
+/* ---- 初始化 ---- */
+async function init() {
+    var user = await checkAuth();
+    if (!user) return;
+
+    try {
+        var cities = await api.get('/city-list');
+        var cs = document.getElementById('pred-city');
+        var frag = document.createDocumentFragment();
+        cities.forEach(function(d) {
+            var o = document.createElement('option'); o.value = d.city;
+            o.textContent = d.city + ' (' + d.count + ')'; frag.appendChild(o);
+        });
+        cs.appendChild(frag);
+    } catch(e) { console.error('城市列表加载失败:', e); }
+
+    try {
+        var types = await api.get('/type-list');
+        var ts = document.getElementById('pred-type');
+        var frag = document.createDocumentFragment();
+        types.slice(0, 200).forEach(function(t) {
+            var o = document.createElement('option'); o.value = t.type;
+            o.textContent = t.type + ' (' + t.count + ')'; frag.appendChild(o);
+        });
+        ts.appendChild(frag);
+    } catch(e) { console.error('岗位类型加载失败:', e); }
+
+    try {
+        var inds = await api.get('/industry-categories');
+        var ins = document.getElementById('pred-industry');
+        var frag = document.createDocumentFragment();
+        inds.forEach(function(c) {
+            var o = document.createElement('option'); o.value = c.name;
+            o.textContent = c.name; frag.appendChild(o);
+        });
+        ins.appendChild(frag);
+    } catch(e) { console.error('行业列表加载失败:', e); }
+
+    renderHistory();
+}
+
+/* ---- 执行预测 ---- */
+async function doPredict() {
+    var params = {
+        city: document.getElementById('pred-city').value,
+        education: document.getElementById('pred-edu').value,
+        experience: document.getElementById('pred-exp').value,
+        type: document.getElementById('pred-type').value,
+        scale: document.getElementById('pred-scale').value,
+        industry: document.getElementById('pred-industry').value,
+        skill_count: 3,
+        use_llm: true,
+    };
+
+    if (!params.city || !params.education || !params.experience || !params.type) {
+        showToast('请填写城市、学历、经验、岗位类型', 'error'); return;
+    }
+
+    if (currentMode === 'smart') {
+        var cap = collectCapability();
+        Object.assign(params, cap);
+    }
+
+    // 加载状态
+    document.getElementById('result-panel').classList.add('visible');
+    document.getElementById('result-content').innerHTML =
+        '<div style="text-align:center;padding:30px 0;color:var(--text-muted)">' +
+        '<div class="spinner"></div><div style="font-size:0.82rem;margin-top:10px">正在分析</div></div>';
+    document.getElementById('analysis-panel').classList.remove('visible');
+    document.getElementById('profile-inline').classList.remove('visible');
+
+    try {
+        var endpoint = currentMode === 'smart' ? '/predict/smart' : '/predict/fast';
+        var result = await api.post(endpoint, params);
+        renderResult(result, params);
+    } catch(e) {
+        console.error('Predict error:', e);
+        document.getElementById('result-content').innerHTML =
+            '<div style="text-align:center;padding:30px 0;color:#B91C1C">' +
+            '<div style="font-size:0.85rem;font-weight:600;margin-bottom:4px">预测失败</div>' +
+            '<div style="font-size:0.76rem;color:var(--text-muted)">' + (e.message || e || '未知错误') + '</div></div>';
+        document.getElementById('profile-inline').classList.remove('visible');
+        document.getElementById('analysis-panel').classList.remove('visible');
+    }
+}
+
+/* ---- 渲染结果 ---- */
+function renderResult(result, params) {
+    var pred = result.predicted_salary || 0;
+    var range = result.confidence_90 || result.confidence_range || [Math.round(pred*0.8), Math.round(pred*1.2)];
+    var posText = result.market_position || '';
+    var pct = result.market_percentile;
+    var totalScore = result.capability_profile ? result.capability_profile.total_score : null;
+    var mc = result.market_context || {};
+    var p10 = mc.market_p10 || 0, p25 = mc.market_p25 || 0;
+    var p50 = mc.market_p50 || 0, p75 = mc.market_p75 || 0, p90 = mc.market_p90 || 0;
+
+    var distMin = p10 || Math.max(0, pred - 15000);
+    var distMax = p90 || pred + 15000;
+    var distRange = distMax - distMin || 1;
+    var predPos = Math.min(98, Math.max(2, ((pred - distMin) / distRange) * 100));
+    var p25Pos = p25 ? ((p25 - distMin) / distRange) * 100 : 25;
+    var p75Pos = p75 ? ((p75 - distMin) / distRange) * 100 : 75;
+
+    var html = '';
+
+    // 薪资数字
+    html += '<div class="result-salary-big">' + pred.toLocaleString() + '</div>';
+    html += '<div style="text-align:center;font-size:0.82rem;color:var(--text-muted);margin-top:1px">元 / 月</div>';
+
+    // 能力分 + 市场定位
+    html += '<div class="result-chip-row">';
+    if (totalScore !== null) {
+        html += '<span class="result-chip score">' + totalScore.toFixed(0) + ' 分</span>';
+    }
+    if (pct !== undefined) {
+        html += '<span class="result-chip pos">P' + pct + '</span>';
+    }
+    if (posText) {
+        html += '<span class="result-chip">' + posText + '</span>';
+    }
+    html += '</div>';
+
+    // 市场分布条
+    if (p10 && p90) {
+        html += '<div class="dist-bar-wrap">';
+        html += '<div class="dist-bar-labels"><span>' + p10.toLocaleString() + '</span><span>P50</span><span>' + p90.toLocaleString() + '</span></div>';
+        html += '<div class="dist-bar">';
+        html += '<div class="range" style="left:' + p25Pos + '%;width:' + (p75Pos-p25Pos) + '%"></div>';
+        html += '<div class="marker" style="left:' + predPos + '%"></div>';
+        html += '</div></div>';
+    }
+
+    // 信息行
+    html += '<div class="result-info-rows">';
+    var rows = [
+        ['预测区间', range[0].toLocaleString() + ' - ' + range[1].toLocaleString()],
+        ['置信度', result.confidence || '--'],
+    ];
+    if (mc.comparable_count) rows.push(['可比样本', mc.comparable_count + ' 条']);
+    rows.forEach(function(r) {
+        html += '<div class="result-info-row"><span class="lbl">' + r[0] + '</span><span class="val">' + r[1] + '</span></div>';
+    });
+    html += '</div>';
+
+    document.getElementById('result-content').innerHTML = html;
+
+    // 能力画像内联 (smart模式)
+    if (currentMode === 'smart' && result.capability_profile) {
+        renderProfileInline(result);
+    } else {
+        document.getElementById('profile-inline').classList.remove('visible');
+    }
+
+    // 市场分析 (全宽)
+    if (result.capability_profile || mc.comparable_count || result.llm_analysis) {
+        renderAnalysis(result);
+        document.getElementById('analysis-panel').classList.add('visible');
+    } else {
+        document.getElementById('analysis-panel').classList.remove('visible');
+    }
+
+    // 保存历史
+    predictHistory.unshift({
+        city: params.city, education: params.education, experience: params.experience,
+        type: params.type, scale: params.scale, industry: params.industry,
+        predicted_salary: pred, capability_score: totalScore,
+        market_position: posText, time: new Date().toLocaleString()
+    });
+    if (predictHistory.length > 20) predictHistory = predictHistory.slice(0, 20);
+    localStorage.setItem('predict_history_v3', JSON.stringify(predictHistory));
+    renderHistory();
+}
+
+/* ---- 能力画像内联 (左侧表单下方) ---- */
+function renderProfileInline(result) {
+    var profile = result.capability_profile;
+    if (!profile || !profile.dimensions) return;
+
+    var dims = profile.dimensions;
+    var labels = {
+        skills: '技能体系', competitions: '竞赛履历', internships: '实习经历',
+        papers: '论文产出', projects: '项目经验', certificates: '证书', education: '学历层次'
+    };
+    var order = ['skills', 'internships', 'competitions', 'projects', 'education', 'papers', 'certificates'];
+
+    var html = '';
+
+    // 总分概要
+    html += '<div class="profile-header">';
+    html += '<div class="big-score">' + (profile.total_score||0).toFixed(0) + '</div>';
+    html += '<div><div class="big-label" style="font-weight:600;color:var(--text-primary);font-size:0.82rem">能力总分</div><div class="big-label">满分 100，七维加权</div></div>';
+    html += '</div>';
+
+    order.forEach(function(key) {
+        var d = dims[key];
+        if (!d) return;
+        var score = d.score || 0;
+        var w = d.weight || 0;
+        var detail = d.detail || {};
+        var hasData = detail.count > 0 || score > 10;
+
+        var detailText = '';
+        if (hasData) {
+            var parts = [];
+            if (detail.count > 0) parts.push(detail.count + '项');
+            if (detail.breadth !== undefined) parts.push('广度' + detail.breadth.toFixed(1));
+            if (detail.depth_avg !== undefined) parts.push('深度' + detail.depth_avg.toFixed(1));
+            if (detail.rarity_avg !== undefined && detail.rarity_avg > 0) parts.push('稀缺' + detail.rarity_avg.toFixed(2));
+            if (detail.top_company_tier !== undefined && detail.top_company_tier > 0) parts.push('梯队' + detail.top_company_tier.toFixed(1));
+            if (detail.best_tier !== undefined && detail.best_tier > 0) parts.push('等级L' + detail.best_tier);
+            if (detail.best_level && detail.best_level !== '') parts.push(detail.best_level);
+            if (detail.total_months !== undefined && detail.total_months > 0) parts.push(detail.total_months + '月');
+            if (detail.has_high_tech) parts.push('高难度');
+            if (detail.school_tier && detail.school_tier !== '未知') parts.push(detail.school_tier);
+            if (detail.major_match && detail.major_match !== '未知') parts.push(detail.major_match);
+            detailText = parts.join(' / ');
+        } else {
+            detailText = '暂无数据';
+        }
+
+        html += '<div class="dim-bar-wrap">';
+        html += '<div class="dim-bar-head"><span class="dim-name">' + (labels[key]||key) + '</span><span class="dim-weight">权重 ' + (w*100).toFixed(0) + '%</span></div>';
+        html += '<div class="dim-bar-row">';
+        html += '<div class="bar-outer"><div class="dim-bar-outer-v2"><div class="dim-bar-inner-v2" style="width:' + Math.max(score * 0.88, 2) + '%"></div></div></div>';
+        html += '<span class="bar-val">' + score.toFixed(1) + '</span>';
+        html += '</div>';
+        html += '<div class="dim-detail-row">' + detailText + '</div>';
+        html += '</div>';
+    });
+
+    document.getElementById('profile-inline-content').innerHTML = html;
+    document.getElementById('profile-inline').classList.add('visible');
+}
+
+/* ---- 市场分析 (下方全宽) ---- */
+function renderAnalysis(result) {
+    var mc = result.market_context || {};
+    var la = result.llm_analysis || null;
+
+    // 左侧: 市场数据
+    var leftHtml = '';
+    if (mc.comparable_count) {
+        leftHtml += '<div class="section-label">市场对照数据</div>';
+        leftHtml += '<div class="stat-grid">';
+        [['可比样本', mc.comparable_count + ' 条'], ['P10', (mc.market_p10||0).toLocaleString()],
+         ['P25', (mc.market_p25||0).toLocaleString()], ['P50 (中位数)', (mc.market_p50||0).toLocaleString()],
+         ['P75', (mc.market_p75||0).toLocaleString()], ['P90', (mc.market_p90||0).toLocaleString()]
+        ].forEach(function(it) {
+            leftHtml += '<div class="stat-item"><div class="stat-val">' + it[1] + '</div><div class="stat-lbl">' + it[0] + '</div></div>';
+        });
+        leftHtml += '</div>';
+        if (mc.comparable_strategy) {
+            leftHtml += '<div style="font-size:0.72rem;color:var(--text-muted);margin-top:4px">匹配策略: ' + mc.comparable_strategy + '</div>';
+        }
+    } else {
+        leftHtml += '<div style="color:var(--text-muted);font-size:0.82rem;text-align:center;padding:20px">暂无市场对照数据</div>';
+    }
+
+    // 如果有LLM分析，在左侧也放摘要
+    if (la && la.summary) {
+        leftHtml += '<div class="section-label" style="margin-top:14px">AI 摘要</div>';
+        leftHtml += '<div class="analysis-summary">' + la.summary + '</div>';
+    }
+
+    document.getElementById('analysis-left-content').innerHTML = leftHtml;
+
+    // 右侧: 分析洞察
+    var rightHtml = '';
+    if (la) {
+        // ── LLM 分析可用: 显示完整 AI 分析 ──
+        if (la.career_stage) {
+            rightHtml += '<div style="margin-bottom:12px"><span class="section-label">职业阶段</span> ';
+            rightHtml += '<span style="font-size:0.84rem;font-weight:600;color:var(--text-primary)">' + la.career_stage + '</span></div>';
+        }
+        if (la.strengths && la.strengths.length) {
+            rightHtml += '<div style="margin-bottom:10px"><div style="font-size:0.78rem;font-weight:600;color:var(--text-primary);margin-bottom:6px;padding-left:10px;border-left:3px solid #16A34A">优势</div>';
+            la.strengths.forEach(function(s) {
+                rightHtml += '<div class="insight-item">' + s + '</div>';
+            });
+            rightHtml += '</div>';
+        }
+        if (la.gaps && la.gaps.length) {
+            rightHtml += '<div style="margin-bottom:10px"><div style="font-size:0.78rem;font-weight:600;color:var(--text-primary);margin-bottom:6px;padding-left:10px;border-left:3px solid #F97316">提升空间</div>';
+            la.gaps.forEach(function(g) {
+                rightHtml += '<div class="insight-item caution">' + g + '</div>';
+            });
+            rightHtml += '</div>';
+        }
+        if (la.improvement_suggestions && la.improvement_suggestions.length) {
+            rightHtml += '<div style="margin-top:10px"><div style="font-size:0.78rem;font-weight:600;color:var(--text-primary);margin-bottom:6px;padding-left:10px;border-left:3px solid #EAB308">改进建议</div>';
+            la.improvement_suggestions.forEach(function(is) {
+                rightHtml += '<div class="suggestion-item">' +
+                    '<span class="diff-tag">' + (is.difficulty||'--') + '</span>' +
+                    '<div style="flex:1"><div class="sug-area">' + (is.area||'') + '</div>' +
+                    '<div class="sug-detail">' + (is.action||'') + '</div></div>' +
+                    '<span class="sug-impact">' + (is.expected_impact||'') + '</span></div>';
+            });
+            rightHtml += '</div>';
+        }
+        if (la.market_interpretation) {
+            rightHtml += '<div style="margin-top:10px;font-size:0.75rem;color:#94A3B8;padding:8px 10px;background:#FBFCFD;border-radius:4px">' + la.market_interpretation + '</div>';
+        }
+    } else {
+        // ── LLM 不可用: 用推理 + 能力数据填充，不显示空白 ──
+        if (result.reasoning) {
+            rightHtml += '<div class="section-label">推理过程</div>';
+            rightHtml += '<div style="font-size:0.78rem;color:#475569;line-height:1.65;padding:10px 12px;background:#FBFCFD;border:1px solid #EDF0F4;border-radius:6px;margin-bottom:14px">' +
+                String(result.reasoning).replace(/\n/g, '<br>') + '</div>';
+        }
+
+        // 从 capability_profile 提取洞察
+        var cp = result.capability_profile;
+        if (cp && cp.dimensions) {
+            rightHtml += '<div class="section-label">能力洞察</div>';
+            var dims = cp.dimensions;
+            var labels = {skills:'技能',competitions:'竞赛',internships:'实习',projects:'项目',education:'学历',papers:'论文',certificates:'证书'};
+            var strong = [], weak = [];
+            Object.keys(dims).forEach(function(k) {
+                var s = dims[k].score || 0;
+                if (s >= 70) strong.push({name:labels[k]||k, score:s});
+                else if (s > 0 && s < 30) weak.push({name:labels[k]||k, score:s});
+            });
+            if (strong.length) {
+                rightHtml += '<div style="font-size:0.76rem;color:#475569;margin-bottom:8px">' +
+                    '<span style="font-weight:600;color:#16A34A">优势维度:</span> ' +
+                    strong.map(function(d){return d.name+'('+d.score.toFixed(0)+'分)';}).join('、') + '</div>';
+            }
+            if (weak.length) {
+                rightHtml += '<div style="font-size:0.76rem;color:#475569;margin-bottom:8px">' +
+                    '<span style="font-weight:600;color:#DC2626">待加强:</span> ' +
+                    weak.map(function(d){return d.name+'('+d.score.toFixed(0)+'分)';}).join('、') + '</div>';
+            }
+            if (!strong.length && !weak.length) {
+                rightHtml += '<div style="font-size:0.76rem;color:var(--text-muted)">各维度得分均衡，无显著强弱项</div>';
+            }
+        }
+
+        // API Key 配置提示
+        rightHtml += '<div style="margin-top:14px;padding:10px 12px;background:#FFF7ED;border:1px solid #FED7AA;border-radius:6px;font-size:0.73rem;color:#C2410C;line-height:1.55">' +
+            '<b>启用 AI 增强分析</b>：在 <code style="background:#FED7AA;padding:1px 4px;border-radius:3px">.env</code> 中配置 ' +
+            '<code style="background:#FED7AA;padding:1px 4px;border-radius:3px">DEEPSEEK_API_KEY=你的真实密钥</code>，' +
+            '即可获得个性化的优势短板分析和改进建议。</div>';
+    }
+
+    document.getElementById('analysis-right-content').innerHTML = rightHtml;
+    document.getElementById('analysis-left-title').textContent = '市场定位';
+    document.getElementById('analysis-right-title').textContent = la ? 'AI 深度分析' : '分析洞察';
+}
+
+/* ---- 历史表格 ---- */
+function renderHistory() {
+    var tbody = document.getElementById('history-table');
+    if (!predictHistory.length) {
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:20px;color:var(--text-muted)">暂无预测记录</td></tr>';
+        return;
+    }
+    tbody.innerHTML = predictHistory.map(function(h){
+        return '<tr>'+
+            '<td>'+(h.city||'')+'</td><td>'+(h.education||'')+'</td><td>'+(h.experience||'')+'</td><td>'+(h.type||'')+'</td>'+
+            '<td>'+(h.capability_score !== null ? '<strong>' + h.capability_score + '</strong>' : '--')+'</td>'+
+            '<td><strong>'+(h.predicted_salary||0).toLocaleString()+'</strong></td>'+
+            '<td>'+(h.market_position||'--')+'</td>'+
+            '<td style="font-size:0.72rem;color:var(--text-muted)">'+(h.time||'')+'</td>'+
+            '</tr>';
+    }).join('');
+}
+
+window.addEventListener('load', init);
+</script>
+{% endblock %}

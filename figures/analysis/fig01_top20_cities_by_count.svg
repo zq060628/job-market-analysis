@@ -1,0 +1,567 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="389.604pt" height="388.673687pt" viewBox="0 0 389.604 388.673687" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-07-27T15:52:51.498812</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.9, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M -0 388.673687 
+L 389.604 388.673687 
+L 389.604 0 
+L -0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 27.5 350.966812 
+L 382.404 350.966812 
+L 382.404 29.522812 
+L 27.5 29.522812 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="m7359e5f5e4" d="M 0 0 
+L 0 4.8 
+" style="stroke: #262626"/>
+      </defs>
+      <g>
+       <use xlink:href="#m7359e5f5e4" x="27.5" y="350.966812" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 8px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: middle; fill: #262626" x="27.5" y="364.993062" transform="rotate(-0 27.5 364.993062)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#m7359e5f5e4" x="79.618186" y="350.966812" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 8px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: middle; fill: #262626" x="79.618186" y="364.993062" transform="rotate(-0 79.618186 364.993062)">50</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#m7359e5f5e4" x="131.736372" y="350.966812" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 8px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: middle; fill: #262626" x="131.736372" y="364.993062" transform="rotate(-0 131.736372 364.993062)">100</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m7359e5f5e4" x="183.854558" y="350.966812" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 8px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: middle; fill: #262626" x="183.854558" y="364.993062" transform="rotate(-0 183.854558 364.993062)">150</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#m7359e5f5e4" x="235.972744" y="350.966812" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 8px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: middle; fill: #262626" x="235.972744" y="364.993062" transform="rotate(-0 235.972744 364.993062)">200</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m7359e5f5e4" x="288.09093" y="350.966812" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 8px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: middle; fill: #262626" x="288.09093" y="364.993062" transform="rotate(-0 288.09093 364.993062)">250</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#m7359e5f5e4" x="340.209117" y="350.966812" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 8px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: middle; fill: #262626" x="340.209117" y="364.993062" transform="rotate(-0 340.209117 364.993062)">300</text>
+     </g>
+    </g>
+    <g id="text_8">
+     <text style="font-size: 10px; font-family: 'Noto Sans SC'; text-anchor: middle; fill: #262626" x="204.952" y="378.903375" transform="rotate(-0 204.952 378.903375)">招聘岗位数量 (Job Postings)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_8">
+      <defs>
+       <path id="mffe4f19a47" d="M 0 0 
+L -4.8 0 
+" style="stroke: #262626"/>
+      </defs>
+      <g>
+       <use xlink:href="#mffe4f19a47" x="27.5" y="50.037374" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 8px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="19.2" y="52.900499" transform="rotate(-0 19.2 52.900499)">北京</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_9">
+      <g>
+       <use xlink:href="#mffe4f19a47" x="27.5" y="64.796052" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 8px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="19.2" y="67.659177" transform="rotate(-0 19.2 67.659177)">上海</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#mffe4f19a47" x="27.5" y="79.55473" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font-size: 8px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="19.2" y="82.417855" transform="rotate(-0 19.2 82.417855)">深圳</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_11">
+      <g>
+       <use xlink:href="#mffe4f19a47" x="27.5" y="94.313408" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="font-size: 8px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="19.2" y="97.176533" transform="rotate(-0 19.2 97.176533)">苏州</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#mffe4f19a47" x="27.5" y="109.072085" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_13">
+      <text style="font-size: 8px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="19.2" y="111.93521" transform="rotate(-0 19.2 111.93521)">杭州</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_13">
+      <g>
+       <use xlink:href="#mffe4f19a47" x="27.5" y="123.830763" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_14">
+      <text style="font-size: 8px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="19.2" y="126.693888" transform="rotate(-0 19.2 126.693888)">武汉</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#mffe4f19a47" x="27.5" y="138.589441" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_15">
+      <text style="font-size: 8px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="19.2" y="141.452566" transform="rotate(-0 19.2 141.452566)">广州</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_15">
+      <g>
+       <use xlink:href="#mffe4f19a47" x="27.5" y="153.348118" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_16">
+      <text style="font-size: 8px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="19.2" y="156.211243" transform="rotate(-0 19.2 156.211243)">成都</text>
+     </g>
+    </g>
+    <g id="ytick_9">
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#mffe4f19a47" x="27.5" y="168.106796" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_17">
+      <text style="font-size: 8px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="19.2" y="170.969921" transform="rotate(-0 19.2 170.969921)">南京</text>
+     </g>
+    </g>
+    <g id="ytick_10">
+     <g id="line2d_17">
+      <g>
+       <use xlink:href="#mffe4f19a47" x="27.5" y="182.865474" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_18">
+      <text style="font-size: 8px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="19.2" y="185.728599" transform="rotate(-0 19.2 185.728599)">重庆</text>
+     </g>
+    </g>
+    <g id="ytick_11">
+     <g id="line2d_18">
+      <g>
+       <use xlink:href="#mffe4f19a47" x="27.5" y="197.624151" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_19">
+      <text style="font-size: 8px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="19.2" y="200.487276" transform="rotate(-0 19.2 200.487276)">天津</text>
+     </g>
+    </g>
+    <g id="ytick_12">
+     <g id="line2d_19">
+      <g>
+       <use xlink:href="#mffe4f19a47" x="27.5" y="212.382829" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_20">
+      <text style="font-size: 8px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="19.2" y="215.245954" transform="rotate(-0 19.2 215.245954)">西安</text>
+     </g>
+    </g>
+    <g id="ytick_13">
+     <g id="line2d_20">
+      <g>
+       <use xlink:href="#mffe4f19a47" x="27.5" y="227.141507" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_21">
+      <text style="font-size: 8px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="19.2" y="230.004632" transform="rotate(-0 19.2 230.004632)">长沙</text>
+     </g>
+    </g>
+    <g id="ytick_14">
+     <g id="line2d_21">
+      <g>
+       <use xlink:href="#mffe4f19a47" x="27.5" y="241.900184" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_22">
+      <text style="font-size: 8px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="19.2" y="244.763309" transform="rotate(-0 19.2 244.763309)">青岛</text>
+     </g>
+    </g>
+    <g id="ytick_15">
+     <g id="line2d_22">
+      <g>
+       <use xlink:href="#mffe4f19a47" x="27.5" y="256.658862" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_23">
+      <text style="font-size: 8px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="19.2" y="259.521987" transform="rotate(-0 19.2 259.521987)">合肥</text>
+     </g>
+    </g>
+    <g id="ytick_16">
+     <g id="line2d_23">
+      <g>
+       <use xlink:href="#mffe4f19a47" x="27.5" y="271.41754" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_24">
+      <text style="font-size: 8px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="19.2" y="274.280665" transform="rotate(-0 19.2 274.280665)">济南</text>
+     </g>
+    </g>
+    <g id="ytick_17">
+     <g id="line2d_24">
+      <g>
+       <use xlink:href="#mffe4f19a47" x="27.5" y="286.176217" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_25">
+      <text style="font-size: 8px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="19.2" y="289.039342" transform="rotate(-0 19.2 289.039342)">郑州</text>
+     </g>
+    </g>
+    <g id="ytick_18">
+     <g id="line2d_25">
+      <g>
+       <use xlink:href="#mffe4f19a47" x="27.5" y="300.934895" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_26">
+      <text style="font-size: 8px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="19.2" y="303.79802" transform="rotate(-0 19.2 303.79802)">东莞</text>
+     </g>
+    </g>
+    <g id="ytick_19">
+     <g id="line2d_26">
+      <g>
+       <use xlink:href="#mffe4f19a47" x="27.5" y="315.693573" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_27">
+      <text style="font-size: 8px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="19.2" y="318.556698" transform="rotate(-0 19.2 318.556698)">大连</text>
+     </g>
+    </g>
+    <g id="ytick_20">
+     <g id="line2d_27">
+      <g>
+       <use xlink:href="#mffe4f19a47" x="27.5" y="330.452251" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_28">
+      <text style="font-size: 8px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="19.2" y="333.315376" transform="rotate(-0 19.2 333.315376)">厦门</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 27.5 44.133903 
+L 344.378571 44.133903 
+L 344.378571 55.940846 
+L 27.5 55.940846 
+z
+" clip-path="url(#pfea8716990)" style="fill: #dfe318; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 27.5 58.892581 
+L 266.201292 58.892581 
+L 266.201292 70.699523 
+L 27.5 70.699523 
+z
+" clip-path="url(#pfea8716990)" style="fill: #c0df25; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 27.5 73.651259 
+L 254.735291 73.651259 
+L 254.735291 85.458201 
+L 27.5 85.458201 
+z
+" clip-path="url(#pfea8716990)" style="fill: #a0da39; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 27.5 88.409936 
+L 237.015108 88.409936 
+L 237.015108 100.216879 
+L 27.5 100.216879 
+z
+" clip-path="url(#pfea8716990)" style="fill: #81d34d; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 27.5 103.168614 
+L 227.633835 103.168614 
+L 227.633835 114.975556 
+L 27.5 114.975556 
+z
+" clip-path="url(#pfea8716990)" style="fill: #65cb5e; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 27.5 117.927292 
+L 172.388557 117.927292 
+L 172.388557 129.734234 
+L 27.5 129.734234 
+z
+" clip-path="url(#pfea8716990)" style="fill: #4ac16d; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 27.5 132.68597 
+L 169.261466 132.68597 
+L 169.261466 144.492912 
+L 27.5 144.492912 
+z
+" clip-path="url(#pfea8716990)" style="fill: #35b779; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 27.5 147.444647 
+L 156.753102 147.444647 
+L 156.753102 159.251589 
+L 27.5 159.251589 
+z
+" clip-path="url(#pfea8716990)" style="fill: #26ad81; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 27.5 162.203325 
+L 155.710738 162.203325 
+L 155.710738 174.010267 
+L 27.5 174.010267 
+z
+" clip-path="url(#pfea8716990)" style="fill: #1fa187; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 27.5 176.962003 
+L 136.948191 176.962003 
+L 136.948191 188.768945 
+L 27.5 188.768945 
+z
+" clip-path="url(#pfea8716990)" style="fill: #1f968b; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 27.5 191.72068 
+L 130.694008 191.72068 
+L 130.694008 203.527622 
+L 27.5 203.527622 
+z
+" clip-path="url(#pfea8716990)" style="fill: #238a8d; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 27.5 206.479358 
+L 118.185644 206.479358 
+L 118.185644 218.2863 
+L 27.5 218.2863 
+z
+" clip-path="url(#pfea8716990)" style="fill: #277f8e; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 27.5 221.238036 
+L 108.80437 221.238036 
+L 108.80437 233.044978 
+L 27.5 233.044978 
+z
+" clip-path="url(#pfea8716990)" style="fill: #2c738e; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 27.5 235.996713 
+L 107.762007 235.996713 
+L 107.762007 247.803655 
+L 27.5 247.803655 
+z
+" clip-path="url(#pfea8716990)" style="fill: #31688e; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 27.5 250.755391 
+L 104.634915 250.755391 
+L 104.634915 262.562333 
+L 27.5 262.562333 
+z
+" clip-path="url(#pfea8716990)" style="fill: #365c8d; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 27.5 265.514069 
+L 99.423097 265.514069 
+L 99.423097 277.321011 
+L 27.5 277.321011 
+z
+" clip-path="url(#pfea8716990)" style="fill: #3d4e8a; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 27.5 280.272746 
+L 98.380733 280.272746 
+L 98.380733 292.079689 
+L 27.5 292.079689 
+z
+" clip-path="url(#pfea8716990)" style="fill: #424086; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 27.5 295.031424 
+L 97.338369 295.031424 
+L 97.338369 306.838366 
+L 27.5 306.838366 
+z
+" clip-path="url(#pfea8716990)" style="fill: #46327e; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 27.5 309.790102 
+L 85.872368 309.790102 
+L 85.872368 321.597044 
+L 27.5 321.597044 
+z
+" clip-path="url(#pfea8716990)" style="fill: #482374; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 27.5 324.548779 
+L 78.575822 324.548779 
+L 78.575822 336.355722 
+L 27.5 336.355722 
+z
+" clip-path="url(#pfea8716990)" style="fill: #471365; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_23">
+    <path d="M 27.5 350.966812 
+L 27.5 29.522812 
+" style="fill: none; stroke: #262626; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_24">
+    <path d="M 27.5 350.966812 
+L 382.404 350.966812 
+" style="fill: none; stroke: #262626; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans SC'; text-anchor: start; fill: #262626" x="349.59039" y="52.103976" transform="rotate(-0 349.59039 52.103976)">304</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans SC'; text-anchor: start; fill: #262626" x="271.413111" y="66.862654" transform="rotate(-0 271.413111 66.862654)">229</text>
+   </g>
+   <g id="text_31">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans SC'; text-anchor: start; fill: #262626" x="259.94711" y="81.621331" transform="rotate(-0 259.94711 81.621331)">218</text>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans SC'; text-anchor: start; fill: #262626" x="242.226927" y="96.380009" transform="rotate(-0 242.226927 96.380009)">201</text>
+   </g>
+   <g id="text_33">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans SC'; text-anchor: start; fill: #262626" x="232.845653" y="111.138687" transform="rotate(-0 232.845653 111.138687)">192</text>
+   </g>
+   <g id="text_34">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans SC'; text-anchor: start; fill: #262626" x="177.600376" y="125.897364" transform="rotate(-0 177.600376 125.897364)">139</text>
+   </g>
+   <g id="text_35">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans SC'; text-anchor: start; fill: #262626" x="174.473285" y="140.656042" transform="rotate(-0 174.473285 140.656042)">136</text>
+   </g>
+   <g id="text_36">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans SC'; text-anchor: start; fill: #262626" x="161.96492" y="155.41472" transform="rotate(-0 161.96492 155.41472)">124</text>
+   </g>
+   <g id="text_37">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans SC'; text-anchor: start; fill: #262626" x="160.922556" y="170.173398" transform="rotate(-0 160.922556 170.173398)">123</text>
+   </g>
+   <g id="text_38">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans SC'; text-anchor: start; fill: #262626" x="142.160009" y="184.932075" transform="rotate(-0 142.160009 184.932075)">105</text>
+   </g>
+   <g id="text_39">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans SC'; text-anchor: start; fill: #262626" x="135.905827" y="199.690753" transform="rotate(-0 135.905827 199.690753)">99</text>
+   </g>
+   <g id="text_40">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans SC'; text-anchor: start; fill: #262626" x="123.397462" y="214.449431" transform="rotate(-0 123.397462 214.449431)">87</text>
+   </g>
+   <g id="text_41">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans SC'; text-anchor: start; fill: #262626" x="114.016189" y="229.208108" transform="rotate(-0 114.016189 229.208108)">78</text>
+   </g>
+   <g id="text_42">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans SC'; text-anchor: start; fill: #262626" x="112.973825" y="243.966786" transform="rotate(-0 112.973825 243.966786)">77</text>
+   </g>
+   <g id="text_43">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans SC'; text-anchor: start; fill: #262626" x="109.846734" y="258.725464" transform="rotate(-0 109.846734 258.725464)">74</text>
+   </g>
+   <g id="text_44">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans SC'; text-anchor: start; fill: #262626" x="104.634915" y="273.484141" transform="rotate(-0 104.634915 273.484141)">69</text>
+   </g>
+   <g id="text_45">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans SC'; text-anchor: start; fill: #262626" x="103.592552" y="288.242819" transform="rotate(-0 103.592552 288.242819)">68</text>
+   </g>
+   <g id="text_46">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans SC'; text-anchor: start; fill: #262626" x="102.550188" y="303.001497" transform="rotate(-0 102.550188 303.001497)">67</text>
+   </g>
+   <g id="text_47">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans SC'; text-anchor: start; fill: #262626" x="91.084187" y="317.760174" transform="rotate(-0 91.084187 317.760174)">56</text>
+   </g>
+   <g id="text_48">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans SC'; text-anchor: start; fill: #262626" x="83.787641" y="332.518852" transform="rotate(-0 83.787641 332.518852)">49</text>
+   </g>
+   <g id="text_49">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'Noto Sans SC'; text-anchor: middle; fill: #262626" x="204.952" y="17.522812" transform="rotate(-0 204.952 17.522812)">招聘最热城市 TOP 20</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pfea8716990">
+   <rect x="27.5" y="29.522812" width="354.904" height="321.444"/>
+  </clipPath>
+ </defs>
+</svg>

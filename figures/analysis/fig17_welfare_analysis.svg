@@ -1,0 +1,452 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="389.330516pt" height="352.885pt" viewBox="0 0 389.330516 352.885" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-07-27T15:53:11.213115</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.9, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 352.885 
+L 389.330516 352.885 
+L 389.330516 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 53.75 314.966813 
+L 375.226535 314.966813 
+L 375.226535 29.522812 
+L 53.75 29.522812 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="m11fd27cfd9" d="M 0 0 
+L 0 4.8 
+" style="stroke: #262626"/>
+      </defs>
+      <g>
+       <use xlink:href="#m11fd27cfd9" x="53.75" y="314.966813" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 8.8px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: middle; fill: #262626" x="53.75" y="329.565687" transform="rotate(-0 53.75 329.565687)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#m11fd27cfd9" x="117.468653" y="314.966813" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 8.8px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: middle; fill: #262626" x="117.468653" y="329.565687" transform="rotate(-0 117.468653 329.565687)">200</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#m11fd27cfd9" x="181.187306" y="314.966813" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 8.8px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: middle; fill: #262626" x="181.187306" y="329.565687" transform="rotate(-0 181.187306 329.565687)">400</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m11fd27cfd9" x="244.905959" y="314.966813" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 8.8px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: middle; fill: #262626" x="244.905959" y="329.565687" transform="rotate(-0 244.905959 329.565687)">600</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#m11fd27cfd9" x="308.624612" y="314.966813" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 8.8px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: middle; fill: #262626" x="308.624612" y="329.565687" transform="rotate(-0 308.624612 329.565687)">800</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m11fd27cfd9" x="372.343266" y="314.966813" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 8.8px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: middle; fill: #262626" x="372.343266" y="329.565687" transform="rotate(-0 372.343266 329.565687)">1000</text>
+     </g>
+    </g>
+    <g id="text_7">
+     <text style="font-size: 10px; font-family: 'Noto Sans SC'; text-anchor: middle; fill: #262626" x="214.488267" y="343.255313" transform="rotate(-0 214.488267 343.255313)">出现次数</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_7">
+      <defs>
+       <path id="md40dd5d017" d="M 0 0 
+L -4.8 0 
+" style="stroke: #262626"/>
+      </defs>
+      <g>
+       <use xlink:href="#md40dd5d017" x="53.75" y="49.510906" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 8.5px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="45.45" y="52.552976" transform="rotate(-0 45.45 52.552976)">五险一金</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#md40dd5d017" x="53.75" y="67.044321" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 8.5px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="45.45" y="70.086391" transform="rotate(-0 45.45 70.086391)">带薪年假</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_9">
+      <g>
+       <use xlink:href="#md40dd5d017" x="53.75" y="84.577736" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 8.5px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="45.45" y="87.619807" transform="rotate(-0 45.45 87.619807)">节日福利</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#md40dd5d017" x="53.75" y="102.111152" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font-size: 8.5px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="45.45" y="105.153222" transform="rotate(-0 45.45 105.153222)">定期体检</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_11">
+      <g>
+       <use xlink:href="#md40dd5d017" x="53.75" y="119.644567" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="font-size: 8.5px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="45.45" y="122.686637" transform="rotate(-0 45.45 122.686637)">年终奖</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#md40dd5d017" x="53.75" y="137.177982" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_13">
+      <text style="font-size: 8.5px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="45.45" y="140.220052" transform="rotate(-0 45.45 140.220052)">团建聚餐</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_13">
+      <g>
+       <use xlink:href="#md40dd5d017" x="53.75" y="154.711397" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_14">
+      <text style="font-size: 8.5px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="45.45" y="157.753468" transform="rotate(-0 45.45 157.753468)">零食下午茶</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#md40dd5d017" x="53.75" y="172.244812" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_15">
+      <text style="font-size: 8.5px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="45.45" y="175.286883" transform="rotate(-0 45.45 175.286883)">员工旅游</text>
+     </g>
+    </g>
+    <g id="ytick_9">
+     <g id="line2d_15">
+      <g>
+       <use xlink:href="#md40dd5d017" x="53.75" y="189.778228" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_16">
+      <text style="font-size: 8.5px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="45.45" y="192.820298" transform="rotate(-0 45.45 192.820298)">餐补</text>
+     </g>
+    </g>
+    <g id="ytick_10">
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#md40dd5d017" x="53.75" y="207.311643" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_17">
+      <text style="font-size: 8.5px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="45.45" y="210.353713" transform="rotate(-0 45.45 210.353713)">补充医疗保险</text>
+     </g>
+    </g>
+    <g id="ytick_11">
+     <g id="line2d_17">
+      <g>
+       <use xlink:href="#md40dd5d017" x="53.75" y="224.845058" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_18">
+      <text style="font-size: 8.5px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="45.45" y="227.887129" transform="rotate(-0 45.45 227.887129)">生日福利</text>
+     </g>
+    </g>
+    <g id="ytick_12">
+     <g id="line2d_18">
+      <g>
+       <use xlink:href="#md40dd5d017" x="53.75" y="242.378473" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_19">
+      <text style="font-size: 8.5px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="45.45" y="245.420544" transform="rotate(-0 45.45 245.420544)">绩效奖金</text>
+     </g>
+    </g>
+    <g id="ytick_13">
+     <g id="line2d_19">
+      <g>
+       <use xlink:href="#md40dd5d017" x="53.75" y="259.911889" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_20">
+      <text style="font-size: 8.5px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="45.45" y="262.953959" transform="rotate(-0 45.45 262.953959)">通讯补贴</text>
+     </g>
+    </g>
+    <g id="ytick_14">
+     <g id="line2d_20">
+      <g>
+       <use xlink:href="#md40dd5d017" x="53.75" y="277.445304" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_21">
+      <text style="font-size: 8.5px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="45.45" y="280.487374" transform="rotate(-0 45.45 280.487374)">股票期权</text>
+     </g>
+    </g>
+    <g id="ytick_15">
+     <g id="line2d_21">
+      <g>
+       <use xlink:href="#md40dd5d017" x="53.75" y="294.978719" style="fill: #262626; stroke: #262626"/>
+      </g>
+     </g>
+     <g id="text_22">
+      <text style="font-size: 8.5px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="45.45" y="298.020789" transform="rotate(-0 45.45 298.020789)">加班补助</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 53.75 42.49754 
+L 359.918128 42.49754 
+L 359.918128 56.524272 
+L 53.75 56.524272 
+z
+" clip-path="url(#p694f26668d)" style="fill: #55aa99; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 53.75 60.030955 
+L 341.121125 60.030955 
+L 341.121125 74.057687 
+L 53.75 74.057687 
+z
+" clip-path="url(#p694f26668d)" style="fill: #60af9f; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 53.75 77.56437 
+L 334.430667 77.56437 
+L 334.430667 91.591102 
+L 53.75 91.591102 
+z
+" clip-path="url(#p694f26668d)" style="fill: #6ab4a5; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 53.75 95.097785 
+L 318.501004 95.097785 
+L 318.501004 109.124518 
+L 53.75 109.124518 
+z
+" clip-path="url(#p694f26668d)" style="fill: #75b9ab; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 53.75 112.631201 
+L 314.996478 112.631201 
+L 314.996478 126.657933 
+L 53.75 126.657933 
+z
+" clip-path="url(#p694f26668d)" style="fill: #80bfb2; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 53.75 130.164616 
+L 275.809506 130.164616 
+L 275.809506 144.191348 
+L 53.75 144.191348 
+z
+" clip-path="url(#p694f26668d)" style="fill: #8bc4b8; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 53.75 147.698031 
+L 273.897946 147.698031 
+L 273.897946 161.724763 
+L 53.75 161.724763 
+z
+" clip-path="url(#p694f26668d)" style="fill: #95c9be; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 53.75 165.231446 
+L 273.26076 165.231446 
+L 273.26076 179.258179 
+L 53.75 179.258179 
+z
+" clip-path="url(#p694f26668d)" style="fill: #a0cec4; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 53.75 182.764862 
+L 272.30498 182.764862 
+L 272.30498 196.791594 
+L 53.75 196.791594 
+z
+" clip-path="url(#p694f26668d)" style="fill: #abd3cb; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 53.75 200.298277 
+L 263.702962 200.298277 
+L 263.702962 214.325009 
+L 53.75 214.325009 
+z
+" clip-path="url(#p694f26668d)" style="fill: #b6d8d1; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 53.75 217.831692 
+L 256.056724 217.831692 
+L 256.056724 231.858424 
+L 53.75 231.858424 
+z
+" clip-path="url(#p694f26668d)" style="fill: #c0ded7; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 53.75 235.365107 
+L 254.782351 235.365107 
+L 254.782351 249.39184 
+L 53.75 249.39184 
+z
+" clip-path="url(#p694f26668d)" style="fill: #cbe3de; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 53.75 252.898523 
+L 252.552198 252.898523 
+L 252.552198 266.925255 
+L 53.75 266.925255 
+z
+" clip-path="url(#p694f26668d)" style="fill: #d6e8e4; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 53.75 270.431938 
+L 244.587366 270.431938 
+L 244.587366 284.45867 
+L 53.75 284.45867 
+z
+" clip-path="url(#p694f26668d)" style="fill: #e0edea; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 53.75 287.965353 
+L 237.896907 287.965353 
+L 237.896907 301.992085 
+L 53.75 301.992085 
+z
+" clip-path="url(#p694f26668d)" style="fill: #ebf2f0; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 53.75 314.966813 
+L 53.75 29.522812 
+" style="fill: none; stroke: #262626; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 53.75 314.966813 
+L 375.226535 314.966813 
+" style="fill: none; stroke: #262626; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans SC'; text-anchor: start; fill: #262626" x="360.873908" y="51.577507" transform="rotate(-0 360.873908 51.577507)">961</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans SC'; text-anchor: start; fill: #262626" x="342.076905" y="69.110923" transform="rotate(-0 342.076905 69.110923)">902</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans SC'; text-anchor: start; fill: #262626" x="335.386447" y="86.644338" transform="rotate(-0 335.386447 86.644338)">881</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans SC'; text-anchor: start; fill: #262626" x="319.456783" y="104.177753" transform="rotate(-0 319.456783 104.177753)">831</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans SC'; text-anchor: start; fill: #262626" x="315.952258" y="121.711168" transform="rotate(-0 315.952258 121.711168)">820</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans SC'; text-anchor: start; fill: #262626" x="276.765286" y="139.244584" transform="rotate(-0 276.765286 139.244584)">697</text>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans SC'; text-anchor: start; fill: #262626" x="274.853726" y="156.777999" transform="rotate(-0 274.853726 156.777999)">691</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans SC'; text-anchor: start; fill: #262626" x="274.21654" y="174.311414" transform="rotate(-0 274.21654 174.311414)">689</text>
+   </g>
+   <g id="text_31">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans SC'; text-anchor: start; fill: #262626" x="273.26076" y="191.844829" transform="rotate(-0 273.26076 191.844829)">686</text>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans SC'; text-anchor: start; fill: #262626" x="264.658742" y="209.378245" transform="rotate(-0 264.658742 209.378245)">659</text>
+   </g>
+   <g id="text_33">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans SC'; text-anchor: start; fill: #262626" x="257.012503" y="226.91166" transform="rotate(-0 257.012503 226.91166)">635</text>
+   </g>
+   <g id="text_34">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans SC'; text-anchor: start; fill: #262626" x="255.73813" y="244.445075" transform="rotate(-0 255.73813 244.445075)">631</text>
+   </g>
+   <g id="text_35">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans SC'; text-anchor: start; fill: #262626" x="253.507977" y="261.97849" transform="rotate(-0 253.507977 261.97849)">624</text>
+   </g>
+   <g id="text_36">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans SC'; text-anchor: start; fill: #262626" x="245.543146" y="279.511905" transform="rotate(-0 245.543146 279.511905)">599</text>
+   </g>
+   <g id="text_37">
+    <text style="font-size: 7.5px; font-family: 'Noto Sans SC'; text-anchor: start; fill: #262626" x="238.852687" y="297.045321" transform="rotate(-0 238.852687 297.045321)">578</text>
+   </g>
+   <g id="text_38">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'Noto Sans SC'; text-anchor: middle; fill: #262626" x="214.488267" y="17.522812" transform="rotate(-0 214.488267 17.522812)">热门福利待遇 TOP 15</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p694f26668d">
+   <rect x="53.75" y="29.522812" width="321.476535" height="285.444"/>
+  </clipPath>
+ </defs>
+</svg>
